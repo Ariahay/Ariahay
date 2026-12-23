@@ -10,6 +10,11 @@ Set `takesTexts: true` only if the phone number can receive texts.
 
 Before going live, have the coverage wording reviewed (healthcare attorney or compliance consultant).
 
+## Privacy notice
+
+The Notice of Privacy Practices (`#privacy`) follows the HHS model notice for health care providers, in English and Spanish. It shows a "Draft" label until `privacyDate` and `privacyDateEs` are filled in.
+Have it reviewed first. It must match the notice handed out in the store and what the business really does. A federal rule published November 19, 2026 changes notice content, with a compliance date of July 19, 2027.
+
 ## Spanish
 
 The whole site is in English and Spanish. It opens in Spanish when the visitor's browser is set to Spanish, and the button at the top switches languages. A link ending in `?lang=es` opens it in Spanish.

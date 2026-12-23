@@ -53,7 +53,10 @@ header nav a:hover{background:var(--sky)}header nav a[aria-current]{color:var(--
 header .btn{min-height:2.7rem;padding:.35rem 1.2rem;white-space:nowrap}.cw{display:none}
 #tabs{display:none}
 
-[hidden],html[lang=es] .en{display:none!important}
+[hidden],html[lang=es] .en,html:not([lang=es]) .es{display:none!important}
+.legal{max-width:46rem}.legal h2{margin:2.6rem 0 .7rem;padding-top:1.6rem;border-top:3px solid var(--line)}.legal h3{margin:1.5rem 0 .3rem}.legal p{margin-top:.5rem;max-width:none}.legal .ck{margin:.7rem 0}.legal .lede{font-size:1.2rem;color:var(--soft)}
+.legal .must{margin-top:1.2rem;padding:1.1rem 1.4rem;border-radius:18px;background:var(--sky);font-weight:700}.legal .draft{margin-top:1.2rem;padding:.9rem 1.4rem;border-radius:18px;border:3px solid var(--mark);font-weight:700}
+@media print{#top,header,#tabs,#bar,footer,.draft{display:none!important}body{padding:0;background:#fff;color:#000}.legal{max-width:none}}
 
 /* page change: the new page opens in a widening circle, the header stays put */
 header{view-transition-name:head}#tabs{view-transition-name:tabs}
@@ -207,7 +210,7 @@ footer .wrap{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:480px){
 #top{font-size:min(.92rem,4.4vw);gap:0 .5rem;flex-wrap:nowrap}#lang,#big{padding-inline:.8em;white-space:nowrap}.btn{font-size:min(1.05rem,5.3vw);padding-inline:min(1.4rem,5vw)}
 .logo{width:clamp(108px,36vw,150px)}header .wrap{gap:.6rem}header .btn{font-size:min(1.05rem,5.2vw);padding:.35rem min(1.1rem,3.6vw)}.info dd{font-size:min(1.2rem,5vw)}.info div:first-child dd{font-size:min(1.8rem,8.4vw)}
-.hero{padding-top:52vw}.hero .orb{width:84vw;right:-14vw;top:-30vw}.hero .txt{display:flex;flex-direction:column;padding-top:20px}.hero h1{font-size:min(1.75rem,9.2vw)}.btn.lead{font-size:min(1.15rem,5.7vw);padding-inline:.8rem}.hero .txt>p:not(.acc){order:1}.hero .acc{order:2}.hero .txt>.ctl{order:3}
+.hero{padding-top:52vw}.hero .orb{width:84vw;right:-14vw;top:-30vw}.hero .txt{display:flex;flex-direction:column;padding-top:20px}.hero h1{font-size:min(1.75rem,9.2vw)}.legal h2{font-size:min(1.55rem,8.2vw)}.legal h1{font-size:min(1.9rem,9.6vw)}.btn.lead{font-size:min(1.15rem,5.7vw);padding-inline:.8rem}.hero .txt>p:not(.acc){order:1}.hero .acc{order:2}.hero .txt>.ctl{order:3}
 .cats{gap:12px}.cats a:nth-child(n){grid-column:span 12;min-height:158px;padding:1.1rem 45% 1.1rem 1.2rem;display:grid;align-content:center;gap:.7rem;border-radius:22px}.cats p{display:none}.cats h3{font-size:min(1.25rem,6vw)}
 .cats .go{position:static;width:2.4rem;height:2.4rem}.cats a:nth-child(n) img{width:44%;max-width:170px;right:0;bottom:50%;transform:translateY(50%);animation:none}
 html.big .cats a:nth-child(n){padding-right:38%}html.big .cats h3{font-size:min(1.05rem,6.4vw)}html.big .cats a:nth-child(n) img{width:37%}
@@ -350,17 +353,97 @@ html.big .cats a:nth-child(n){padding-right:38%}html.big .cats h3{font-size:min(
 <label class="field" for="cwho">Who is it for?<select id="cwho"><option>Me</option><option>A family member</option><option>A patient or client</option></select></label>
 <label class="field" for="ctime">Best time to call<select id="ctime"><option>Any time</option><option>Morning</option><option>Afternoon</option></select></label>
 <label class="field" for="cnote">Anything else?<textarea id="cnote" placeholder="For example, sizes or a delivery area"></textarea></label>
-<p class="small">Please leave out medical details and insurance numbers. We'll ask for those by phone.</p>
+<p class="small">Please leave out medical details and insurance numbers. We'll ask for those by phone. <a href="#privacy">Read our privacy notice</a></p>
 <p id="err" role="alert" style="color:var(--logored);font-weight:700" hidden></p>
 <button class="btn" type="submit">Prepare my request</button>
 <div id="out" hidden><h3 tabindex="-1">Ready. Now send it to us.</h3><p id="msg"></p><div class="row"><a class="btn" id="sms">Text it</a><a class="btn line" id="eml">Email it</a><button class="btn line" type="button" id="copy">Copy it</button></div><p class="small">Nothing has been sent yet. Choose one of these, or read it to us by phone.</p></div>
 </form></div></section>
 </div>
+
+<!-- PRIVACY: based on the HHS model notice for health care providers. Have it reviewed, then fill in privacyDate below -->
+<div class="view" id="v-privacy" hidden>
+<section class="band" style="padding-top:clamp(30px,4vw,56px)"><div class="wrap">
+<div class="en legal">
+<h1 tabindex="-1">Notice of Privacy Practices</h1>
+<p class="lede">Your information. Your rights. Our responsibilities.</p>
+<p class="draft" data-draft>Draft. This notice still needs a final review and a start date, so it is not in effect yet.</p>
+<p class="must">This notice describes how medical information about you may be used and disclosed and how you can get access to this information. Please review it carefully.</p>
+<h2>Your rights</h2>
+<p>You have certain rights when it comes to your health information. This section explains them and how we help you.</p>
+<h3>Get a copy of your medical record</h3><p>You can ask to see or get an electronic or paper copy of the medical record and other health information we have about you. Ask us how to do this.</p><p>We will provide a copy or a summary, usually within 30 days of your request. We may charge a reasonable, cost-based fee.</p><h3>Ask us to correct your medical record</h3><p>You can ask us to correct health information about you that you think is incorrect or incomplete. Ask us how to do this.</p><p>We may say no to your request, but we will tell you why in writing within 60 days.</p><h3>Request confidential communications</h3><p>You can ask us to contact you in a specific way, for example at home or by cell phone, or to send mail to a different address. We will say yes to all reasonable requests.</p><h3>Ask us to limit what we use or share</h3><p>You can ask us not to use or share certain health information for treatment, payment or our operations. We are not required to agree, and we may say no if it would affect your care.</p><p>If you pay for an item or service yourself, in full, you can ask us not to share that information with your health insurer for payment or our operations. We will say yes unless a law requires us to share it.</p><h3>Get a list of those we have shared information with</h3><p>You can ask for a list of the times we shared your health information in the six years before you ask, who we shared it with, and why.</p><p>We will include all disclosures except those about treatment, payment and health care operations, and certain others, such as any you asked us to make. We provide one list a year at no charge. We will charge a reasonable, cost-based fee if you ask for another within 12 months.</p><h3>Get a copy of this notice</h3><p>You can ask for a paper copy of this notice at any time, even if you agreed to receive it electronically. We will give you one promptly.</p><h3>Choose someone to act for you</h3><p>If someone has your medical power of attorney or is your legal guardian, that person can use your rights and make choices about your health information. We will make sure the person has this authority before we take any action.</p><h3>File a complaint if you feel your rights are violated</h3><p>You can complain to us by calling <a data-tel data-b="phone"></a> and asking for the Privacy Officer.</p><p>You can also file a complaint with the U.S. Department of Health and Human Services, Office for Civil Rights. Write to 200 Independence Avenue, S.W., Washington, D.C. 20201, call <a href="tel:+18776966775">1-877-696-6775</a>, or visit <a href="https://www.hhs.gov/hipaa/filing-a-complaint/index.html" target="_blank" rel="noopener">hhs.gov</a>.</p><p>We will not retaliate against you for filing a complaint.</p>
+<h2>Your choices</h2>
+<p>For certain health information, you can tell us your choices about what we share. Tell us what you want us to do, and we will follow your instructions.</p>
+<h3>You have both the right and the choice to tell us to</h3>
+<ul class="ck"><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Share information with your family, close friends or others involved in your care</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Share information in a disaster relief situation</span></li></ul>
+<p>If you are not able to tell us your preference, for example if you are unconscious, we may share your information if we believe it is in your best interest. We may also share it when needed to lessen a serious and imminent threat to health or safety.</p>
+<h3>We never share your information for these reasons unless you give us written permission</h3>
+<ul class="ck"><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Marketing purposes</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Sale of your information</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Most sharing of psychotherapy notes</span></li></ul>
+<h2>How we use and share your information</h2>
+<p>We typically use or share your health information in these ways.</p>
+<h3>To treat you</h3><p>We can use your health information and share it with other professionals who are treating you.</p><p>Example: we go over your order and measurements with the doctor who prescribed your wheelchair.</p><h3>To run our organization</h3><p>We can use and share your health information to run our business, improve our service and contact you when necessary.</p><p>Example: we use your information to manage your deliveries and supplies.</p><h3>To bill for your equipment and services</h3><p>We can use and share your health information to bill and get payment from health plans or others.</p><p>Example: we give information about you to Medicare, Medicaid or your health plan so it will pay for your equipment.</p>
+<h3>Other ways we may share your information</h3>
+<p>We are allowed or required to share your information in other ways, usually ways that contribute to the public good. We have to meet many conditions in the law before we can do so.</p>
+<ul class="ck"><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span><b>Public health and safety:</b> preventing disease, helping with product recalls, reporting bad reactions to medicines, reporting suspected abuse, neglect or domestic violence, and preventing or reducing a serious threat to anyone's health or safety</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span><b>Research:</b> we can use or share your information for health research</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span><b>To comply with the law:</b> when state or federal laws require it, including with the Department of Health and Human Services if it wants to see that we are following federal privacy law</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span><b>Organ and tissue donation:</b> with organ procurement organizations</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span><b>Medical examiner or funeral director:</b> with a coroner, medical examiner or funeral director when a person dies</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span><b>Workers' compensation, law enforcement and other government requests:</b> for workers' compensation claims, for law enforcement purposes, with health oversight agencies for activities allowed by law, and for special government functions such as military, national security and presidential protective services</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span><b>Lawsuits and legal actions:</b> in response to a court or administrative order, or a subpoena</span></li></ul>
+<h3>Substance use disorder treatment records</h3>
+<p>If we have your substance use disorder patient records that are subject to 42 CFR part 2, we will not share that information for investigations or legal proceedings against you without your written consent, or a court order and a subpoena. This covers civil, criminal, administrative and legislative investigations and proceedings. It applies in all cases, including the uses listed elsewhere in this notice.</p>
+<h3>When other laws give you more protection</h3>
+<p>Some federal and Nevada laws protect certain health information more strictly than this notice describes. When they apply, we follow the stricter law.</p>
+<h3>After we share information</h3>
+<p>Someone who receives your information from us, as this notice allows, may be able to share it again, and federal privacy law may no longer protect it.</p>
+<h2>Our responsibilities</h2>
+<ul class="ck"><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>We are required by law to maintain the privacy and security of your protected health information.</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>We will let you know promptly if a breach occurs that may have compromised the privacy or security of your information.</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>We must follow the duties and privacy practices described in this notice and give you a copy of it.</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>We will not use or share your information other than as described here unless you tell us we can in writing. If you tell us we can, you may change your mind at any time. Let us know in writing.</span></li></ul>
+<h3>Changes to this notice</h3>
+<p>We can change the terms of this notice, and the changes will apply to all information we have about you. The new notice will be available when you ask, in our store and on this website.</p>
+<h2>Questions about this notice</h2>
+<p>Privacy Officer, All Time Healthcare<br><a data-map data-b="address"></a><br><a data-tel data-b="phone"></a></p>
+<p><b>Start date:</b> <span data-b="privacyDate"></span><span data-draft>to be added</span></p>
+<h3>About this website</h3>
+<p>The list you make and the request form stay on your own device until you choose to send them. Please do not put medical details in the form or in regular email. Call us instead.</p>
+</div>
+<div class="es legal" lang="es">
+<h1 tabindex="-1">Aviso de prácticas de privacidad</h1>
+<p class="lede">Su información. Sus derechos. Nuestras responsabilidades.</p>
+<p class="draft" data-draft>Borrador. A este aviso le falta la revisión final y la fecha de inicio, así que todavía no está en vigor.</p>
+<p class="must">Este aviso describe cómo puede utilizarse y divulgarse su información médica, y cómo puede usted tener acceso a esta información. Revíselo con cuidado.</p>
+<h2>Sus derechos</h2>
+<p>Usted tiene ciertos derechos sobre su información de salud. Esta sección los explica y dice cómo le ayudamos.</p>
+<h3>Obtener una copia de su expediente médico</h3><p>Puede pedir ver u obtener una copia electrónica o en papel de su expediente médico y de otra información de salud que tengamos sobre usted. Pregúntenos cómo hacerlo.</p><p>Le daremos una copia o un resumen, por lo general dentro de los 30 días después de su solicitud. Podemos cobrar un cargo razonable basado en el costo.</p><h3>Pedirnos que corrijamos su expediente médico</h3><p>Puede pedirnos que corrijamos la información de salud sobre usted que crea que es incorrecta o está incompleta. Pregúntenos cómo hacerlo.</p><p>Podemos decir que no a su solicitud, pero le diremos por qué, por escrito, dentro de 60 días.</p><h3>Pedir comunicaciones confidenciales</h3><p>Puede pedirnos que nos comuniquemos con usted de una manera específica, por ejemplo a su casa o a su celular, o que enviemos el correo a otra dirección. Diremos que sí a todas las solicitudes razonables.</p><h3>Pedirnos que limitemos lo que usamos o compartimos</h3><p>Puede pedirnos que no usemos ni compartamos cierta información de salud para el tratamiento, el pago o nuestras operaciones. No estamos obligados a aceptar, y podemos decir que no si eso afectaría su atención.</p><p>Si usted paga por su cuenta, en su totalidad, un artículo o servicio, puede pedirnos que no compartamos esa información con su seguro médico para fines de pago o de nuestras operaciones. Diremos que sí, a menos que una ley nos obligue a compartirla.</p><h3>Recibir una lista de con quién hemos compartido información</h3><p>Puede pedir una lista de las veces que compartimos su información de salud durante los seis años antes de su solicitud, con quién la compartimos y por qué.</p><p>Incluiremos todas las divulgaciones, excepto las de tratamiento, pago y operaciones de atención médica, y algunas otras, como las que usted nos haya pedido hacer. Damos una lista al año sin cargo. Cobraremos un cargo razonable basado en el costo si pide otra dentro de 12 meses.</p><h3>Recibir una copia de este aviso</h3><p>Puede pedir una copia en papel de este aviso en cualquier momento, aunque haya aceptado recibirlo de forma electrónica. Se la daremos pronto.</p><h3>Elegir a alguien para que actúe en su nombre</h3><p>Si alguien tiene su poder notarial médico o es su tutor legal, esa persona puede ejercer sus derechos y tomar decisiones sobre su información de salud. Nos aseguraremos de que la persona tenga esa autoridad antes de tomar cualquier medida.</p><h3>Presentar una queja si cree que se violaron sus derechos</h3><p>Puede presentarnos una queja llamando al <a data-tel data-b="phone"></a> y preguntando por el oficial de privacidad.</p><p>También puede presentar una queja ante la Oficina de Derechos Civiles del Departamento de Salud y Servicios Humanos de los Estados Unidos. Escriba a 200 Independence Avenue, S.W., Washington, D.C. 20201, llame al <a href="tel:+18776966775">1-877-696-6775</a> o visite <a href="https://www.hhs.gov/hipaa/filing-a-complaint/index.html" target="_blank" rel="noopener">hhs.gov</a>.</p><p>No tomaremos represalias contra usted por presentar una queja.</p>
+<h2>Sus opciones</h2>
+<p>Para cierta información de salud, puede decirnos sus preferencias sobre lo que compartimos. Díganos qué quiere que hagamos y seguiremos sus instrucciones.</p>
+<h3>Usted tiene el derecho y la opción de pedirnos que</h3>
+<ul class="ck"><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Compartamos información con su familia, amigos cercanos u otras personas que participan en su atención</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Compartamos información en una situación de ayuda en caso de desastre</span></li></ul>
+<p>Si no puede decirnos su preferencia, por ejemplo si está inconsciente, podemos compartir su información si creemos que es lo mejor para usted. También podemos compartirla cuando sea necesario para reducir una amenaza grave e inminente a la salud o la seguridad.</p>
+<h3>Nunca compartimos su información por estas razones sin su permiso por escrito</h3>
+<ul class="ck"><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Fines de mercadeo</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Venta de su información</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>La mayoría de los casos en que se comparten notas de psicoterapia</span></li></ul>
+<h2>Cómo usamos y compartimos su información</h2>
+<p>Por lo general usamos o compartimos su información de salud de estas maneras.</p>
+<h3>Para su tratamiento</h3><p>Podemos usar su información de salud y compartirla con otros profesionales que lo atienden.</p><p>Ejemplo: repasamos su orden y sus medidas con el médico que le recetó la silla de ruedas.</p><h3>Para administrar nuestra organización</h3><p>Podemos usar y compartir su información de salud para administrar nuestro negocio, mejorar nuestro servicio y comunicarnos con usted cuando sea necesario.</p><p>Ejemplo: usamos su información para organizar sus entregas y productos.</p><h3>Para cobrar por su equipo y servicios</h3><p>Podemos usar y compartir su información de salud para facturar y recibir el pago de los planes de salud u otras entidades.</p><p>Ejemplo: damos información sobre usted a Medicare, a Medicaid o a su plan de salud para que pague su equipo.</p>
+<h3>Otras maneras en que podemos compartir su información</h3>
+<p>Se nos permite o se nos exige compartir su información de otras maneras, por lo general para el bien público. Tenemos que cumplir muchas condiciones de la ley antes de hacerlo.</p>
+<ul class="ck"><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span><b>Salud y seguridad públicas:</b> prevenir enfermedades, ayudar con el retiro de productos, informar reacciones malas a medicamentos, informar sospechas de abuso, negligencia o violencia doméstica, y prevenir o reducir una amenaza grave a la salud o seguridad de alguien</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span><b>Investigación:</b> podemos usar o compartir su información para investigaciones de salud</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span><b>Para cumplir con la ley:</b> cuando las leyes estatales o federales lo exijan, incluso con el Departamento de Salud y Servicios Humanos si quiere verificar que cumplimos con la ley federal de privacidad</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span><b>Donación de órganos y tejidos:</b> con organizaciones de obtención de órganos</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span><b>Médico forense o director de funeraria:</b> cuando una persona fallece</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span><b>Compensación de trabajadores, orden público y otras solicitudes del gobierno:</b> para reclamos de compensación de trabajadores, para fines de orden público, con agencias de supervisión de salud para actividades autorizadas por la ley, y para funciones especiales del gobierno como servicios militares, de seguridad nacional y de protección presidencial</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span><b>Demandas y acciones legales:</b> en respuesta a una orden judicial o administrativa, o a una citación</span></li></ul>
+<h3>Expedientes de tratamiento por consumo de sustancias</h3>
+<p>Si tenemos sus expedientes de paciente por trastorno por consumo de sustancias sujetos a la norma 42 CFR parte 2, no compartiremos esa información para investigaciones o procedimientos legales en su contra sin su consentimiento por escrito, o una orden judicial y una citación. Esto incluye investigaciones y procedimientos civiles, penales, administrativos y legislativos. Se aplica en todos los casos, incluso a los usos que se mencionan en otras partes de este aviso.</p>
+<h3>Cuando otras leyes le dan más protección</h3>
+<p>Algunas leyes federales y de Nevada protegen cierta información de salud de forma más estricta que lo que describe este aviso. Cuando se aplican, seguimos la ley más estricta.</p>
+<h3>Después de compartir información</h3>
+<p>Quien reciba su información de nosotros, como lo permite este aviso, podría volver a compartirla, y es posible que la ley federal de privacidad ya no la proteja.</p>
+<h2>Nuestras responsabilidades</h2>
+<ul class="ck"><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>La ley nos exige mantener la privacidad y la seguridad de su información de salud protegida.</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Le avisaremos pronto si ocurre una filtración que pueda haber puesto en riesgo la privacidad o seguridad de su información.</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Debemos cumplir con los deberes y las prácticas de privacidad que describe este aviso y darle una copia.</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>No usaremos ni compartiremos su información de otra manera que no sea la que se describe aquí, a menos que usted nos lo autorice por escrito. Si nos autoriza, puede cambiar de opinión en cualquier momento. Avísenos por escrito.</span></li></ul>
+<h3>Cambios a este aviso</h3>
+<p>Podemos cambiar los términos de este aviso, y los cambios se aplicarán a toda la información que tengamos sobre usted. El nuevo aviso estará disponible cuando lo pida, en nuestra tienda y en este sitio web.</p>
+<h2>Preguntas sobre este aviso</h2>
+<p>Oficial de privacidad, All Time Healthcare<br><a data-map data-b="address"></a><br><a data-tel data-b="phone"></a></p>
+<p><b>Fecha de inicio:</b> <span data-b="privacyDate"></span><span data-draft>por agregar</span></p>
+<h3>Sobre este sitio web</h3>
+<p>La lista que usted hace y el formulario se quedan en su propio dispositivo hasta que usted decida enviarlos. Por favor no ponga datos médicos en el formulario ni en un correo electrónico común. Mejor llámenos.</p>
+</div>
+</div></section>
+</div>
 </main>
 
 <footer><div class="wrap">
 <div><div class="plate"><svg viewBox="-1000 -145 2850 945" role="img" aria-label="All Time Healthcare"><use href="#logo" x="-1000" y="-145" width="2850" height="945"/></svg></div><p>Home medical equipment and supplies for the Las Vegas valley.</p></div>
-<div><h3>Pages</h3><a href="#equipment">Equipment</a><br><a href="#coverage">Coverage</a><br><a href="#providers">For doctors and case managers</a><br><a href="#contact">Contact</a></div>
+<div><h3>Pages</h3><a href="#equipment">Equipment</a><br><a href="#coverage">Coverage</a><br><a href="#providers">For doctors and case managers</a><br><a href="#contact">Contact</a><br><a href="#privacy">Privacy notice (HIPAA)</a></div>
 <div><h3>Reach us</h3><a data-tel data-b="phone"></a><br><a data-mail data-b="email"></a><a data-map data-b="address"></a><p data-b="hours"></p><p class="en" style="margin-top:.4rem" lang="es">Se habla español</p></div>
 <p class="small" style="grid-column:1/-1">Coverage depends on your plan and medical need. We verify benefits before shipping. This site does not replace advice from your doctor. Product pictures are illustrations; the brand and model you receive may look different.</p>
 </div></footer>
@@ -378,6 +461,8 @@ const BUSINESS = {
   address: '6285 McLeod Dr #3, Las Vegas, NV 89120',
   hours:   'Monday to Friday, 9 am to 5 pm',
   hoursEs: 'Lunes a viernes, de 9 am a 5 pm',
+  privacyDate:   '',        // start date of the privacy notice, for example 'January 4, 2027'. The notice says "Draft" while this is empty
+  privacyDateEs: '',        // the same date in Spanish, for example '4 de enero de 2027'
   takesTexts: false         // set to true if the phone number can receive text messages
 };
 
@@ -463,7 +548,7 @@ const ES = {
   'Talk to a person':'Hable con una persona','Call, email or stop by. Or fill in the form and we\'ll have what we need to help you quickly.':'Llame, escriba o visítenos. O llene el formulario y tendremos lo necesario para ayudarle rápido.','Phone':'Teléfono','Phone (call or text)':'Teléfono (llamadas o mensajes de texto)','Email':'Correo electrónico','Store':'Tienda','Hours':'Horario','Languages':'Idiomas','English and Spanish.':'Español e inglés.','We deliver to':'Entregamos en',
   'Prepare a request':'Prepare una solicitud','Items you\'re interested in':'Artículos que le interesan','Nothing yet':'Todavía nada','See equipment':'Ver el equipo','Remove':'Quitar','on your list':'en su lista','Send request':'Enviar solicitud','Your name':'Su nombre','Phone number':'Número de teléfono','Who is it for?':'¿Para quién es?','Me':'Para mí','A family member':'Para un familiar','A patient or client':'Para un paciente o cliente','Best time to call':'¿A qué hora le llamamos?','Any time':'A cualquier hora','Morning':'Por la mañana','Afternoon':'Por la tarde','Anything else?':'¿Algo más?','For example, sizes or a delivery area':'Por ejemplo, tallas o la zona de entrega','Please leave out medical details and insurance numbers. We\'ll ask for those by phone.':'Por favor no incluya datos médicos ni números de seguro. Se los pediremos por teléfono.','Prepare my request':'Preparar mi solicitud','Ready. Now send it to us.':'Listo. Ahora envíenosla.','Text it':'Enviar por mensaje','Email it':'Enviar por correo','Copy it':'Copiar','Copied':'Copiado','Selected, now copy':'Seleccionado, ahora cópielo','Nothing has been sent yet. Choose one of these, or read it to us by phone.':'Todavía no se ha enviado nada. Elija una de estas opciones, o léanosla por teléfono.','Please add your name.':'Por favor escriba su nombre.','Please add a phone number with area code.':'Por favor escriba un número de teléfono con código de área.',
   // footer
-  'Home medical equipment and supplies for the Las Vegas valley.':'Equipo y productos médicos para el hogar en el valle de Las Vegas.','Pages':'Páginas','For doctors and case managers':'Para médicos y administradores de casos','Reach us':'Comuníquese','Coverage depends on your plan and medical need. We verify benefits before shipping. This site does not replace advice from your doctor. Product pictures are illustrations; the brand and model you receive may look different.':'La cobertura depende de su plan y de su necesidad médica. Verificamos los beneficios antes de enviar. Este sitio no reemplaza los consejos de su médico. Las fotos de los productos son ilustraciones; la marca y el modelo que reciba pueden verse diferentes.',
+  'Home medical equipment and supplies for the Las Vegas valley.':'Equipo y productos médicos para el hogar en el valle de Las Vegas.','Pages':'Páginas','For doctors and case managers':'Para médicos y administradores de casos','Reach us':'Comuníquese','Privacy notice (HIPAA)':'Aviso de privacidad (HIPAA)','Read our privacy notice':'Lea nuestro aviso de privacidad','Coverage depends on your plan and medical need. We verify benefits before shipping. This site does not replace advice from your doctor. Product pictures are illustrations; the brand and model you receive may look different.':'La cobertura depende de su plan y de su necesidad médica. Verificamos los beneficios antes de enviar. Este sitio no reemplaza los consejos de su médico. Las fotos de los productos son ilustraciones; la marca y el modelo que reciba pueden verse diferentes.',
   // groups
   'Wheelchairs and scooters':'Sillas de ruedas y escúteres','Manual, power and travel models.':'Modelos manuales, eléctricos y de viaje.','Beds and patient lifts':'Camas y elevadores de pacientes','Safer nights and safer transfers.':'Noches y traslados más seguros.','Lift chairs and seating':'Sillones elevadores y cojines','Stand up easier. Sit in comfort.':'Levántese más fácil. Siéntese cómodo.','Walking aids and arm slings':'Andadores, bastones y cabestrillos','Steady support for every step.':'Apoyo firme en cada paso.','Incontinence and baby care':'Incontinencia y cuidado del bebé','Dignified supplies, delivered to you.':'Con dignidad y hasta su puerta.','Bathroom safety':'Seguridad en el baño','Sit, stand and wash with less risk.':'Siéntese, párese y báñese con menos riesgo.','Breathing treatments':'Tratamientos para respirar','Nebulizers and our Med-Neb program.':'Nebulizadores y nuestro programa Med-Neb.',
   // coverage notes
@@ -533,10 +618,10 @@ const plain = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'
 const words = [];   // [write, English] for each piece of text and label on the page
 const collect = () => {
   const w = document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
-  while (w.nextNode()) {const n = w.currentNode, t = n.data.trim(); if (/[a-z]/i.test(t) && !n.parentElement.closest('script,style,svg,#lang,.brands span,[lang=es]')) {const [a,b] = n.data.split(t); words.push([v => n.data = a + v + b,t]);}}
+  while (w.nextNode()) {const n = w.currentNode, t = n.data.trim(); if (/[a-z]/i.test(t) && !n.parentElement.closest('script,style,svg,#lang,.brands span,[lang=es],.legal')) {const [a,b] = n.data.split(t); words.push([v => n.data = a + v + b,t]);}}
   $$('[aria-label],[alt],[placeholder]').forEach(e => ['aria-label','alt','placeholder'].forEach(k => {const t = e.getAttribute(k); if (t && !['pp','frame'].includes(e.id)) words.push([v => e.setAttribute(k,v),t]);}));
 };
-const business = () => $$('[data-b]').forEach(e => {const k = e.dataset.b, v = es && BUSINESS[k + 'Es'] || BUSINESS[k]; if (v) {e.textContent = v.replace('NV ','NV\u00a0'); if (v.includes('@')) e.innerHTML = e.innerHTML.replace('@','<wbr>@');} else (e.closest('[data-row]') || e).hidden = true;});
+const business = () => $$('[data-b]').forEach(e => {const k = e.dataset.b, v = es && BUSINESS[k + 'Es'] || BUSINESS[k]; if (v) {(e.closest('[data-row]') || e).hidden = false; e.textContent = v.replace('NV ','NV\u00a0'); if (v.includes('@')) e.innerHTML = e.innerHTML.replace('@','<wbr>@');} else (e.closest('[data-row]') || e).hidden = true;});
 $$('[data-map]').forEach(e => e.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('All Time Healthcare, ' + BUSINESS.address));
 $$('[data-tel]').forEach(e => e.href = 'tel:' + tel);
 $$('[data-mail]').forEach(e => e.href = 'mailto:' + BUSINESS.email);
@@ -548,6 +633,7 @@ const ld = document.createElement('script'); ld.type = 'application/ld+json';
 ld.textContent = JSON.stringify({'@context':'https://schema.org','@type':'Store',name:'All Time Healthcare',telephone:tel,faxNumber:BUSINESS.fax,email:BUSINESS.email,address:BUSINESS.address,openingHours:'Mo-Fr 09:00-17:00',areaServed:['Las Vegas','North Las Vegas','Henderson','Summerlin'],knowsLanguage:['en','es']});
 document.head.append(ld);
 collect();
+$$('[data-draft]').forEach(e => e.hidden = !!BUSINESS.privacyDate);
 const lists = () => {for (const k in LISTS) $('#' + k).innerHTML = LISTS[k].map(t => `<li>${icon('check')}<span>${T(t)}</span></li>`).join('');};
 
 /* larger text */
@@ -556,7 +642,7 @@ big(store.get('ath-big',false));
 $('#big').onclick = () => big(!document.documentElement.classList.contains('big'));
 
 /* pages, with a sweeping circle between them */
-const VIEWS = ['home','equipment','coverage','providers','contact'];
+const VIEWS = ['home','equipment','coverage','providers','contact','privacy'];
 let current = 'home', from = null;
 const show = v => {
   VIEWS.forEach(n => $('#v-' + n).hidden = n !== v);
@@ -565,7 +651,7 @@ const show = v => {
 };
 const go = v => {
   if (v === current) return;
-  open(() => {show(v); $('#v-' + v + ' h1').focus({preventScroll:true});});
+  open(() => {show(v); $$('#v-' + v + ' h1').find(e => e.offsetParent)?.focus({preventScroll:true});});
 };
 const open = done => {
   if (calm || !document.startViewTransition) return done();
