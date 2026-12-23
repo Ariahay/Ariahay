@@ -181,6 +181,9 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;border-radiu
 nav{position:fixed;z-index:20;left:50%;bottom:calc(12px + var(--bot));translate:-50% 0;width:min(480px,calc(100% - 24px));height:68px;background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:0 12px 34px #04292c3d;display:grid;grid-template-columns:repeat(5,1fr);padding:6px}
 nav button{display:grid;justify-items:center;align-content:center;gap:2px;font-size:13px;line-height:1.1;font-weight:600;color:var(--mute);position:relative;border-radius:18px}
 nav button[aria-current]{color:light-dark(#0b5d63,#8fe0da)}
+#badge{position:absolute;top:2px;left:calc(50% + 6px);min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--coral);color:#2c0f07;font:700 13px/20px Figtree,system-ui,sans-serif;text-align:center}
+.alert{background:var(--bill);color:var(--billink);border-radius:20px;padding:18px 16px 8px}.alert h2{display:flex;gap:10px;align-items:center}.alert .list>li{border-color:color-mix(in srgb,var(--billink) 25%,transparent)}.alert .ic{background:color-mix(in srgb,var(--billink) 14%,transparent)}.alert small,.alert small.late{color:inherit!important}.alert .btn{background:var(--billink);color:var(--bill);box-shadow:none}.alert .link{color:inherit}
+.rem{display:flex;gap:12px;align-items:center;width:100%;min-height:48px;margin-top:12px;font-size:15px;line-height:1.35;color:var(--mute)}.rem span{flex:1}.rem b{color:light-dark(#0b5d63,#5cc9c1)}
 nav .add{width:58px;height:58px;border-radius:50%;background:var(--coral);color:#2c0f07;justify-self:center;align-self:center;margin-top:-26px;box-shadow:0 8px 18px #f26a4b66;transition:transform .2s}
 nav .add:active{transform:scale(.92)}nav .add svg{width:28px;height:28px;stroke-width:2.6}
 #ind{position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 12px)/5);border-radius:18px;background:var(--soft)}
@@ -293,7 +296,7 @@ select.inp{background-image:linear-gradient(45deg,transparent 50%,currentColor 5
 <nav aria-label="Main"><div id="ind"></div>
   <button data-go="0"><svg class="i" data-i="house"></svg>Home</button><button data-go="1"><svg class="i" data-i="arrow-left-right"></svg>In &amp; out</button>
   <button class="add" data-a="add" aria-label="Add money in, money out or a bill"><svg class="i" data-i="plus"></svg></button>
-  <button data-go="2"><svg class="i" data-i="calendar-days"></svg>Bills</button><button data-go="3"><svg class="i" data-i="piggy-bank"></svg>Save</button>
+  <button data-go="2"><svg class="i" data-i="calendar-days"></svg>Bills<em id="badge" hidden></em></button><button data-go="3"><svg class="i" data-i="piggy-bank"></svg>Save</button>
 </nav>
 <dialog id="dlg" aria-labelledby="dlgT"></dialog>
 <div id="ob" class="away" hidden></div>
@@ -334,6 +337,7 @@ const ICO={
 "arrow-up":'<path d="m5 12 7-7 7 7"/><path d="M12 19V5"/>',
 "search":'<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
 "trash-2":'<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/>',
+"bell":'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
 "wallet":'<path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>'};
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -348,6 +352,7 @@ const INS={pay:['Paycheck','banknote'],side:['Side work','briefcase'],ben:['Bene
 const FLEX=['eat','shop','fun','subs','groc','car','self','kids','other'];
 const FREQ={once:'Just once',weekly:'Every week',biweekly:'Every 2 weeks',monthly:'Every month',quarterly:'Every 3 months',yearly:'Every year'};
 const PERMONTH={once:0,weekly:52/12,biweekly:26/12,monthly:1,quarterly:1/3,yearly:1/12};
+const LEAD={0:'On the day',1:'1 day before',3:'3 days before',7:'A week before'};
 const CUR=['USD','GBP','EUR','CAD','AUD','NZD','NGN','GHS','KES','ZAR','JMD','TTD','INR','PHP','MXN','BRL','JPY','AED'];
 const catOf=(t,c)=>t==='in'?(INS[c]||INS.more):t==='save'?['Put aside','piggy-bank']:(CATS[c]||CATS.other);
 
@@ -367,15 +372,18 @@ const up1=s=>s.charAt(0).toUpperCase()+s.slice(1);
 
 /* ---------- data ---------- */
 const blank=()=>({entries:[],plans:[],settings:null});
-const real=blank();let D=real,store=null,mode='load',sampler=null;
+const real=blank();let D=real,store=null,mode='load',sampler=null,owner=false;
 const okDate=s=>/^\d{4}-\d\d-\d\d$/.test(s)&&!isNaN(day(s))?s:today();
 const cents=n=>Math.round((+n||0)*100)/100;
 const cleanE=(id,o)=>({id,type:['in','out','save'].includes(o.type)?o.type:'out',amount:cents(o.amount),cat:String(o.cat||''),note:String(o.note||'').slice(0,120),date:okDate(o.date),at:+o.at||0,plan:o.plan?String(o.plan):''});
 const cleanP=(id,o)=>({id,kind:o.kind==='payday'?'payday':'bill',name:String(o.name||'').slice(0,80),amount:cents(o.amount),cat:String(o.cat||''),freq:FREQ[o.freq]?o.freq:'monthly',next:okDate(o.next),day:Math.min(31,Math.max(1,+o.day||day(okDate(o.next)).getDate()))});
-const cleanS=o=>o?{...o,currency:CUR.includes(o.currency)?o.currency:null,limits:o.limits&&typeof o.limits==='object'?{...o.limits}:{},goal:o.goal?{name:String(o.goal.name||'').slice(0,60),target:cents(o.goal.target),start:cents(o.goal.start)}:null}:null;
+const cleanS=o=>o?{...o,currency:CUR.includes(o.currency)?o.currency:null,remind:{on:o.remind?.on!==false,days:LEAD[o.remind?.days]?+o.remind.days:3},limits:o.limits&&typeof o.limits==='object'?{...o.limits}:{},goal:o.goal?{name:String(o.goal.name||'').slice(0,60),target:cents(o.goal.target),start:cents(o.goal.start)}:null}:null;
 const bare=o=>{const{id,...r}=o;return r};
 const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
-const S=()=>D.settings||{limits:{},goal:null};
+const S=()=>D.settings||{limits:{},goal:null},rem=()=>S().remind||{on:true,days:3};
+/* bills that are late or inside the reminder window */
+const dueSoon=()=>rem().on?D.plans.filter(p=>p.kind==='bill'&&gap(today(),p.next)<=rem().days).sort((a,b)=>a.next<b.next?-1:1):[];
+const remText=()=>!rem().on?'Bill reminders are off.':owner&&mode==='live'?`Your phone gets a reminder ${rem().days?LEAD[rem().days].toLowerCase()+', ':''}on the day, and if a bill is late.`:`Bills show up on Home ${rem().days?LEAD[rem().days].toLowerCase():'on the day'}.`;
 
 const memStore=(d,keep)=>({
   async put(c,id,o){const v=(c==='entries'?cleanE:cleanP)(id,o),i=d[c].findIndex(x=>x.id===id);i<0?d[c].push(v):d[c][i]=v;keep?.();draw()},
@@ -444,9 +452,10 @@ const drawHome=()=>{const n=now(),lv=n.total>0?Math.max(0,Math.min(1,n.left/n.to
   $('#hMark').textContent=n.total>0?`${Math.round(lv*100)}% of your money left`:'';
   const top=Math.max(n.total,n.spent+n.due+n.saved,1),w=x=>x/top*100;
   const row=(l,v,sub,bars,a,b)=>`<button data-a="${a}" data-v="${b}"><span class="line"><span>${l}</span><span class="fig">${usd(v)}</span></span><span class="track">${bars}</span>${sub?`<span class="small mute">${sub}</span>`:''}</button>`;
-  $('#homeL').innerHTML=`<section><div class="head"><h2>Where it stands</h2></div><div class="flow">${row('Came in',n.got,n.coming?`${usd(n.coming)} more expected by ${end}`:'',bar('var(--in)',w(n.got))+(n.coming?bar('var(--in2)',w(n.coming)):''),'go',1)}${row('Went out',n.spent,'',bar('var(--out)',w(n.spent)),'go',1)}${row('Bills still to pay',n.due,n.nb?`${n.nb} ${n.nb>1?'payments':'payment'} by ${end}`:'Nothing left to pay this month',bar('var(--out2)',w(n.due)),'go',2)}${row('Put aside',n.saved,'',bar('var(--in)',w(n.saved)),'go',3)}</div></section>`;
-  const nx=[...D.plans].filter(p=>gap(today(),p.next)<32).sort((a,b)=>a.next<b.next?-1:1).slice(0,3),tip=tips()[0];
-  $('#homeR').innerHTML=`<section><div class="head"><h2>Next up</h2>${D.plans.length?`<button class="link" data-a="go" data-v="2">All bills ${ico('chevron-right')}</button>`:''}</div>${nx.length?`<ul class="list">${nx.map(planRow).join('')}</ul>`:`<div class="empty"><p>Add your bills and paydays once. They'll show up here before they're due.</p><button class="btn sm" data-a="newbill">Add a bill</button></div>`}</section>${tip?`<section class="tipcard"><h2>${esc(tip.t)}</h2><p>${esc(tip.b)}</p><button class="btn sm ghost" data-a="go" data-v="3">Ways to save</button></section>`:''}`};
+  const al=dueSoon(),lateN=al.filter(p=>p.next<today()).length;
+  $('#homeL').innerHTML=(al.length?`<section class="alert"><h2>${ico('bell')}${lateN?`${lateN} ${lateN>1?'bills are':'bill is'} late`:al.length>1?`${al.length} bills are due soon`:`${esc(al[0].name)} is due ${near(al[0].next)}`}</h2><ul class="list">${al.slice(0,5).map(planRow).join('')}</ul>${al.length>5?'<button class="link" data-a="go" data-v="2">See all bills</button>':''}</section>`:'')+`<section><div class="head"><h2>Where it stands</h2></div><div class="flow">${row('Came in',n.got,n.coming?`${usd(n.coming)} more expected by ${end}`:'',bar('var(--in)',w(n.got))+(n.coming?bar('var(--in2)',w(n.coming)):''),'go',1)}${row('Went out',n.spent,'',bar('var(--out)',w(n.spent)),'go',1)}${row('Bills still to pay',n.due,n.nb?`${n.nb} ${n.nb>1?'payments':'payment'} by ${end}`:'Nothing left to pay this month',bar('var(--out2)',w(n.due)),'go',2)}${row('Put aside',n.saved,'',bar('var(--in)',w(n.saved)),'go',3)}</div></section>`;
+  const nx=D.plans.filter(p=>!al.includes(p)&&gap(today(),p.next)<32).sort((a,b)=>a.next<b.next?-1:1).slice(0,3),tip=tips()[0];
+  $('#homeR').innerHTML=`<section><div class="head"><h2>Next up</h2>${D.plans.length?`<button class="link" data-a="go" data-v="2">All bills ${ico('chevron-right')}</button>`:''}</div>${nx.length?`<ul class="list">${nx.map(planRow).join('')}</ul>`:al.length?'<p class="mute">Nothing else in the next month.</p>':`<div class="empty"><p>Add your bills and paydays once. They'll show up here before they're due.</p><button class="btn sm" data-a="newbill">Add a bill</button></div>`}</section>${tip?`<section class="tipcard"><h2>${esc(tip.t)}</h2><p>${esc(tip.b)}</p><button class="btn sm ghost" data-a="go" data-v="3">Ways to save</button></section>`:''}`};
 
 const nice=x=>{const p=10**Math.floor(Math.log10(x||1)),k=x/p;return(k<=1?1:k<=2?2:k<=3?3:k<=5?5:10)*p};
 const entryRow=e=>{const[c,i]=catOf(e.type,e.cat),name=e.note||c;return`<li><button class="row" data-a="entry" data-v="${esc(e.id)}"><span class="ic ${e.type==='out'?'':e.type}">${ico(i)}</span><span><b>${esc(name)}</b>${name!==c?`<small>${esc(c)}</small>`:''}</span><span class="amt">${e.type==='in'?'+':'−'}${usd(e.amount)}</span></button></li>`};
@@ -472,7 +481,8 @@ const drawBills=()=>{const n=now(),t=today(),bills=D.plans.filter(p=>p.kind==='b
   const done=inM(n.m,'out').filter(e=>e.plan).length,all=done+n.nb,avg=bills.reduce((a,p)=>a+p.amount*PERMONTH[p.freq],0);
   $('#billTop').innerHTML=`<h1>Bills</h1><p style="margin-top:14px;font-weight:600">Still to pay this month</p><p class="fig big">${usd(n.due)}</p>${all?`<div class="pips" role="img" aria-label="${done} of ${all} paid">${Array.from({length:Math.min(all,24)},(_,i)=>`<i class="${i<Math.round(done/all*Math.min(all,24))?'on':''}"></i>`).join('')}</div><p style="margin-top:-8px">${done} of ${all} paid${avg?`. Your regular bills average ${big(avg)} a month.`:'.'}</p>`:'<p>Add your bills once and they come back every month.</p>'}`;
   const grp=[['Late',p=>p.next<t],['Next 7 days',p=>p.next>=t&&gap(t,p.next)<8],['Later',p=>gap(t,p.next)>=8]].map(([h,f])=>{const l=bills.filter(f);return l.length?`<section><div class="head" style="margin-bottom:2px"><h2>${h}</h2><span class="amt">${usd(sum(l))}</span></div><ul class="list">${l.map(planRow).join('')}</ul></section>`:''}).join('');
-  $('#billL').innerHTML=(grp||`<div class="empty"><h2>No bills yet</h2><p>Start with the big ones: rent, power, phone, insurance.</p></div>`)+`<div><button class="btn wide" data-a="newbill">${ico('plus')}Add a bill</button></div>`;
+  $('#billL').innerHTML=(grp||`<div class="empty"><h2>No bills yet</h2><p>Start with the big ones: rent, power, phone, insurance.</p></div>`)+`<div><button class="btn wide" data-a="newbill">${ico('plus')}Add a bill</button><button class="rem" data-a="settings">${ico('bell')}<span>${remText()}</span><b>Change</b></button></div>`;
+  const bn=dueSoon().length,bd=$('#badge');bd.hidden=!bn;bd.textContent=bn;bd.setAttribute('aria-label',`${bn} due soon or late`);
   const m=month(ui.cal),ws=(()=>{try{const l=new Intl.Locale(navigator.language);return((l.getWeekInfo?.()||l.weekInfo)?.firstDay??7)%7}catch{return 0}})(),lead=(m.d.getDay()-ws+7)%7,by={};
   for(const p of D.plans)for(const d of dates(p,m.a,m.b))(by[d]??=[]).push({n:p.name,a:p.amount,pay:p.kind==='payday'});
   for(const e of inM(m))if(e.plan)(by[e.date]??=[]).push({n:e.note,a:e.amount,pay:e.type==='in',done:1});
@@ -581,12 +591,12 @@ const VIEW={
   review(c){return`<form class="sheet" data-s="review">${headr(`I found ${c.items.length} things`)}<p class="mute">Tap one to fix it before you add them.</p><ul class="list">${c.items.map((x,i)=>{const ty=x.type==='payday'?'in':x.type==='bill'?'out':x.type,[cn,ic]=catOf(ty,x.cat);return`<li><button type="button" class="row" data-a="fix" data-v="${i}"><span class="ic ${ty==='out'?'':ty}">${ico(ic)}</span><span><b>${esc(x.name||cn)}</b><small>${x.type==='bill'||x.type==='payday'?`${TT[x.type][1]}, ${FREQ[x.freq].toLowerCase()}, next ${near(x.date)}`:`${TT[x.type][1]}, ${near(x.date)}`}</small></span><span class="amt">${ty==='in'?'+':'−'}${usd(x.amount)}</span></button><button type="button" class="round" data-a="drop" data-v="${i}" aria-label="Leave out ${esc(x.name)}">${ico('x')}</button></li>`}).join('')}</ul><button class="btn wide main">Add ${c.items.length===1?'it':'all '+c.items.length}</button></form>`},
   limit(c){const u=usual(c.cat);return`<form class="sheet" data-s="limit" novalidate>${headr(`${CATS[c.cat][0]} limit`)}<p class="mute">The most you want to spend on this each month.${u?` You usually spend about ${big(u)}.`:''}</p>${money('f-limit',c.v.amount,'Monthly limit')}<p class="err" role="alert"></p><button class="btn wide">Save limit</button>${S().limits?.[c.cat]?'<button type="button" class="btn wide ghost" data-a="nolimit">Remove limit</button>':''}</form>`},
   goal(c){return`<form class="sheet" data-s="goal" novalidate>${headr('Your goal')}<label class="lab">What are you saving for?<input class="inp" id="g-name" data-f="name" value="${esc(c.v.name)}" maxlength="60" placeholder="Emergency fund" autocomplete="off"></label><div class="lab"><span>How much do you need?</span>${money('g-amount',c.v.amount,'Goal amount')}</div><label class="lab">Already saved before using this app<input class="inp" id="g-start" data-f="start" inputmode="decimal" value="${esc(c.v.start)}" placeholder="0" autocomplete="off"></label><p class="err" role="alert"></p><button class="btn wide">Save goal</button></form>`},
-  settings(){return`<div class="sheet">${headr('Settings')}<label class="lab">Currency<select class="inp" id="s-cur">${CUR.map(c=>`<option ${c===cur()?'selected':''}>${c}</option>`).join('')}</select></label><button class="btn ghost wide" data-a="csv">Copy everything as a spreadsheet</button><button class="btn ghost wide danger" data-a="erase">Erase all my numbers</button><p class="small mute">${mode==='live'?'Your numbers are saved to your account and only you can see them. If you type something tricky into the box on Home, Claude reads that one message to sort it out.':mode==='sample'?'You are looking at sample numbers. Nothing here is saved.':'Your numbers are saved in this browser, on this device.'}</p></div>`}};
+  settings(){return`<div class="sheet">${headr('Settings')}<label class="lab">Currency<select class="inp" id="s-cur">${CUR.map(c=>`<option ${c===cur()?'selected':''}>${c}</option>`).join('')}</select></label><label class="lab">Remind me about bills<select class="inp" id="s-rem">${Object.entries(LEAD).map(([k,n])=>`<option value="${k}" ${rem().on&&rem().days==k?'selected':''}>${n}</option>`).join('')}<option value="off" ${rem().on?'':'selected'}>Don't remind me</option></select></label>${owner&&mode==='live'?'<p class="small mute">Checked once a day. Reminders come through the Claude app on your phone, on the due day too, and stop when you tap Paid.</p>':''}<button class="btn ghost wide" data-a="csv">Copy everything as a spreadsheet</button><button class="btn ghost wide danger" data-a="erase">Erase all my numbers</button><p class="small mute">${mode==='live'?'Your numbers are saved to your account and only you can see them. If you type something tricky into the box on Home, Claude reads that one message to sort it out.':mode==='sample'?'You are looking at sample numbers. Nothing here is saved.':'Your numbers are saved in this browser, on this device.'}</p></div>`}};
 const sheet=(c,quiet)=>{ui.cur=c;dlg.classList.remove('bye');dlg.innerHTML=VIEW[c.k](c);if(!dlg.open)dlg.showModal();if(!quiet)dlg.scrollTop=0;const a=dlg.querySelector('.money input');if(!quiet)(a&&!a.value?a:$('#dlgT')).focus()};
 const shut=()=>{ui.cur=null;if(!dlg.open)return;if(calm.matches)return dlg.close();dlg.classList.add('bye');setTimeout(()=>{if(!ui.cur){dlg.close();dlg.classList.remove('bye')}},190)};
 dlg.addEventListener('cancel',e=>{e.preventDefault();shut()});dlg.addEventListener('click',e=>{if(e.target===dlg)shut()});
 dlg.addEventListener('input',e=>{const f=e.target.dataset.f;if(f&&ui.cur?.v){ui.cur.v[f]=e.target.value;const p=dlg.querySelector('.err');if(p)p.textContent=''}});
-dlg.addEventListener('change',e=>{if(e.target.id==='s-cur'){setS({currency:e.target.value})}});
+dlg.addEventListener('change',e=>{if(e.target.id==='s-cur'){setS({currency:e.target.value})}if(e.target.id==='s-rem'){const v=e.target.value;setS({remind:v==='off'?{on:false,days:rem().days}:{on:true,days:+v}}).then(ok=>ok&&toast(v==='off'?'Bill reminders are off.':`Reminders set: ${LEAD[v].toLowerCase()}.`))}});
 const fresh=(type,o={})=>({k:'item',type,v:{amount:'',name:'',cat:'',date:today(),freq:type==='payday'?'biweekly':'monthly',...o}});
 const commit=x=>{if(x.type==='bill'||x.type==='payday'){const id=x.id||newId();return[put('plans',id,{kind:x.type,name:x.name,amount:x.amount,cat:x.cat,freq:x.freq,next:x.date,day:x.day||day(x.date).getDate()}),'plans',id]}const id=x.id||newId();return[put('entries',id,{type:x.type,amount:x.amount,cat:x.type==='save'?'save':x.cat,note:x.name||'',date:x.date,at:x.at||Date.now(),plan:x.plan||''}),'entries',id]};
 const bump=()=>{try{navigator.vibrate?.(12)}catch{}};
@@ -689,7 +699,7 @@ const start=async st=>{if(st&&typeof st==='object')for(const k of Object.keys(ui
   if(!window.claude?.use){realMode='local';realStore=localStore();if(!ui.sample){store=realStore;open()}return}
   const slow=setTimeout(()=>{if(mode==='load')stuck('This is taking longer than usual. Still trying.')},10000);
   claude.use('sample').then(s=>sampler=s,()=>{});
-  const[db,user]=await Promise.all([claude.use('db').catch(()=>null),claude.use('user').catch(()=>null)]),uid=await user?.id?.();clearTimeout(slow);
+  const[db,user]=await Promise.all([claude.use('db').catch(()=>null),claude.use('user').catch(()=>null)]),uid=await user?.id?.();owner=(await user?.isOwner?.().catch(()=>false))??false;clearTimeout(slow);
   if(!db||!uid){if(mode==='load')stuck("Your numbers can't be saved in this view. Open the app while signed in to Claude, or try it with sample numbers.");return}
   realStore=dbStore(db,uid);if(!ui.sample)store=realStore};
 let shownDay=today();setInterval(()=>{if(today()!==shownDay){shownDay=today();draw()}},60000);
