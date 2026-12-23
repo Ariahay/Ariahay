@@ -39,9 +39,9 @@ h1:focus{outline:none}
 
 /* header */
 header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
-#top{background:var(--navy);color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:0 2rem;padding:0 var(--g);font-weight:600;font-size:.92rem}
-#top a{color:#fff;min-height:44px;display:inline-flex;align-items:center;gap:.4em}#top [lang=es]{margin-left:auto}
-#big{border:2px solid #9db8de;background:none;color:#fff;border-radius:99px;padding:.15rem 1rem;min-height:44px;margin:4px 0;font-weight:700;cursor:pointer}
+#top{background:var(--navy);color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:0 1.6rem;padding:0 var(--g);font-weight:600;font-size:.92rem}#big{margin-left:-.8rem}
+#top a{color:#fff;min-height:44px;display:inline-flex;align-items:center;gap:.4em}#lang{margin-left:auto}
+#lang,#big{border:2px solid #9db8de;background:none;color:#fff;border-radius:99px;padding:.15rem 1rem;min-height:44px;margin-block:4px;font-weight:700;cursor:pointer}
 #big[aria-pressed=true]{background:#fff;color:#1b3f7a}
 header .wrap{display:flex;align-items:center;gap:1rem;padding:.6rem var(--g);max-width:none}
 .logo{display:block;width:clamp(150px,17vw,214px);flex:none}.logo svg{display:block;width:100%;height:auto}
@@ -52,7 +52,7 @@ header nav a:hover{background:var(--sky)}header nav a[aria-current]{color:var(--
 header .btn{min-height:2.7rem;padding:.35rem 1.2rem;white-space:nowrap}.cw{display:none}
 #tabs{display:none}
 
-[hidden]{display:none!important}
+[hidden],html[lang=es] .en{display:none!important}
 
 /* page change: the new page opens in a widening circle, the header stays put */
 header{view-transition-name:head}#tabs{view-transition-name:tabs}
@@ -92,7 +92,7 @@ header{view-transition-name:head}#tabs{view-transition-name:tabs}
 .cats img{position:absolute;right:-3%;bottom:-7%;width:min(78%,410px);z-index:-1;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
 .cats a{padding-bottom:5.2rem}
 .cats a:hover img{transform:translate(-3%,-3%) scale(1.05)}
-.cats a:nth-child(n+3){min-height:380px}.cats a:nth-child(n+3) img{width:min(80%,300px);bottom:-5%}
+.cats a:nth-child(n+3){min-height:380px}.cats a:nth-child(n+3) img{width:min(72%,268px);bottom:-5%}
 
 .cats a:nth-child(n+6){grid-column:span 6;min-height:340px}.cats a:nth-child(7){background:var(--navy)}.cats a:nth-child(7) *{color:#fff}
 .brands{display:flex;flex-wrap:wrap;align-items:baseline;gap:.6rem 2.4rem;margin-top:2.6rem;padding-top:1.6rem;border-top:2px solid var(--line)}
@@ -142,7 +142,7 @@ ol.steps{list-style:none;margin:1.8rem 0 0;padding:0;display:grid;gap:1.5rem}
 .cov .field select{font-size:1.1rem;text-overflow:ellipsis;min-height:3.4rem;border-color:var(--head)}#payimg{background:var(--tile);border-radius:26px;margin-top:1.1rem;width:100%;aspect-ratio:1.15;object-fit:contain}.sky #payimg{background:light-dark(#fff,#2a4774)}
 .pays{display:grid;gap:14px}
 .pays>div{border-radius:22px;padding:1.2rem 1.5rem;background:var(--card);display:grid;grid-template-columns:3rem 1fr;gap:0 1.1rem}.pays .dot{width:3rem;height:3rem;border-radius:50%;background:light-dark(#1d6b45,#1f7a4f);color:#fff;display:grid;place-items:center;grid-row:1/4;font:700 1.6rem/1 var(--display)}.pays .no .dot{background:light-dark(#5b6679,#5d6c86)}.pays .ask .dot{background:var(--navy)}.pays .ic{stroke-width:2.8}
-.pays b{font:600 1.4rem/1.15 var(--display);margin:.1rem 0 .4rem;color:var(--head)}.pays p{color:var(--soft)}
+.pays b{font:600 min(1.4rem,6.6vw)/1.15 var(--display);margin:.1rem 0 .4rem;color:var(--head)}.pays p{color:var(--soft)}
 ul.ck{list-style:none;padding:0;margin:1.2rem 0 0;display:grid;gap:.85rem}
 .ck li{display:grid;grid-template-columns:1.6rem 1fr;gap:.7rem}.btn.lead{min-height:3.4rem;font-size:1.15rem}.hero .acc{display:grid;grid-template-columns:1.7rem 1fr;gap:.6rem;font-size:1rem;color:var(--ink)}.acc .ic{color:var(--mark);margin-top:.1em}.ck .ic{color:var(--mark);margin-top:.12em;stroke-width:2.6}.navy .ck .ic{color:#ff8d91}
 details{border-top:2px solid var(--line);padding:.35rem 0}details:last-of-type{border-bottom:2px solid var(--line)}
@@ -156,6 +156,7 @@ details[open] summary::after{rotate:225deg}details p{padding:0 0 1rem;color:var(
 form{display:grid;gap:1.1rem;background:var(--sky);border-radius:30px;padding:clamp(20px,3vw,36px)}
 #list{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;margin:0;padding:0}
 #list li{display:flex;align-items:center;gap:.3rem;background:var(--card);border-radius:99px;padding:.15rem .3rem .15rem .95rem;font-weight:600}
+#list li button{flex:none}
 #list li.none{background:none;padding:0;gap:0 .8rem;flex-wrap:wrap}#list .none a{display:inline-flex;align-items:center;min-height:46px}
 #list button{border:0;background:none;width:2.5rem;height:2.5rem;cursor:pointer;display:grid;place-items:center;border-radius:50%}
 #out{background:var(--card);border-radius:20px;padding:1.2rem;display:grid;gap:.9rem}#out[hidden]{display:none}
@@ -168,7 +169,7 @@ dialog::backdrop{background:#0b1a33b3}
 dialog[open]{animation:pop .38s cubic-bezier(.2,.9,.25,1.05)}@keyframes pop{from{transform:translateY(34px) scale(.94)}}
 .dlg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}.dlg .row{gap:.6rem}.nb,[data-b=phone],[data-b=fax]{white-space:nowrap}.ctl{flex-wrap:wrap}
 .dlg .ph{background:var(--tile);display:grid;place-items:center;padding:12px}
-.dlg .bd h2{padding-right:5.5rem}.dlg .bd{padding:clamp(20px,3vw,38px);display:grid;gap:1rem;align-content:start}
+.dlg .bd h2{padding-right:7.6rem}.dlg .bd{padding:clamp(20px,3vw,38px);display:grid;gap:1rem;align-content:start}
 .dlg dl{margin:0;display:grid;gap:.75rem}.dlg dt{font-weight:700}.dlg dd{margin:0;color:var(--soft)}
 #x{position:sticky;float:right;margin:14px 14px -74px 0;top:14px;z-index:2;display:flex;align-items:center;gap:.35rem;min-height:3rem;padding:.2rem 1.1rem;border-radius:99px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;cursor:pointer}
 
@@ -189,7 +190,7 @@ footer a{color:#fff;display:inline-flex;align-items:center;min-height:46px}foote
 html.big .num{display:none}html.big .cw{display:inline}
 @media(max-width:1240px){html.big header nav a{padding:.6rem .4rem;font-size:.84rem}}
 @media(max-width:940px){
-header nav{display:none}header .btn{margin-left:auto}#top a{display:none}#top [lang=es]{margin:0 auto 0 0}body{padding-bottom:84px}#bar{bottom:96px}
+header nav{display:none}header .btn{margin-left:auto}#top a,#top .hrs{display:none}#top{justify-content:space-between}#lang,#big{margin-inline:0}body{padding-bottom:84px}#bar{bottom:96px}
 #tabs{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;inset:auto 0 0;z-index:18;background:var(--card);border-top:1px solid var(--line);padding:6px 6px max(6px,env(safe-area-inset-bottom,0px))}
 #tabs a{display:grid;justify-items:center;gap:2px;font-size:min(.84rem,4.4vw);font-weight:600;text-decoration:none;color:var(--ink);padding:7px 0;border-radius:14px}
 #tabs a[aria-current]{color:#fff;background:var(--navy)}
@@ -197,7 +198,7 @@ header nav{display:none}header .btn{margin-left:auto}#top a{display:none}#top [l
 .cats a,.cats a:nth-child(-n+2){grid-column:span 6;min-height:300px}.cats a:nth-child(1){grid-column:span 12}.cats a:nth-child(2){grid-column:span 12}.cats a:nth-child(5){grid-column:span 12}
 .spin,.two{grid-template-columns:minmax(0,1fr)}.stage{width:min(88%,460px);order:-1}
 .how{padding-top:min(94vw,625px)}.how .orb{width:min(96vw,640px);left:-24vw;top:-60px;translate:none}.how .txt{width:auto;margin:0}
-.dlg{grid-template-columns:minmax(0,1fr)}.dlg .ph img{max-height:42vh;object-fit:contain}
+.dlg{grid-template-columns:minmax(0,1fr)}.dlg .ph img{max-height:42vh;object-fit:contain}.dlg .bd h2{padding-right:0}
 footer .wrap{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.cov{grid-template-columns:minmax(0,1fr)}#payimg{aspect-ratio:1.7}.pays>div{padding:1.1rem 1.2rem;gap:0 .9rem}}
 @media(max-width:700px){#filters{display:none}#showbox{display:grid}}
@@ -229,7 +230,7 @@ html.big .cats a:nth-child(n){padding-right:38%}html.big .cats h3{font-size:min(
 <symbol id="logo" viewBox="-1000 -145 2850 945"><g transform="translate(-1209.6 -359) scale(1.152 1.144)"><g class="lr2"><circle cx="299" cy="299" r="75"/><path d="M211 714C211 713 212 701 211 688C210 600 226 528 252 507C262 500 268 499 326 499C509 499 492 500 495 495C498 491 499 447 498 405C497 358 498 301 499 296C504 277 541 269 636 265C679 264 675 255 624 238C563 218 460 222 410 246C396 253 396 252 399 277C402 318 396 340 375 363C348 394 318 404 274 397C252 394 252 394 241 409C213 447 201 474 192 518L189 534L189 583C189 626 189 634 190 644C192 659 199 693 201 699C202 701 204 706 205 709C207 717 210 719 211 714Z"/><path d="M722 971C754 966 775 961 790 954C804 947 804 948 801 923C798 882 804 860 825 837C852 806 882 796 926 803C948 806 948 806 959 791C987 753 999 726 1008 682L1011 666L1011 617C1012 562 1011 560 1004 524C993 473 988 469 989 512C990 600 974 672 948 693C938 700 932 701 874 701C691 701 708 700 705 705C702 709 701 753 702 795C703 842 702 899 701 904C696 923 659 931 564 935C521 936 525 945 576 962C614 974 679 978 722 971Z"/><circle cx="900" cy="900" r="75"/></g><g class="lb2"><path d="M952 619C960 608 963 595 965 572C966 564 967 552 968 546C972 504 964 445 950 418C944 404 945 405 912 405C875 405 868 403 839 384C831 378 820 366 812 354C810 352 807 348 806 346C797 335 793 312 794 278L795 256L788 248C781 241 765 230 754 224C737 215 724 210 709 205L692 200L666 200C647 201 639 201 633 203C627 204 624 204 620 203C616 203 610 203 605 203C600 204 594 204 592 204C587 204 578 207 578 208C578 210 584 211 598 213C640 219 686 237 697 254C707 269 707 270 707 390C707 479 707 478 713 483C720 490 715 489 804 490C850 490 889 490 893 490C918 492 931 516 936 569C941 622 944 632 952 619Z"/><circle cx="899" cy="299" r="73"/><path d="M567 997C573 996 576 996 580 997C584 997 590 997 595 997C600 996 606 996 608 996C613 996 622 993 622 992C622 990 616 989 602 987C560 981 514 963 503 946C493 931 493 930 493 810C493 721 493 722 487 717C480 710 485 711 396 710C350 710 311 710 307 710C282 708 269 684 264 631C258 571 254 563 242 592C237 604 236 608 235 628C234 636 233 648 232 654C228 696 236 755 250 782C256 796 255 795 288 795C325 795 332 797 361 816C369 822 380 834 388 846C390 848 393 852 394 854C403 865 407 888 406 922L405 944L412 952C419 959 435 970 446 976C463 985 475 990 490 995L506 1000L533 1000C553 999 561 999 567 997Z"/><circle cx="300" cy="900" r="73"/></g></g><path class="lb" fill-rule="evenodd" d="M43 318 160 52h21L298 318h-30L230 232H112L74 318zM124 206h93L171 113zM377 52h28v240h102v26H377zM585 52h28v240h103v26H585z"/><path class="lr" d="M909 50h148v26h-60v242h-28V76h-60zM1131 50h28v268h-28zM1246 318 1284 50h8l107 216L1508 50h8l37 268h-28L1501 125l-97 193h-10L1298 125l-25 193zM1647 50h158v26h-130v84h130v26h-130v106h130v26h-158z"/><path class="lk" fill="none" stroke-width="18" d="M60 356V552M60 480C60 440 85 417 118 417 150 417 165 440 165 475V552M252 474H378A63.5 64 0 1 0 373 510M591 411V552M590 481A63 64 0 1 0 464 481 63 64 0 1 0 590 481M685 356V552M797 356V552M764 420H836M910 356V552M910 480C910 440 935 417 968 417 1001 417 1016 440 1016 475V552M1235 446A70 64 0 1 0 1235 522M1453 415V555M1452 485A65 64 0 1 0 1322 485 65 64 0 1 0 1452 485M1541 415V556M1541 485C1541 440 1562 420 1604 421M1670 465H1832A81 80 0 1 0 1826 507"/></symbol>
 </defs></svg>
 
-<div id="top" role="region" aria-label="Store information"><a data-map><span data-b="address"></span></a><span lang="es">Se habla español</span><button id="big" type="button" aria-pressed="false">Bigger text</button></div>
+<div id="top" role="region" aria-label="Store information"><a data-map><span data-b="address"></span></a><span class="hrs" data-b="hours"></span><button id="lang" type="button" lang="es">En español</button><button id="big" type="button" aria-pressed="false">Bigger text</button></div>
 <header><div class="wrap">
 <a class="logo" href="#home" aria-label="All Time Healthcare, home"><svg viewBox="-1000 -145 2850 945"><use href="#logo" x="-1000" y="-145" width="2850" height="945"/></svg></a>
 <nav aria-label="Main"><a href="#home">Home</a><a href="#equipment">Equipment</a><a href="#coverage">Coverage</a><a href="#providers">For doctors</a><a href="#contact">Contact</a></nav>
@@ -279,7 +280,7 @@ html.big .cats a:nth-child(n){padding-right:38%}html.big .cats h3{font-size:min(
 <ol class="steps">
 <li><span class="dot"><svg class="ic"><use href="#i-phone"/></svg></span><div><h3>Call or send a request</h3><p>Tell us what is hard to do at home right now. We will suggest what can help.</p></div></li>
 <li><span class="dot"><svg class="ic"><use href="#i-shield"/></svg></span><div><h3>We check your coverage</h3><p>We verify your benefits and work with your doctor on the paperwork, before you pay anything.</p></div></li>
-<li><span class="dot"><svg class="ic"><use href="#i-tape"/></svg></span><div><h3>We find the right fit</h3><p>We help you measure, and samples are available for many incontinence products.</p></div></li>
+<li><span class="dot"><svg class="ic"><use href="#i-tape"/></svg></span><div><h3>We find the right fit</h3><p>We help you measure and go over the sizes and choices with you.</p></div></li>
 <li><span class="dot"><svg class="ic"><use href="#i-box"/></svg></span><div><h3>It comes to you</h3><p>Supplies arrive in plain, unmarked boxes. You can also pick up at our store.</p></div></li>
 </ol></div></div></section>
 
@@ -290,7 +291,7 @@ html.big .cats a:nth-child(n){padding-right:38%}html.big .cats h3{font-size:min(
 <details><summary>Does Medicare pay for adult briefs?</summary><p>Original Medicare does not cover briefs, pull-ups or bed pads. Nevada Medicaid may, with a doctor's order. Some Medicare Advantage plans offer extra help.</p></details>
 <details><summary>Do I need a prescription?</summary><p>Not for everyday supplies you pay for yourself. If you want insurance to pay, your doctor needs to write an order. We can help with that paperwork.</p></details>
 <details><summary>Which areas do you serve?</summary><p>Las Vegas, North Las Vegas, Henderson and Summerlin.</p></details>
-<details><summary lang="es">¿Hablan español?</summary><p lang="es">Sí, se habla español. Llámenos y con gusto le ayudamos.</p></details>
+<details class="en"><summary lang="es">¿Hablan español?</summary><p lang="es">Sí, se habla español. Llámenos y con gusto le ayudamos.</p></details>
 <details><summary>Will the neighbors know what is in the box?</summary><p>No. Supplies come in plain boxes with nothing on the outside about what is inside.</p></details>
 </div></div></section>
 </div>
@@ -337,7 +338,7 @@ html.big .cats a:nth-child(n){padding-right:38%}html.big .cats h3{font-size:min(
 <div class="view" id="v-contact" hidden>
 <section class="band" style="padding-top:clamp(30px,4vw,56px)"><div class="wrap two">
 <div><h1 tabindex="-1">Talk to a person</h1><p style="margin-top:.9rem;font-size:1.1rem">Call, email or stop by. Or fill in the form and we'll have what we need to help you quickly.</p>
-<dl class="info"><div><dt id="callword">Call</dt><dd><a data-tel data-b="phone"></a></dd></div><div><dt>Email</dt><dd><a data-mail data-b="email"></a></dd></div><div><dt>Fax</dt><dd data-b="fax"></dd></div><div><dt>Store</dt><dd><a data-map data-b="address"></a></dd></div><div data-row><dt>Hours</dt><dd data-b="hours"></dd></div><div><dt>Languages</dt><dd>English and Spanish. <span lang="es">Se habla español.</span></dd></div><div><dt>We deliver to</dt><dd>Las Vegas, North Las Vegas, Henderson and Summerlin</dd></div></dl>
+<dl class="info"><div><dt id="callword">Phone</dt><dd><a data-tel data-b="phone"></a></dd></div><div><dt>Email</dt><dd><a data-mail data-b="email"></a></dd></div><div><dt>Fax</dt><dd data-b="fax"></dd></div><div><dt>Store</dt><dd><a data-map data-b="address"></a></dd></div><div data-row><dt>Hours</dt><dd data-b="hours"></dd></div><div><dt>Languages</dt><dd>English and Spanish. <span class="en" lang="es">Se habla español.</span></dd></div><div><dt>We deliver to</dt><dd>Las Vegas, North Las Vegas, Henderson and Summerlin</dd></div></dl>
 </div>
 <form id="f" novalidate>
 <h2>Prepare a request</h2>
@@ -358,7 +359,7 @@ html.big .cats a:nth-child(n){padding-right:38%}html.big .cats h3{font-size:min(
 <footer><div class="wrap">
 <div><div class="plate"><svg viewBox="-1000 -145 2850 945" role="img" aria-label="All Time Healthcare"><use href="#logo" x="-1000" y="-145" width="2850" height="945"/></svg></div><p>Home medical equipment and supplies for the Las Vegas valley.</p></div>
 <div><h3>Pages</h3><a href="#equipment">Equipment</a><br><a href="#coverage">Coverage</a><br><a href="#providers">For doctors and case managers</a><br><a href="#contact">Contact</a></div>
-<div><h3>Reach us</h3><a data-tel data-b="phone"></a><br><a data-mail data-b="email"></a><a data-map data-b="address"></a><p data-b="hours"></p><p style="margin-top:.4rem" lang="es">Se habla español</p></div>
+<div><h3>Reach us</h3><a data-tel data-b="phone"></a><br><a data-mail data-b="email"></a><a data-map data-b="address"></a><p data-b="hours"></p><p class="en" style="margin-top:.4rem" lang="es">Se habla español</p></div>
 <p class="small" style="grid-column:1/-1">Coverage depends on your plan and medical need. We verify benefits before shipping. This site does not replace advice from your doctor. Product pictures are illustrations; the brand and model you receive may look different.</p>
 </div></footer>
 
@@ -373,7 +374,8 @@ const BUSINESS = {
   fax:     '(702) 836-9874',
   email:   'alltimehealthcare19@gmail.com',
   address: '6285 McLeod Dr #3, Las Vegas, NV 89120',
-  hours:   '',              // for example 'Monday to Friday, 9 am to 5 pm'. Hidden while empty
+  hours:   'Monday to Friday, 9 am to 5 pm',
+  hoursEs: 'Lunes a viernes, de 9 am a 5 pm',
   takesTexts: false         // set to true if the phone number can receive text messages
 };
 
@@ -383,13 +385,14 @@ const POWER = 'You must need it to get around inside your home. Your doctor has 
 const BATH = 'Original Medicare treats this as a comfort item, so it does not pay for it.';
 const CARE = 'Original Medicare does not pay for these. Some Medicare Advantage plans offer extra help.';
 const NVM = 'Nevada Medicaid may pay when your doctor documents the medical need. Some items need approval first.';
+const LIMITS = 'Nevada Medicaid may pay with a doctor\'s order. Age and monthly quantity limits apply.';
 const ASK = 'It depends on your plan and your medical need. We will check for you.';
 
 const CATS = [
   ['mobility','Wheelchairs and scooters','Manual, power and travel models.','wheelchair'],
   ['beds','Beds and patient lifts','Safer nights and safer transfers.','bed'],
   ['seating','Lift chairs and seating','Stand up easier. Sit in comfort.','liftchair'],
-  ['walking','Walking aids','Steady support for every step.','rollator'],
+  ['walking','Walking aids and arm slings','Steady support for every step.','rollator'],
   ['care','Incontinence and baby care','Dignified supplies, delivered to you.','briefs'],
   ['bath','Bathroom safety','Sit, stand and wash with less risk.','showerchair'],
   ['breathing','Breathing treatments','Nebulizers and our Med-Neb program.','nebulizer']
@@ -400,8 +403,9 @@ const ITEMS = [
   {id:'power',c:'mobility',n:'Power wheelchair',s:'Steers with a joystick and turns in small rooms.',k:'electric jazzy travel captain bariatric',opt:'Captain\'s seat, folding, and travel or lightweight styles',fit:'People who cannot push a manual chair or steer a scooter.',tip:'Measure your narrowest doorway before you choose. We can go over the numbers with you.',mc:['Covered in some cases',POWER],md:['May be covered',NVM],spin:1},
   {id:'scooter',c:'mobility',n:'Mobility scooter',s:'Comfortable seat, easy handlebar steering and a front basket.',k:'bariatric travel electric',opt:'Three-wheel and four-wheel models, in all weight capacities',fit:'People who can sit upright, steer and get on and off safely.',tip:'Three wheels turn tighter indoors. Four wheels feel steadier outside.',mc:['Covered in some cases',POWER],md:['May be covered',NVM],spin:1},
   {id:'walker',c:'walking',n:'Folding walker',s:'Light aluminum frame that folds flat.',k:'bariatric tray',opt:'Standard, with front wheels, or with a tray',fit:'People who need firm support with each step.',tip:'Stand tall with your arms relaxed. The grips should line up with the crease of your wrist.',mc:['Often covered',BUY],md:['May be covered',NVM]},
-  {id:'rollator',c:'walking',n:'Rollator with seat',s:'Four wheels, hand brakes, a padded seat and a bag.',opt:'Standard and heavy-duty',fit:'People who walk well but need to stop and rest.',tip:'Always lock both brakes before you sit down.',mc:['Often covered',BUY],md:['May be covered',NVM]},
+  {id:'rollator',c:'walking',n:'Rollator with seat',k:'walker wheels wheeled',s:'Four wheels, hand brakes, a padded seat and a bag.',opt:'Standard and heavy-duty',fit:'People who walk well but need to stop and rest.',tip:'Always lock both brakes before you sit down.',mc:['Often covered',BUY],md:['May be covered',NVM]},
   {id:'cane',c:'walking',n:'Walking canes',s:'Adjustable canes for a little extra balance.',opt:'Single tip, or a four-foot base',fit:'Mild balance trouble or weakness on one side.',tip:'Hold the cane on your stronger side. The handle should reach the crease of your wrist.',mc:['Often covered',BUY],md:['May be covered',NVM]},
+  {id:'armsling',c:'walking',n:'Arm sling',k:'shoulder brace immobilizer support',s:'Holds your arm gently against your body.',opt:'Call us for sizes and styles',fit:'An injury or surgery on the arm, wrist or shoulder.',tip:'Your elbow should sit all the way back in the pouch, with your hand a little higher than your elbow.',mc:['Ask us',ASK],md:['Ask us',ASK]},
   {id:'bed',c:'beds',n:'Electric hospital bed',k:'homecare bariatric',s:'Raises your head and knees at the touch of a button.',opt:'Beds, mattresses and side rails',fit:'People who need to change position often, or need help getting in and out.',tip:'Most take a 36 by 80 inch mattress. Leave room to walk along at least one side.',mc:['Often covered',RENT],md:['May be covered',NVM]},
   {id:'airmattress',c:'beds',n:'Pressure relief mattress',s:'Air cells fill and empty in turns to ease pressure on skin.',k:'overlay low air loss alternating pad wound',opt:'Low air loss, alternating pressure pads and mattress overlays',fit:'People who spend most of the day in bed or have had pressure sores.',tip:'Use one loose sheet on top. Thick padding blocks the air from doing its job.',mc:['Covered in some cases','Part B may cover it when your doctor documents a pressure sore or a high risk of one. Some types need approval first.'],md:['May be covered',NVM]},
   {id:'patientlift',c:'beds',n:'Patient lift and slings',k:'hoyer hydraulic electric transfer',s:'Moves a person safely between bed, chair and commode.',opt:'Hydraulic or electric Hoyer-style lifts, with slings',fit:'Caregivers helping someone who cannot stand.',tip:'Measure the space under your bed. The legs of the lift need to roll beneath it.',mc:['Often covered',BUY],md:['May be covered',NVM]},
@@ -414,8 +418,8 @@ const ITEMS = [
   {id:'tubbench',c:'bath',n:'Tub transfer bench',s:'Sit down outside the tub, then slide across.',opt:'Fits most bathtubs',fit:'People who cannot safely step over the side of the tub.',tip:'Two legs go inside the tub and two stay outside. Check that all four sit firmly.',mc:['Usually not covered',BATH],md:['Ask us',ASK]},
   {id:'raisedseat',c:'bath',n:'Raised toilet seat',s:'Extra height, so sitting and standing are easier.',opt:'With or without arms',fit:'Sore knees or hips, and recovery after surgery.',tip:'Look at your toilet bowl first. Round and long bowls take different seats.',mc:['Usually not covered',BATH],md:['Ask us',ASK]},
   {id:'commode',c:'bath',n:'Bedside commode',s:'A toilet beside the bed for nighttime.',opt:'Standard and heavy-duty',fit:'People who cannot reach the bathroom in time or at all.',tip:'Many also work as a raised seat over your own toilet.',mc:['Covered in some cases','Part B covers it when your doctor orders it because you cannot leave your bedroom to use a regular toilet.'],md:['May be covered',NVM]},
-  {id:'briefs',c:'care',n:'Briefs, pull-ups and liners',k:'diapers shields adult underwear prevail mckesson',s:'Tab briefs for overnight, pull-ups for active days, liners for light leaks.',opt:'Adult small to 2XL, plus youth sizes',fit:'Light to heavy leaks, day or night.',tip:'Measure your waist and your hips. Use the larger number to choose your size.',mc:['Not covered',CARE],md:['May be covered','Nevada Medicaid may pay with a doctor\'s order. Age and monthly quantity limits apply.']},
-  {id:'underpads',c:'care',n:'Bed pads (underpads)',k:'chux prevail mckesson',s:'Disposable or washable pads for beds and chairs.',opt:'Disposable 23x36, 30x30 and 30x36 inches. Washable 34x36 and 34x52 inches',fit:'Overnight protection and quick clean-ups.',tip:'Washable pads cost less over time. Disposable pads are easier when you travel.',mc:['Not covered',CARE],md:['May be covered','Nevada Medicaid may pay with a doctor\'s order. Age and monthly quantity limits apply.']},
+  {id:'briefs',c:'care',n:'Briefs, pull-ups and liners',k:'diapers shields adult underwear prevail mckesson',s:'Tab briefs for overnight, pull-ups for active days, liners for light leaks.',opt:'Adult small to 2XL, plus youth sizes',fit:'Light to heavy leaks, day or night.',tip:'Measure your waist and your hips. Use the larger number to choose your size.',mc:['Not covered',CARE],md:['May be covered',LIMITS]},
+  {id:'underpads',c:'care',n:'Bed pads (underpads)',k:'chux prevail mckesson',s:'Disposable or washable pads for beds and chairs.',opt:'Disposable 23x36, 30x30 and 30x36 inches. Washable 34x36 and 34x52 inches',fit:'Overnight protection and quick clean-ups.',tip:'Washable pads cost less over time. Disposable pads are easier when you travel.',mc:['Not covered',CARE],md:['May be covered',LIMITS]},
   {id:'skincare',c:'care',n:'Wipes, creams and gloves',s:'Gentle wipes, barrier cream and powder-free gloves.',opt:'Wipes 48 or 64 per pack. Cream 4 oz. Gloves small to XL',fit:'Everyday care and caregivers.',tip:'Pat skin dry before barrier cream. A thin layer is enough.',mc:['Not covered',CARE],md:['Ask us','Some plans include wipes and related supplies. We will check yours.']}
 ];
 {const o = CATS.map(c => c[0]); ITEMS.sort((a,b) => o.indexOf(a.c) - o.indexOf(b.c));}
@@ -423,8 +427,91 @@ const SELF = ['Always an option','Pay cash at pickup, or by card over the phone.
 const LISTS = {
   ready:['Your insurance card, front and back','Your doctor\'s name and phone number','Your height, weight and any sizes you know','The width of your narrowest doorway, for beds and chairs','Your delivery address and the best time to reach you'],
   medi:['Your doctor writes an order that says why you need the item at home.','You use a supplier that works with Medicare and accepts its approved price.','After the yearly Part B deductible, you usually pay 20% of that price.','Some items are rented first. Others are bought outright.'],
-  gets:['Benefits checked before we ship','Forms filled in as far as possible, ready for a signature','Help with fit, including samples of many incontinence products','A call to the patient before every repeat shipment','Custom molded seating and complex rehab chairs, with our certified specialist','Bariatric equipment and all weight capacities'],
+  gets:['Benefits checked before we ship','Forms filled in as far as possible, ready for a signature','Help with measuring and choosing the right size','A call to the patient before every repeat shipment','Custom molded seating and complex rehab chairs, with our certified specialist','Bariatric equipment and all weight capacities'],
   fax:['Patient name, date of birth and phone number','Copy of the insurance card','Signed order for the item, with the diagnosis','Recent visit notes that show the need','Name and direct number of your contact person']
+};
+
+/* ---------- Spanish text ----------
+   If you change English wording above or in the page, change the matching line here too. */
+const ES = {
+  // frame of the site
+  'Skip to content':'Saltar al contenido','Store information':'Información de la tienda','Bigger text':'Letra más grande','Main':'Principal','Quick links':'Accesos rápidos','All Time Healthcare, home':'All Time Healthcare, inicio',
+  'Home':'Inicio','Equipment':'Equipo','Coverage':'Cobertura','For doctors':'Para médicos','Contact':'Contacto','Call us':'Llámenos','Call':'Llame al',
+  // home
+  'Pictures of our equipment':'Fotos de nuestro equipo','Sunny bedroom with a navy wheelchair on a round rug and a hospital bed with the head raised':'Recámara soleada con una silla de ruedas azul sobre una alfombra redonda y una cama de hospital con la cabecera levantada','Power wheelchair with a red base':'Silla de ruedas eléctrica con base roja','Red mobility scooter with a front basket':'Escúter eléctrico rojo con canasta al frente','Three plain cardboard boxes delivered at a navy front door':'Tres cajas de cartón sin letreros entregadas frente a una puerta azul',
+  'Home medical equipment, brought to your door in Las Vegas':'Equipo médico para el hogar, hasta su puerta en Las Vegas',
+  'Wheelchairs, beds, lift chairs, incontinence supplies and more. We help you find the right fit, check your coverage and deliver to your home.':'Sillas de ruedas, camas, sillones elevadores, productos para la incontinencia y más. Le ayudamos a encontrar la medida correcta, revisamos su cobertura y se lo llevamos a casa.',
+  'See our equipment':'Vea nuestro equipo','We accept Medicare, Medicaid and private pay.':'Aceptamos Medicare, Medicaid y pago particular.','See what is covered':'Vea qué está cubierto',
+  'Previous picture':'Foto anterior','Next picture':'Foto siguiente','Pause pictures':'Pausar las fotos','Play pictures':'Mover las fotos','Beds and wheelchairs':'Camas y sillas de ruedas','Power chairs and scooters':'Sillas eléctricas y escúteres','Delivered in plain boxes':'Entrega en cajas sin letreros',
+  'What do you need help with?':'¿En qué necesita ayuda?','Brands we carry':'Marcas que manejamos','Take a closer look':'Véalo más de cerca','Press the buttons, or drag the picture, to see it from every side.':'Presione los botones o arrastre la foto para verlo por todos lados.','Turn left':'Girar a la izquierda','Turn right':'Girar a la derecha','Choices and details':'Opciones y detalles','seen from different sides':'vista desde varios lados',
+  'From first call to front door':'De la primera llamada a su puerta','Call or send a request':'Llame o envíe una solicitud','Tell us what is hard to do at home right now. We will suggest what can help.':'Díganos qué le cuesta trabajo hacer en casa. Le sugeriremos qué puede ayudar.','We check your coverage':'Revisamos su cobertura','We verify your benefits and work with your doctor on the paperwork, before you pay anything.':'Verificamos sus beneficios y vemos los papeles con su médico antes de que usted pague algo.','We find the right fit':'Encontramos la medida correcta','We help you measure and go over the sizes and choices with you.':'Le ayudamos a medir y repasamos con usted las tallas y opciones.','It comes to you':'Se lo llevamos','Supplies arrive in plain, unmarked boxes. You can also pick up at our store.':'Los productos llegan en cajas sencillas, sin letreros. También puede recogerlos en nuestra tienda.',
+  'Common questions':'Preguntas frecuentes','If yours is not here, call us. We are happy to talk it through.':'Si no ve su pregunta, llámenos. Con gusto le explicamos.','Will my insurance pay for it?':'¿Lo pagará mi seguro?','It depends on your plan, the item and your medical need. We check your benefits before anything ships.':'Depende de su plan, del artículo y de su necesidad médica. Revisamos sus beneficios antes de enviar cualquier cosa.','See what is often covered':'Vea lo que suele estar cubierto',
+  'Does Medicare pay for adult briefs?':'¿Medicare paga los pañales para adultos?','Original Medicare does not cover briefs, pull-ups or bed pads. Nevada Medicaid may, with a doctor\'s order. Some Medicare Advantage plans offer extra help.':'Medicare Original no cubre pañales, ropa interior desechable ni protectores para cama. Medicaid de Nevada puede cubrirlos con una orden médica. Algunos planes Medicare Advantage ofrecen ayuda adicional.',
+  'Do I need a prescription?':'¿Necesito una receta?','Not for everyday supplies you pay for yourself. If you want insurance to pay, your doctor needs to write an order. We can help with that paperwork.':'No para los productos de uso diario que usted paga. Si quiere que pague el seguro, su médico debe escribir una orden. Podemos ayudarle con esos papeles.','Which areas do you serve?':'¿Qué zonas atienden?','Las Vegas, North Las Vegas, Henderson and Summerlin.':'Las Vegas, North Las Vegas, Henderson y Summerlin.','Las Vegas, North Las Vegas, Henderson and Summerlin':'Las Vegas, North Las Vegas, Henderson y Summerlin','Will the neighbors know what is in the box?':'¿Sabrán los vecinos qué hay en la caja?','No. Supplies come in plain boxes with nothing on the outside about what is inside.':'No. Los productos llegan en cajas sencillas que no dicen por fuera lo que traen.',
+  // equipment
+  'Equipment and supplies':'Equipo y productos','Search':'Buscar','Try walker, lift chair or pads':'Por ejemplo: andador, cama o pañales','Type of equipment':'Tipo de equipo','Show':'Mostrar','Everything':'Todo','item':'artículo','items':'artículos','Nothing matches that. Try another word, or call us and we will look for it.':'No encontramos eso. Pruebe con otra palabra, o llámenos y lo buscamos.','See details':'Ver detalles','On your list':'En su lista','Add to my list':'Agregar a mi lista','Not sure what to choose?':'¿No sabe cuál elegir?','Tell us about the person, the room and what is hard to do. We will help you narrow it down.':'Cuéntenos de la persona, el cuarto y lo que le cuesta trabajo hacer. Le ayudamos a decidir.','Send a request':'Enviar una solicitud',
+  'Close':'Cerrar','Choices':'Opciones','Good for':'Ideal para','Fit tip':'Consejo','We check your own plan before you pay.':'Revisamos su plan antes de que usted pague.','Call about this':'Llame para preguntar','Nevada Medicaid':'Medicaid de Nevada',
+  // coverage
+  'What will insurance pay for?':'¿Qué paga el seguro?','Choose an item to see how it is usually handled. We always check your own plan before you pay.':'Elija un artículo para ver cómo suele cubrirse. Siempre revisamos su plan antes de que usted pague.','What do you need?':'¿Qué necesita?','General information, not a promise of coverage. Your plan, your medical need and your doctor\'s records decide.':'Información general, no es una promesa de cobertura. Lo deciden su plan, su necesidad médica y el expediente de su médico.','Have these ready when you call':'Tenga esto a la mano cuando llame','How Medicare usually works':'Cómo funciona Medicare por lo general','Paying yourself':'Pago por su cuenta',
+  'Often covered':'A menudo está cubierto','May be covered':'Puede estar cubierto','Covered in some cases':'Cubierto en algunos casos','Covered in part':'Cubierto en parte','Usually not covered':'Por lo general no está cubierto','Not covered':'No está cubierto','Ask us':'Pregúntenos','Always an option':'Siempre es una opción',
+  'Pay cash at pickup, or by card over the phone. Call us for today\'s price.':'Pague en efectivo al recogerlo o con tarjeta por teléfono. Llámenos para saber el precio de hoy.',
+  // doctors
+  'Referrals that don\'t add to your day':'Referencias que no le quitan tiempo','For doctors\' offices, case managers and discharge planners across the Las Vegas valley. We verify benefits, prepare the paperwork and only come back to you for signatures.':'Para consultorios médicos, administradores de casos y planificadores de altas en todo el valle de Las Vegas. Verificamos los beneficios, preparamos los papeles y solo le pedimos las firmas.','Hospital bed with side rails and the head raised':'Cama de hospital con barandales y la cabecera levantada','What your office gets':'Lo que recibe su consultorio','What to fax with a referral':'Qué enviar por fax con una referencia','Please don\'t send patient information through this website or by regular email. Use fax or phone.':'Por favor no envíe información de pacientes por este sitio web ni por correo electrónico común. Use el fax o el teléfono.',
+  // contact
+  'Talk to a person':'Hable con una persona','Call, email or stop by. Or fill in the form and we\'ll have what we need to help you quickly.':'Llame, escriba o visítenos. O llene el formulario y tendremos lo necesario para ayudarle rápido.','Phone':'Teléfono','Phone (call or text)':'Teléfono (llamadas o mensajes de texto)','Email':'Correo electrónico','Store':'Tienda','Hours':'Horario','Languages':'Idiomas','English and Spanish.':'Español e inglés.','We deliver to':'Entregamos en',
+  'Prepare a request':'Prepare una solicitud','Items you\'re interested in':'Artículos que le interesan','Nothing yet':'Todavía nada','See equipment':'Ver el equipo','Remove':'Quitar','on your list':'en su lista','Send request':'Enviar solicitud','Your name':'Su nombre','Phone number':'Número de teléfono','Who is it for?':'¿Para quién es?','Me':'Para mí','A family member':'Para un familiar','A patient or client':'Para un paciente o cliente','Best time to call':'¿A qué hora le llamamos?','Any time':'A cualquier hora','Morning':'Por la mañana','Afternoon':'Por la tarde','Anything else?':'¿Algo más?','For example, sizes or a delivery area':'Por ejemplo, tallas o la zona de entrega','Please leave out medical details and insurance numbers. We\'ll ask for those by phone.':'Por favor no incluya datos médicos ni números de seguro. Se los pediremos por teléfono.','Prepare my request':'Preparar mi solicitud','Ready. Now send it to us.':'Listo. Ahora envíenosla.','Text it':'Enviar por mensaje','Email it':'Enviar por correo','Copy it':'Copiar','Copied':'Copiado','Selected, now copy':'Seleccionado, ahora cópielo','Nothing has been sent yet. Choose one of these, or read it to us by phone.':'Todavía no se ha enviado nada. Elija una de estas opciones, o léanosla por teléfono.','Please add your name.':'Por favor escriba su nombre.','Please add a phone number with area code.':'Por favor escriba un número de teléfono con código de área.',
+  // footer
+  'Home medical equipment and supplies for the Las Vegas valley.':'Equipo y productos médicos para el hogar en el valle de Las Vegas.','Pages':'Páginas','For doctors and case managers':'Para médicos y administradores de casos','Reach us':'Comuníquese','Coverage depends on your plan and medical need. We verify benefits before shipping. This site does not replace advice from your doctor. Product pictures are illustrations; the brand and model you receive may look different.':'La cobertura depende de su plan y de su necesidad médica. Verificamos los beneficios antes de enviar. Este sitio no reemplaza los consejos de su médico. Las fotos de los productos son ilustraciones; la marca y el modelo que reciba pueden verse diferentes.',
+  // groups
+  'Wheelchairs and scooters':'Sillas de ruedas y escúteres','Manual, power and travel models.':'Modelos manuales, eléctricos y de viaje.','Beds and patient lifts':'Camas y elevadores de pacientes','Safer nights and safer transfers.':'Noches y traslados más seguros.','Lift chairs and seating':'Sillones elevadores y cojines','Stand up easier. Sit in comfort.':'Levántese más fácil. Siéntese cómodo.','Walking aids and arm slings':'Andadores, bastones y cabestrillos','Steady support for every step.':'Apoyo firme en cada paso.','Incontinence and baby care':'Incontinencia y cuidado del bebé','Dignified supplies, delivered to you.':'Con dignidad y hasta su puerta.','Bathroom safety':'Seguridad en el baño','Sit, stand and wash with less risk.':'Siéntese, párese y báñese con menos riesgo.','Breathing treatments':'Tratamientos para respirar','Nebulizers and our Med-Neb program.':'Nebulizadores y nuestro programa Med-Neb.',
+  // coverage notes
+  [RENT]:'La Parte B lo cubre cuando su médico lo receta para usarlo en casa. Después del deducible anual, por lo general usted paga el 20%. Medicare a menudo lo alquila por 13 meses y después pasa a ser suyo.',
+  [BUY]:'La Parte B lo cubre cuando su médico lo receta para usarlo en casa. Después del deducible anual, por lo general usted paga el 20%.',
+  [POWER]:'Debe necesitarlo para moverse dentro de su casa. Su médico tiene que verlo en persona y escribir una orden, y algunos modelos necesitan aprobación previa.',
+  [BATH]:'Medicare Original lo considera un artículo de comodidad, así que no lo paga.',
+  [CARE]:'Medicare Original no los paga. Algunos planes Medicare Advantage ofrecen ayuda adicional.',
+  [NVM]:'Medicaid de Nevada puede pagarlo cuando su médico documenta la necesidad médica. Algunos artículos necesitan aprobación previa.',
+  [ASK]:'Depende de su plan y de su necesidad médica. Nosotros lo revisamos por usted.',
+  [LIMITS]:'Medicaid de Nevada puede pagarlos con una orden médica. Hay límites de edad y de cantidad por mes.',
+  'Part B may cover it when your doctor documents a pressure sore or a high risk of one. Some types need approval first.':'La Parte B puede cubrirlo cuando su médico documenta una úlcera por presión o un alto riesgo de tenerla. Algunos tipos necesitan aprobación previa.',
+  'Part B may cover it when you are confined to bed and need it to sit up, change position, or get in and out.':'La Parte B puede cubrirla cuando usted no puede dejar la cama y la necesita para sentarse, cambiar de posición, acostarse o levantarse.',
+  'Part B may pay for the lifting motor, but not the chair itself. It applies when severe arthritis or a muscle condition keeps you from standing up on your own.':'La Parte B puede pagar el motor que eleva el asiento, pero no el sillón. Se aplica cuando una artritis grave o una enfermedad muscular no le permite ponerse de pie por su cuenta.',
+  'Part B may cover a cushion or back for your wheelchair when your doctor documents a need for skin protection or positioning.':'La Parte B puede cubrir un cojín o respaldo para su silla de ruedas cuando su médico documenta que lo necesita para proteger la piel o mantener la postura.',
+  'Part B covers nebulizers, and some of the medicine used in them, when your doctor prescribes them for use at home. You usually pay 20% after the yearly deductible.':'La Parte B cubre los nebulizadores, y algunos de los medicamentos que se usan en ellos, cuando su médico los receta para usarlos en casa. Por lo general usted paga el 20% después del deducible anual.',
+  'Medicare does not pay for baby diapers or wipes.':'Medicare no paga pañales ni toallitas para bebé.','Diapers for babies are usually not covered. Older children with a medical need may qualify.':'Los pañales para bebé por lo general no están cubiertos. Los niños mayores con una necesidad médica pueden calificar.',
+  'Part B covers it when your doctor orders it because you cannot leave your bedroom to use a regular toilet.':'La Parte B lo cubre cuando su médico lo ordena porque usted no puede salir de su recámara para usar un inodoro común.',
+  'Some plans include wipes and related supplies. We will check yours.':'Algunos planes incluyen toallitas y productos parecidos. Revisaremos el suyo.',
+  // lists
+  'Your insurance card, front and back':'Su tarjeta del seguro, por los dos lados','Your doctor\'s name and phone number':'El nombre y teléfono de su médico','Your height, weight and any sizes you know':'Su estatura, su peso y las tallas que sepa','The width of your narrowest doorway, for beds and chairs':'El ancho de su puerta más angosta, para camas y sillas','Your delivery address and the best time to reach you':'Su dirección de entrega y la mejor hora para llamarle',
+  'Your doctor writes an order that says why you need the item at home.':'Su médico escribe una orden que dice por qué necesita el artículo en casa.','You use a supplier that works with Medicare and accepts its approved price.':'Usted usa un proveedor que trabaja con Medicare y acepta el precio aprobado.','After the yearly Part B deductible, you usually pay 20% of that price.':'Después del deducible anual de la Parte B, por lo general usted paga el 20% de ese precio.','Some items are rented first. Others are bought outright.':'Algunos artículos primero se alquilan. Otros se compran desde el principio.',
+  'Benefits checked before we ship':'Beneficios verificados antes de enviar','Forms filled in as far as possible, ready for a signature':'Formularios llenos en lo posible, listos para firmar','Help with measuring and choosing the right size':'Ayuda para medir y elegir la talla correcta','A call to the patient before every repeat shipment':'Una llamada al paciente antes de cada envío repetido','Custom molded seating and complex rehab chairs, with our certified specialist':'Asientos moldeados a la medida y sillas de rehabilitación compleja, con nuestro especialista certificado','Bariatric equipment and all weight capacities':'Equipo bariátrico y para todos los pesos',
+  'Patient name, date of birth and phone number':'Nombre, fecha de nacimiento y teléfono del paciente','Copy of the insurance card':'Copia de la tarjeta del seguro','Signed order for the item, with the diagnosis':'Orden firmada del artículo, con el diagnóstico','Recent visit notes that show the need':'Notas de consultas recientes que muestren la necesidad','Name and direct number of your contact person':'Nombre y número directo de su persona de contacto'
+};
+/* name, short line, choices, good for, tip, extra search words */
+const ES_ITEMS = {
+  wheelchair:['Silla de ruedas manual','Desde sillas plegables estándar hasta sillas ligeras a la medida.','Estándar, reclinable, basculante, bariátrica, y ligera a la medida con marco rígido o plegable','Personas que pueden impulsarse con los brazos o que a veces tienen quien les ayude.','Siéntese en una silla firme, mida el ancho de sus caderas y sume unas 2 pulgadas.','inclinable liviana'],
+  transport:['Silla de ruedas de traslado','Ligera, se dobla para el auto y la empuja un acompañante.','Ancho del asiento: 17 o 19 pulgadas','Citas médicas, mandados y paseos en familia.','La persona sentada no puede impulsar las ruedas pequeñas. Elija una silla estándar si quiere moverse sin ayuda.','transporte viaje liviana'],
+  power:['Silla de ruedas eléctrica','Se maneja con una palanca y da vuelta en cuartos pequeños.','Asiento tipo capitán, plegable, y modelos ligeros o de viaje','Personas que no pueden impulsar una silla manual ni manejar un escúter.','Mida su puerta más angosta antes de elegir. Podemos repasar las medidas con usted.','motorizada motor electrica'],
+  scooter:['Escúter eléctrico','Asiento cómodo, manubrio fácil de manejar y canasta al frente.','Modelos de tres y cuatro ruedas, para todos los pesos','Personas que pueden sentarse derechas, manejar y subir y bajar con seguridad.','Con tres ruedas da vueltas más cerradas dentro de casa. Con cuatro se siente más firme afuera.','scooter escuter movilidad carrito motoneta'],
+  walker:['Andador plegable','Marco ligero de aluminio que se dobla por completo.','Estándar, con ruedas al frente o con charola','Personas que necesitan apoyo firme en cada paso.','Párese derecho con los brazos sueltos. Las agarraderas deben quedar a la altura del pliegue de su muñeca.','andadera caminador burrito bandeja'],
+  rollator:['Andador con ruedas y asiento','Cuatro ruedas, frenos de mano, asiento acolchado y bolsa.','Estándar y para uso pesado','Personas que caminan bien pero necesitan parar a descansar.','Siempre ponga los dos frenos antes de sentarse.','andadera caminador rollator'],
+  cane:['Bastones','Bastones ajustables para un poco más de equilibrio.','De una punta o con base de cuatro patas','Problemas leves de equilibrio o debilidad de un lado.','Lleve el bastón del lado más fuerte. El mango debe llegar al pliegue de su muñeca.','baston'],
+  armsling:['Cabestrillo para el brazo','Sostiene su brazo con suavidad cerca del cuerpo.','Llámenos para saber las tallas y los estilos','Una lesión o cirugía del brazo, la muñeca o el hombro.','El codo debe quedar hasta el fondo de la bolsa, con la mano un poco más arriba que el codo.','cabestrillo hombro inmovilizador soporte'],
+  bed:['Cama de hospital eléctrica','Levanta la cabeza y las rodillas con solo tocar un botón.','Camas, colchones y barandales','Personas que cambian de posición seguido o necesitan ayuda para acostarse y levantarse.','La mayoría usa un colchón de 36 por 80 pulgadas. Deje espacio para caminar por lo menos de un lado.','cama barandal'],
+  airmattress:['Colchón para aliviar la presión','Las celdas de aire se inflan y desinflan por turnos para aliviar la presión en la piel.','Baja pérdida de aire, colchonetas de presión alterna y sobrecolchones','Personas que pasan casi todo el día en cama o han tenido úlceras por presión.','Ponga encima una sola sábana suelta. El acolchado grueso no deja trabajar al aire.','colchon aire llagas escaras'],
+  patientlift:['Elevador de pacientes y arneses','Mueve a una persona con seguridad entre la cama, la silla y el inodoro portátil.','Elevadores tipo Hoyer, hidráulicos o eléctricos, con arneses','Personas que cuidan a alguien que no puede ponerse de pie.','Mida el espacio debajo de su cama. Las patas del elevador tienen que entrar por ahí.','grua hoyer levantar'],
+  trapeze:['Barra de trapecio','Una agarradera sobre la cama para ayudarle a sentarse y acomodarse.','Se conecta a una cama de hospital','Personas con buena fuerza en los brazos que necesitan ayuda para cambiar de posición.','La agarradera debe quedar donde la alcance con los codos un poco doblados.','triangulo agarradera'],
+  liftchair:['Sillón elevador','Un sillón reclinable cómodo que lo inclina con suavidad hasta ponerlo de pie.','Varios tamaños, colores y posiciones','Rodillas adoloridas, piernas débiles o dificultad para levantarse de un sillón bajo.','Al sentarse, sus pies deben quedar planos en el piso. Deje espacio atrás para reclinarlo.','silla elevadora reclinable reposet sillon'],
+  cushions:['Cojines y respaldos','Soporte que protege la piel y le ayuda a sentarse derecho.','Cojines de espuma, aire y gel. Respaldos desde estándar hasta de alta calidad. Asientos moldeados a la medida','Quienes pasan horas al día en una silla de ruedas.','El cojín debe tener el mismo ancho y fondo que el asiento de su silla de ruedas.','cojin almohadilla'],
+  nebulizer:['Nebulizador','Convierte la medicina líquida en un vapor fino que usted respira.','Compresores de mesa con manguera y boquilla. Pregunte por nuestro programa Med-Neb','Personas a quienes su médico les recetó tratamientos para respirar.','Enjuague el vasito y la boquilla después de cada uso y déjelos secar al aire.','asma respirar maquina aire'],
+  briefs:['Pañales y ropa interior para adultos','Pañales con cintas para la noche, ropa interior desechable para días activos y protectores para fugas leves.','Tallas de adulto de chica a 2XL, y tallas juveniles','Fugas leves o fuertes, de día o de noche.','Mida su cintura y sus caderas. Use el número más grande para elegir la talla.','panal calzon pull-ups toallas incontinencia'],
+  underpads:['Protectores para cama','Protectores desechables o lavables para camas y sillas.','Desechables de 23x36, 30x30 y 30x36 pulgadas. Lavables de 34x36 y 34x52 pulgadas','Protección de noche y limpieza rápida.','Los lavables cuestan menos con el tiempo. Los desechables son más prácticos para viajar.','underpads pads almohadilla sabanilla'],
+  skincare:['Toallitas, cremas y guantes','Toallitas suaves, crema protectora y guantes sin talco.','Toallitas de 48 o 64 por paquete. Crema de 4 onzas. Guantes de chico a XL','El cuidado diario y quienes cuidan a alguien.','Seque la piel con toques suaves antes de la crema. Basta una capa delgada.','toallas humedas pomada'],
+  baby:['Pañales y toallitas para bebé','Lo básico de cada día para los más pequeños.','Pañales de recién nacido a 7T y toallitas para bebé','Bebés, niños pequeños y niños mayores que todavía usan pañal.','Suba una talla si las cintas apenas alcanzan o si ve marcas rojas.','panal nino'],
+  showerchair:['Silla para la ducha','Patas antideslizantes que se ajustan a su altura.','Con o sin respaldo','Quien se cansa o pierde el equilibrio al bañarse de pie.','Ajuste las patas para que sus pies queden planos en el piso.','regadera bano banarse'],
+  tubbench:['Banco para entrar a la bañera','Siéntese fuera de la bañera y deslícese hacia adentro.','Para la mayoría de las bañeras','Personas que no pueden pasar con seguridad sobre el borde de la bañera.','Dos patas van dentro de la bañera y dos afuera. Revise que las cuatro queden firmes.','tina transferencia bano'],
+  raisedseat:['Asiento elevado para el inodoro','Más altura, para que sentarse y levantarse sea más fácil.','Con o sin descansabrazos','Rodillas o caderas adoloridas y recuperación después de una cirugía.','Primero vea la forma de su inodoro. Los redondos y los alargados usan asientos diferentes.','bano taza excusado'],
+  commode:['Inodoro portátil','Un inodoro junto a la cama para la noche.','Estándar y para uso pesado','Personas que no alcanzan a llegar al baño o no pueden ir.','Muchos también sirven como asiento elevado sobre su propio inodoro.','comodo bano cama excusado']
 };
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -435,18 +522,31 @@ const by = id => ITEMS.find(i => i.id === id);
 const store = {get(k,d){try{return JSON.parse(localStorage.getItem(k)) ?? d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 const tel = '+1' + BUSINESS.phone.replace(/\D/g,'');
 
-$$('[data-b]').forEach(e => {const v = BUSINESS[e.dataset.b]; if (v) {e.textContent = v.replace('NV ','NV\u00a0'); if (v.includes('@')) e.innerHTML = e.innerHTML.replace('@','<wbr>@');} else (e.closest('[data-row]') || e).hidden = true;});
+/* language: words on the page are kept in English and shown through T() */
+const asked = new URLSearchParams(location.search).get('lang'), saved = store.get('ath-lang',null);
+let es = (asked || saved || navigator.language || 'en').startsWith('es');
+const T = t => es && ES[t] || t;
+const L = (i,k) => es ? ES_ITEMS[i.id][['n','s','opt','fit','tip'].indexOf(k)] : i[k];
+const plain = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const words = [];   // [write, English] for each piece of text and label on the page
+const collect = () => {
+  const w = document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+  while (w.nextNode()) {const n = w.currentNode, t = n.data.trim(); if (/[a-z]/i.test(t) && !n.parentElement.closest('script,style,svg,#lang,.brands span,[lang=es]')) {const [a,b] = n.data.split(t); words.push([v => n.data = a + v + b,t]);}}
+  $$('[aria-label],[alt],[placeholder]').forEach(e => ['aria-label','alt','placeholder'].forEach(k => {const t = e.getAttribute(k); if (t && !['pp','frame'].includes(e.id)) words.push([v => e.setAttribute(k,v),t]);}));
+};
+const business = () => $$('[data-b]').forEach(e => {const k = e.dataset.b, v = es && BUSINESS[k + 'Es'] || BUSINESS[k]; if (v) {e.textContent = v.replace('NV ','NV\u00a0'); if (v.includes('@')) e.innerHTML = e.innerHTML.replace('@','<wbr>@');} else (e.closest('[data-row]') || e).hidden = true;});
 $$('[data-map]').forEach(e => e.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('All Time Healthcare, ' + BUSINESS.address));
 $$('[data-tel]').forEach(e => e.href = 'tel:' + tel);
 $$('[data-mail]').forEach(e => e.href = 'mailto:' + BUSINESS.email);
 $('#sms').hidden = !BUSINESS.takesTexts;
-if (BUSINESS.takesTexts) $('#callword').textContent = 'Call or text';
+if (BUSINESS.takesTexts) $('#callword').firstChild.data = 'Phone (call or text)';
 else $('#eml').classList.remove('line');
 /* helps search engines show the store's details */
 const ld = document.createElement('script'); ld.type = 'application/ld+json';
-ld.textContent = JSON.stringify({'@context':'https://schema.org','@type':'Store',name:'All Time Healthcare',telephone:tel,faxNumber:BUSINESS.fax,email:BUSINESS.email,address:BUSINESS.address,areaServed:['Las Vegas','North Las Vegas','Henderson','Summerlin'],knowsLanguage:['en','es']});
+ld.textContent = JSON.stringify({'@context':'https://schema.org','@type':'Store',name:'All Time Healthcare',telephone:tel,faxNumber:BUSINESS.fax,email:BUSINESS.email,address:BUSINESS.address,openingHours:'Mo-Fr 09:00-17:00',areaServed:['Las Vegas','North Las Vegas','Henderson','Summerlin'],knowsLanguage:['en','es']});
 document.head.append(ld);
-for (const k in LISTS) $('#' + k).innerHTML = LISTS[k].map(t => `<li>${icon('check')}<span>${t}</span></li>`).join('');
+collect();
+const lists = () => {for (const k in LISTS) $('#' + k).innerHTML = LISTS[k].map(t => `<li>${icon('check')}<span>${T(t)}</span></li>`).join('');};
 
 /* larger text */
 const big = on => {document.documentElement.classList.toggle('big',on);$('#big').setAttribute('aria-pressed',on);store.set('ath-big',on)};
@@ -463,7 +563,9 @@ const show = v => {
 };
 const go = v => {
   if (v === current) return;
-  const done = () => {show(v); $('#v-' + v + ' h1').focus({preventScroll:true});};
+  open(() => {show(v); $('#v-' + v + ' h1').focus({preventScroll:true});});
+};
+const open = done => {
   if (calm || !document.startViewTransition) return done();
   const x = from?.x ?? innerWidth / 2, y = from?.y ?? 60, st = document.documentElement.style;
   st.setProperty('--x',x + 'px'); st.setProperty('--y',y + 'px'); st.setProperty('--r',Math.hypot(Math.max(x,innerWidth - x),Math.max(y,innerHeight - y)) + 'px');
@@ -480,10 +582,10 @@ addEventListener('hashchange',() => {const h = location.hash.slice(1); if (VIEWS
 let picked = store.get('ath-list',[]).filter(by);
 const drawList = () => {
   store.set('ath-list',picked);
-  $('#barn').textContent = picked.length + (picked.length === 1 ? ' item' : ' items') + ' on your list';
+  $('#barn').textContent = `${picked.length} ${T(picked.length === 1 ? 'item' : 'items')} ${T('on your list')}`;
   $('#bar').classList.toggle('off',!picked.length || current === 'contact');
-  $('#list').innerHTML = picked.map(id => `<li>${by(id).n}<button type="button" data-rm="${id}" aria-label="Remove ${by(id).n}">${icon('x')}</button></li>`).join('') || '<li class="none"><span>Nothing yet</span><a href="#equipment">See equipment</a></li>';
-  $$('[data-add]').forEach(b => {const on = picked.includes(b.dataset.add); b.setAttribute('aria-pressed',on); b.innerHTML = on ? icon('check') + 'On your list' : 'Add to my list';});
+  $('#list').innerHTML = picked.map(id => `<li>${L(by(id),'n')}<button type="button" data-rm="${id}" aria-label="${T('Remove')}: ${L(by(id),'n')}">${icon('x')}</button></li>`).join('') || `<li class="none"><span>${T('Nothing yet')}</span><a href="#equipment">${T('See equipment')}</a></li>`;
+  $$('[data-add]').forEach(b => {const on = picked.includes(b.dataset.add); b.setAttribute('aria-pressed',on); b.innerHTML = on ? icon('check') + T('On your list') : T('Add to my list');});
   $$('[data-tag]').forEach(t => t.hidden = !picked.includes(t.dataset.tag));
 };
 document.addEventListener('click',e => {
@@ -494,56 +596,62 @@ document.addEventListener('click',e => {
 });
 
 /* home: categories */
-$('#cats').innerHTML = CATS.map(([id,n,t,img]) => `<a href="#equipment" data-cat="${id}"><h3>${n}</h3><p>${t}</p><span class="go">${icon('r')}</span><img src="img/${img}.webp" alt="" loading="lazy" width="900" height="900"></a>`).join('');
+const cats = () => $('#cats').innerHTML = CATS.map(([id,n,t,img]) => `<a href="#equipment" data-cat="${id}"><h3>${T(n)}</h3><p>${T(t)}</p><span class="go">${icon('r')}</span><img src="img/${img}.webp" alt="" loading="lazy" width="900" height="900"></a>`).join('');
 
 /* equipment grid */
 let cat = 'all';
 const grid = () => {
-  const q = $('#q').value.trim().toLowerCase();
-  const r = ITEMS.filter(i => (cat === 'all' || i.c === cat) && (!q || q.split(/\s+/).every(w => (i.n + ' ' + (i.k || '') + ' ' + i.s + ' ' + i.opt + i.fit + CATS.find(c => c[0] === i.c)[1]).toLowerCase().includes(w.replace(/s$/,'')))));
-  $('#filters').innerHTML = [['all','Everything'],...CATS].map(c => `<button type="button" data-f="${c[0]}" aria-pressed="${c[0] === cat}">${c[1]}</button>`).join('');
-  $('#count').textContent = r.length ? r.length + (r.length === 1 ? ' item' : ' items') : 'Nothing matches that. Try another word, or call us and we will look for it.';
+  const q = plain($('#q').value.trim());
+  const text = i => plain([i.n,i.k,i.s,i.opt,i.fit,...ES_ITEMS[i.id],...CATS.filter(c => c[0] === i.c).flatMap(c => [c[1],ES[c[1]]])].join(' '));
+  const r = ITEMS.filter(i => (cat === 'all' || i.c === cat) && (!q || q.split(/\s+/).filter(w => !/^(de|la|el|para|con|y|the|for|and|a)$/.test(w)).every(w => {const t = text(i); return t.includes(w.replace(/s$/,'')) || (w.length > 5 && t.includes(w.replace(/es$/,'')));})));
+  $('#filters').innerHTML = [['all','Everything'],...CATS].map(c => `<button type="button" data-f="${c[0]}" aria-pressed="${c[0] === cat}">${T(c[1])}</button>`).join('');
+  $('#count').textContent = r.length ? `${r.length} ${T(r.length === 1 ? 'item' : 'items')}` : T('Nothing matches that. Try another word, or call us and we will look for it.');
   $('#show').value = cat;
-  $('#groups').innerHTML = CATS.map(([c,name]) => {const l = r.filter(i => i.c === c); return l.length ? `<section><h2>${name}</h2><div class="grid">${l.map(i => `<article class="item"><button class="ph" type="button" data-open="${i.id}" tabindex="-1" aria-hidden="true"><img src="img/${i.id}.webp" alt="" loading="lazy" width="900" height="900"></button><span class="tag" data-tag="${i.id}" hidden>${icon('check')}On your list</span><h3>${nb(i.n)}</h3><p>${i.s}</p><button class="btn line" type="button" data-open="${i.id}" aria-label="See details: ${i.n}">See details</button></article>`).join('')}</div></section>` : '';}).join('');
+  $('#groups').innerHTML = CATS.map(([c,name]) => {const l = r.filter(i => i.c === c); return l.length ? `<section><h2>${T(name)}</h2><div class="grid">${l.map(i => `<article class="item"><button class="ph" type="button" data-open="${i.id}" tabindex="-1" aria-hidden="true"><img src="img/${i.id}.webp" alt="" loading="lazy" width="900" height="900"></button><span class="tag" data-tag="${i.id}" hidden>${icon('check')}${T('On your list')}</span><h3>${nb(L(i,'n'))}</h3><p>${L(i,'s')}</p><button class="btn line" type="button" data-open="${i.id}" aria-label="${T('See details')}: ${L(i,'n')}">${T('See details')}</button></article>`).join('')}</div></section>` : '';}).join('');
   drawList();
 };
 $('#filters').onclick = e => {const b = e.target.closest('[data-f]'); if (b) {cat = b.dataset.f; grid(); $(`[data-f="${cat}"]`).focus();}};
-$('#show').innerHTML = [['all','Everything'],...CATS].map(c => `<option value="${c[0]}">${c[1]}</option>`).join('');
+const pickers = () => {
+  $('#show').innerHTML = [['all','Everything'],...CATS].map(c => `<option value="${c[0]}">${T(c[1])}</option>`).join('');
+  $('#pick').innerHTML = CATS.map(c => `<optgroup label="${T(c[1])}">${ITEMS.filter(i => i.c === c[0]).map(i => `<option value="${i.id}">${L(i,'n')}</option>`).join('')}</optgroup>`).join('');
+};
 $('#show').onchange = e => {cat = e.target.value; $('#q').value = ''; grid();};
 $('#q').oninput = () => {if ($('#q').value) cat = 'all'; grid();};
 
 /* details */
 const openItem = id => {
   const i = by(id);
-  $('#dbody').innerHTML = `<div class="ph"><img src="img/${id}.webp" alt="${i.n}"></div><div class="bd"><h2 id="dn">${nb(i.n)}</h2><p>${i.s}</p><dl><div><dt>Choices</dt><dd>${i.opt}</dd></div><div><dt>Good for</dt><dd>${i.fit}</dd></div><div><dt>Fit tip</dt><dd>${i.tip}</dd></div><div><dt>Medicare</dt><dd>${i.mc[0]}.</dd></div><div><dt>Nevada Medicaid</dt><dd>${i.md[0]}.</dd></div></dl><p class="small">We check your own plan before you pay.</p><div class="row"><button class="btn" type="button" data-add="${id}"></button><a class="btn line" href="tel:${tel}">${icon('phone')}Call about this</a></div></div>`;
+  const rows = [['Choices',L(i,'opt')],['Good for',L(i,'fit')],['Fit tip',L(i,'tip')],['Medicare',T(i.mc[0]) + '.'],['Nevada Medicaid',T(i.md[0]) + '.']];
+  $('#dbody').innerHTML = `<div class="ph"><img src="img/${id}.webp" alt="${L(i,'n')}"></div><div class="bd"><h2 id="dn">${nb(L(i,'n'))}</h2><p>${L(i,'s')}</p><dl>${rows.map(([a,b]) => `<div><dt>${T(a)}</dt><dd>${b}</dd></div>`).join('')}</dl><p class="small">${T('We check your own plan before you pay.')}</p><div class="row"><button class="btn" type="button" data-add="${id}"></button><a class="btn line" href="tel:${tel}">${icon('phone')}${T('Call about this')}</a></div></div>`;
   drawList(); $('#dlg').showModal(); $('#dlg').scrollTop = 0;
 };
 $('#x').onclick = () => $('#dlg').close();
 $('#dlg').onclick = e => {if (e.target === $('#dlg')) $('#dlg').close();};
 
 /* coverage */
+let paid = 'wheelchair';
 const pay = id => {
-  const i = by(id); $('#payimg').src = `img/${id}.webp`; $('#pick').value = id;
-  $('#pays').innerHTML = [['Medicare',i.mc],['Nevada Medicaid',i.md],['Paying yourself',SELF]].map(([t,[a,b]]) => {const k = /not covered/i.test(a) ? 'no' : /ask|some|part|may/i.test(a) ? 'ask' : ''; return `<div class="${k}"><span class="dot">${k === 'ask' ? '?' : icon(k ? 'x' : 'check')}</span><span>${t}</span><b>${a}</b><p>${b}</p></div>`;}).join('');
+  const i = by(paid = id); $('#payimg').src = `img/${id}.webp`; $('#pick').value = id;
+  $('#pays').innerHTML = [['Medicare',i.mc],['Nevada Medicaid',i.md],['Paying yourself',SELF]].map(([t,[a,b]]) => {const k = /not covered/i.test(a) ? 'no' : /ask|some|part|may/i.test(a) ? 'ask' : ''; return `<div class="${k}"><span class="dot">${k === 'ask' ? '?' : icon(k ? 'x' : 'check')}</span><span>${T(t)}</span><b>${T(a)}</b><p>${T(b)}</p></div>`;}).join('');
 };
-$('#pick').innerHTML = CATS.map(c => `<optgroup label="${c[1]}">${ITEMS.filter(i => i.c === c[0]).map(i => `<option value="${i.id}">${i.n}</option>`).join('')}</optgroup>`).join('');
 $('#pick').onchange = e => pay(e.target.value);
-pay('wheelchair');
 
 /* 360 viewer */
 const N = 24; let spinId = 'wheelchair', turn = 0, auto = null, ready = false;
 const face = k => {turn = ((k % N) + N) % N; if (ready) $('#frame').style.backgroundPosition = `${turn % 6 * 20}% ${Math.floor(turn / 6) * 100 / 3}%`;};
+const spinWords = () => {
+  const i = by(spinId); $('#frame').setAttribute('aria-label',`${L(i,'n')}, ${T('seen from different sides')}`); $('#spinname').textContent = L(i,'n'); $('#spintxt').textContent = L(i,'s');
+  $('#spinpick').innerHTML = ITEMS.filter(i => i.spin).map(i => `<button type="button" data-s="${i.id}" aria-pressed="${i.id === spinId}">${L(i,'n')}</button>`).join('');
+};
 const spinTo = id => {
-  const i = by(id), f = $('#frame'), im = new Image(); spinId = id; halt();
+  const f = $('#frame'), im = new Image(); spinId = id; halt();
   f.style.background = `url(img/${id}.webp) center/contain no-repeat`;   // still picture until the turning one has loaded
   im.onload = () => {if (spinId !== id) return; f.style.background = `url(img/spin-${id}.webp) 0 0/600% 400% no-repeat`; ready = true; $('#turns').hidden = $('#turnhint').hidden = false; face(0); whirl();};
-  ready = false; im.src = `img/spin-${id}.webp`; $('#frame').setAttribute('aria-label',i.n + ', seen from different sides');
-  $('#spinname').textContent = i.n; $('#spintxt').textContent = i.s; $$('#spinpick button').forEach(b => b.setAttribute('aria-pressed',b.dataset.s === id));
+  ready = false; im.src = `img/spin-${id}.webp`; spinWords();
 };
 const halt = () => {clearInterval(auto); auto = null;};
 const whirl = () => {halt(); if (calm) return; let n = 0; auto = setInterval(() => {face(turn + 1); if (++n >= N) halt();},85);};
-$('#spinpick').innerHTML = ITEMS.filter(i => i.spin).map(i => `<button type="button" data-s="${i.id}">${i.n}</button>`).join('');
-$('#spinpick').onclick = e => {const b = e.target.closest('[data-s]'); if (b) spinTo(b.dataset.s);};
+$('#spinpick').onclick = e => {const b = e.target.closest('[data-s]'); if (b) {spinTo(b.dataset.s); $(`[data-s="${spinId}"]`).focus();}};
 const nudge = d => {halt(); if (calm) return face(turn + 3 * d); let n = 0; auto = setInterval(() => {face(turn + d); if (++n >= 3) halt();},70);};
 $('#tl').onclick = () => nudge(1); $('#tr').onclick = () => nudge(-1);
 $('#spinmore').onclick = () => openItem(spinId);
@@ -552,35 +660,44 @@ stage.onpointerdown = e => {halt(); grab = {x:e.clientX,t:turn}; stage.setPointe
 stage.onpointermove = e => {if (grab) face(grab.t + Math.round((e.clientX - grab.x) / stage.clientWidth * N * 1.1));};
 stage.onpointerup = stage.onpointercancel = () => grab = null;
 const spinSeen = new IntersectionObserver(es => {if (es[0].isIntersecting) {spinSeen.disconnect(); spinTo(spinId);}},{threshold:.15});
-spinSeen.observe(stage); face(0); $('#spinname').textContent = by(spinId).n; $('#spintxt').textContent = by(spinId).s;
+spinSeen.observe(stage); face(0);
 
 /* hero pictures */
 const CAPS = ['Beds and wheelchairs','Power chairs and scooters','Delivered in plain boxes'], sl = $('#slides');
 let at = 0, playing = !calm, timer, shown = 0;
 const slide = k => {at = (k + 3) % 3; sl.scrollTo({left:sl.clientWidth * at,behavior:calm ? 'instant' : 'smooth'});};
-const play = on => {playing = on; clearInterval(timer); if (on) timer = setInterval(() => {if (current !== 'home' || document.hidden) return; slide(at + 1); if (++shown >= 3) {shown = 0; play(false);}},7000); $('#pp').innerHTML = icon(on ? 'pause' : 'play'); $('#pp').setAttribute('aria-label',on ? 'Pause pictures' : 'Play pictures');};
-sl.onscroll = () => {if (!sl.clientWidth) return; const k = Math.round(sl.scrollLeft / sl.clientWidth); $('#cap').textContent = CAPS[k]; at = k;};
+const play = on => {playing = on; clearInterval(timer); if (on) timer = setInterval(() => {if (current !== 'home' || document.hidden) return; slide(at + 1); if (++shown >= 3) {shown = 0; play(false);}},7000); $('#pp').innerHTML = icon(on ? 'pause' : 'play'); $('#pp').setAttribute('aria-label',T(on ? 'Pause pictures' : 'Play pictures'));};
+sl.onscroll = () => {if (!sl.clientWidth) return; const k = Math.round(sl.scrollLeft / sl.clientWidth); $('#cap').textContent = T(CAPS[k]); at = k;};
 $('#pv').onclick = () => {play(false); slide(at - 1);}; $('#nx').onclick = () => {play(false); slide(at + 1);}; $('#pp').onclick = () => play(!playing);
 sl.onkeydown = e => {if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {e.preventDefault(); play(false); slide(at + (e.key === 'ArrowLeft' ? -1 : 1));}};
 sl.onpointerdown = () => play(false);
-play(playing);
 
 /* request form: prepares a message, never claims it was sent */
 $('#f').onsubmit = e => {
   e.preventDefault();
   const v = id => $('#' + id).value.trim(), digits = v('cphone').replace(/\D/g,'');
   const bad = !v('cname') ? ['cname','Please add your name.'] : digits.length < 10 ? ['cphone','Please add a phone number with area code.'] : null;
-  ['cname','cphone'].forEach(k => $('#' + k).setAttribute('aria-invalid',!!bad && bad[0] === k)); $('#err').hidden = !bad; if (bad) {$('#err').textContent = bad[1]; $('#out').hidden = true; return $('#' + bad[0]).focus();}
-  const m = [`Hello, this is ${v('cname')}.`,picked.length ? 'I am interested in: ' + picked.map(i => by(i).n).join(', ') + '.' : 'I would like help choosing equipment.',`It is for: ${v('cwho').toLowerCase()}.`,`Please call me at ${v('cphone')} (${v('ctime').toLowerCase()}).`,v('cnote')].filter(Boolean).join('\n');
-  $('#msg').textContent = m; $('#sms').href = `sms:${tel}?&body=${encodeURIComponent(m)}`; $('#eml').href = `mailto:${BUSINESS.email}?subject=${encodeURIComponent('Equipment request')}&body=${encodeURIComponent(m)}`;
-  $('#copy').textContent = 'Copy it'; $('#out').hidden = false; $('#out h3').focus();
+  ['cname','cphone'].forEach(k => $('#' + k).setAttribute('aria-invalid',!!bad && bad[0] === k)); $('#err').hidden = !bad; if (bad) {$('#err').textContent = T(bad[1]); $('#out').hidden = true; return $('#' + bad[0]).focus();}
+  const names = picked.map(i => es ? `${L(by(i),'n')} (${by(i).n})` : by(i).n).join(', '), who = v('cwho').toLowerCase(), when = v('ctime').toLowerCase();
+  const m = (es ? [`Hola, soy ${v('cname')}.`,picked.length ? `Me interesa: ${names}.` : 'Quisiera ayuda para elegir el equipo.',`Es ${who}.`,`Por favor llámenme al ${v('cphone')} (${when}).`,v('cnote')]
+    : [`Hello, this is ${v('cname')}.`,picked.length ? `I am interested in: ${names}.` : 'I would like help choosing equipment.',`It is for: ${who}.`,`Please call me at ${v('cphone')} (${when}).`,v('cnote')]).filter(Boolean).join('\n');
+  $('#msg').textContent = m; $('#sms').href = `sms:${tel}?&body=${encodeURIComponent(m)}`; $('#eml').href = `mailto:${BUSINESS.email}?subject=${encodeURIComponent(es ? 'Solicitud de equipo (Equipment request)' : 'Equipment request')}&body=${encodeURIComponent(m)}`;
+  $('#copy').textContent = T('Copy it'); $('#out').hidden = false; $('#out h3').focus();
 };
 $('#copy').onclick = async () => {
-  try {await navigator.clipboard.writeText($('#msg').textContent); $('#copy').textContent = 'Copied';}
-  catch {const r = document.createRange(); r.selectNodeContents($('#msg')); getSelection().removeAllRanges(); getSelection().addRange(r); $('#copy').textContent = 'Selected, now copy';}
+  try {await navigator.clipboard.writeText($('#msg').textContent); $('#copy').textContent = T('Copied');}
+  catch {const r = document.createRange(); r.selectNodeContents($('#msg')); getSelection().removeAllRanges(); getSelection().addRange(r); $('#copy').textContent = T('Selected, now copy');}
 };
 
-grid();
+/* draw everything in the chosen language */
+const speak = on => {
+  es = on; document.documentElement.lang = es ? 'es' : 'en';
+  words.forEach(([write,t]) => write(T(t))); business(); lists(); cats(); pickers(); grid(); pay(paid); spinWords(); play(playing);
+  $('#cap').textContent = T(CAPS[at]); $('#out').hidden = $('#err').hidden = true; $('#dbody').innerHTML = '';
+  $('#lang').textContent = es ? 'In English' : 'En español'; $('#lang').lang = es ? 'en' : 'es';
+};
+$('#lang').onclick = e => {from = e.clientX ? {x:e.clientX,y:e.clientY} : null; store.set('ath-lang',es ? 'en' : 'es'); open(() => speak(!es));};
+speak(es);
 show(VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'home');
 }
 </script>

@@ -5,9 +5,17 @@ A static site: `index.html` plus the pictures in `img/`. It needs no build step 
 ## Editing
 
 Open `index.html` and find `Edit your business details here` for the phone, fax, email, address and hours.
-Hours stay hidden until they are filled in. Set `takesTexts: true` if the phone number can receive texts.
+`hours` is the English line and `hoursEs` the Spanish one; if the hours change, also update `openingHours` further down (search engines read it).
+Set `takesTexts: true` only if the phone number can receive texts.
 
 Before going live, have the coverage wording reviewed (healthcare attorney or compliance consultant).
+
+## Spanish
+
+The whole site is in English and Spanish. It opens in Spanish when the visitor's browser is set to Spanish, and the button at the top switches languages. A link ending in `?lang=es` opens it in Spanish.
+The Spanish wording is in the `ES` and `ES_ITEMS` lists in `index.html`. When English wording changes, change the matching line there too.
+
+## Products
 
 Products, sizes, tips and coverage notes are in the `ITEMS` list just below the business details.
 
