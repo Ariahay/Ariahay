@@ -1,5 +1,7 @@
 import sys,time; sys.path.insert(0,'.')
 from lib import *; import lib, prod
+try: import prod2
+except ImportError: pass
 names=sys.argv[1].split(','); res=int(sys.argv[2]); smp=int(sys.argv[3]); out=sys.argv[4]
 names=list(prod.P) if names==['all'] else names
 for n in names:

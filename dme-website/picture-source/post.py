@@ -1,6 +1,6 @@
 import os,sys; from PIL import Image; import numpy as np
 R='out/'; O='../img/'
-names='wheelchair transport power scooter walker rollator cane bed airmattress showerchair tubbench commode raisedseat briefs underpads skincare'.split()
+names='wheelchair transport power scooter walker rollator cane bed airmattress showerchair tubbench commode raisedseat briefs underpads skincare liftchair patientlift nebulizer cushions trapeze baby'.split()
 def fade(im,pad=.09):
     a=np.asarray(im.convert('RGBA')).astype(float); h,w=a.shape[:2]
     y,x=np.mgrid[0:h,0:w]; d=np.minimum(np.minimum(x/w,1-x/w),np.minimum(y/h,1-y/h)); f=np.clip(d/pad,0,1); f=f*f*(3-2*f)

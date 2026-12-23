@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>All Time Healthcare</title>
-<meta name="claude:search" content="Website for All Time Healthcare, a Las Vegas medical equipment store. Visitors browse wheelchairs, hospital beds, walkers, bathroom safety and incontinence supplies with large product pictures, spin some of them around, check what insurance may pay, and prepare a request to call, text or email. Navy, red and white with large circles and animated page changes. Also: DME website, home medical supply store site.">
-<meta name="description" content="Wheelchairs, hospital beds, walkers, bathroom safety and incontinence supplies in the Las Vegas valley. We help with sizing, coverage and delivery.">
+<meta name="claude:search" content="Website for All Time Healthcare, a Las Vegas medical equipment store. Visitors browse wheelchairs, beds, lift chairs, nebulizers, bathroom safety and incontinence supplies with large product pictures, spin some of them around, check what insurance may pay, and prepare a request to send. Navy, red and white with large circles and animated page changes. Also: DME website, home medical supply store site.">
+<meta name="description" content="Wheelchairs, scooters, hospital beds, lift chairs, nebulizers and incontinence supplies in Las Vegas. Medicare, Medicaid and private pay. Se habla español.">
 <link rel="icon" href="img/logo-mark.svg">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Outfit:wght@500;600&display=swap">
@@ -51,7 +51,7 @@ header .btn{min-height:2.7rem;padding:.3rem 1.1rem;white-space:nowrap}
 #tabs{display:none}
 
 /* page change */
-.view[hidden]{display:none}
+[hidden]{display:none!important}
 #sweep{position:fixed;inset:0;z-index:60;pointer-events:none;overflow:hidden;visibility:hidden}
 #sweep i{position:absolute;border-radius:50%;background:var(--navy);box-shadow:0 0 0 2.4vmax #d6e4f2,0 0 0 4.6vmax #c9252b;will-change:transform}
 
@@ -85,6 +85,10 @@ header .btn{min-height:2.7rem;padding:.3rem 1.1rem;white-space:nowrap}
 .cats img{position:absolute;right:-3%;bottom:-7%;width:min(78%,410px);z-index:-1;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
 .cats a:hover img{transform:translate(-3%,-3%) scale(1.05)}
 .cats a:nth-child(n+3){min-height:380px}.cats a:nth-child(n+3) img{width:min(80%,300px);bottom:-5%}
+
+.cats a:nth-child(n+6){grid-column:span 6;min-height:340px}.cats a:nth-child(7){background:var(--navy)}.cats a:nth-child(7) *{color:#fff}
+.brands{display:flex;flex-wrap:wrap;align-items:baseline;gap:.6rem 2.4rem;margin-top:2.6rem;padding-top:1.6rem;border-top:2px solid var(--line)}
+.brands span{font:600 1.5rem/1.2 var(--display);color:var(--head)}.brands h3{font-size:1rem;color:var(--soft)}
 
 /* spin */
 .spin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,5vw,80px);align-items:center}
@@ -134,7 +138,7 @@ ol.steps{list-style:none;margin:1.8rem 0 0;padding:0;display:grid;gap:1.5rem}
 .pays b{display:inline-flex;gap:.45rem;align-items:center;font:600 1.4rem/1.15 var(--display);margin:.45rem 0 .55rem;color:var(--head)}
 .pays .no b{color:var(--soft)}.pays p{color:var(--soft)}
 ul.ck{list-style:none;padding:0;margin:1.2rem 0 0;display:grid;gap:.85rem}
-.ck li{display:grid;grid-template-columns:1.6rem 1fr;gap:.7rem}.ck .ic{color:var(--red);margin-top:.12em;stroke-width:2.6}.navy .ck .ic{color:#ff8d91}
+.ck li{display:grid;grid-template-columns:1.6rem 1fr;gap:.7rem}.ck.fast{margin:0;gap:.35rem;font-weight:600}.ck .ic{color:var(--red);margin-top:.12em;stroke-width:2.6}.navy .ck .ic{color:#ff8d91}
 details{border-top:2px solid var(--line);padding:.35rem 0}details:last-of-type{border-bottom:2px solid var(--line)}
 summary{cursor:pointer;font:600 1.12rem/1.3 var(--display);color:var(--head);padding:.8rem 2.4rem .8rem 0;list-style:none;position:relative}
 summary::-webkit-details-marker{display:none}
@@ -186,7 +190,7 @@ header nav,header .btn{display:none}#big{margin-left:auto}body{padding-bottom:78
 .how{padding-top:min(94vw,625px)}.how .orb{width:min(96vw,640px);left:-24vw;top:-60px;translate:none}.how .txt{width:auto;margin:0}
 .pays{grid-template-columns:minmax(0,1fr)}.dlg{grid-template-columns:minmax(0,1fr)}.dlg .ph img{max-height:42vh;object-fit:contain}
 footer .wrap{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:480px){.cats a:nth-child(n){grid-column:span 12;min-height:270px}.cats a:nth-child(n) img{width:min(66%,270px)}.grid{grid-template-columns:minmax(0,1fr)}.hero .btn{width:100%}#cap{font-size:.92rem}}
+@media(max-width:480px){.cats a:nth-child(n){grid-column:span 12;min-height:270px}.cats a:nth-child(n) img{width:min(60%,250px)}.cats p{max-width:17ch}.grid{grid-template-columns:minmax(0,1fr)}.hero .btn{width:100%}#cap{font-size:.92rem}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -226,7 +230,8 @@ footer .wrap{grid-template-columns:minmax(0,1fr)}}
 </div></div></div></div>
 <div class="txt">
 <h1 tabindex="-1">Home medical equipment, brought to your door in Las Vegas</h1>
-<p>Wheelchairs, hospital beds, walkers and incontinence supplies. We help you find the right size, check your coverage and deliver to your home.</p>
+<p>Wheelchairs, beds, lift chairs, incontinence supplies and more. We help you find the right fit, check your coverage and deliver to your home.</p>
+<ul class="ck fast"><li><svg class="ic"><use href="#i-check"/></svg><span>Medicare, Medicaid and private pay</span></li><li><svg class="ic"><use href="#i-check"/></svg><span lang="es">Se habla español</span></li></ul>
 <div class="row"><a class="btn" href="#equipment">See the equipment</a><a class="btn line" href="#coverage">Check my coverage</a></div>
 <div class="ctl"><button id="pv" type="button" aria-label="Previous picture"><svg class="ic"><use href="#i-l"/></svg></button><button id="pp" type="button" aria-label="Pause pictures"><svg class="ic"><use href="#i-pause"/></svg></button><button id="nx" type="button" aria-label="Next picture"><svg class="ic"><use href="#i-r"/></svg></button><span id="cap">Beds and wheelchairs</span></div>
 </div>
@@ -235,6 +240,7 @@ footer .wrap{grid-template-columns:minmax(0,1fr)}}
 <section class="band"><div class="wrap">
 <h2>What do you need help with?</h2>
 <div class="cats" id="cats"></div>
+<div class="brands"><h3>Brands we carry</h3><span>Pride Mobility</span><span>Drive</span><span>McKesson</span><span>Prevail</span></div>
 </div></section>
 
 <section class="band navy"><div class="wrap spin">
@@ -266,6 +272,7 @@ footer .wrap{grid-template-columns:minmax(0,1fr)}}
 <details><summary>Does Medicare pay for adult briefs?</summary><p>Original Medicare does not cover briefs, pull-ups or bed pads. Nevada Medicaid may, with a doctor's order. Some Medicare Advantage plans offer extra help.</p></details>
 <details><summary>Do I need a prescription?</summary><p>Not for everyday supplies you pay for yourself. If you want insurance to pay, your doctor needs to write an order. We can help with that paperwork.</p></details>
 <details><summary>Which areas do you serve?</summary><p>Las Vegas, North Las Vegas, Henderson and Summerlin.</p></details>
+<details><summary lang="es">¿Hablan español?</summary><p lang="es">Sí, se habla español. Llámenos y con gusto le ayudamos.</p></details>
 <details><summary>Will the neighbors know what is in the box?</summary><p>No. Supplies come in plain boxes with nothing on the outside about what is inside.</p></details>
 </div></div></section>
 </div>
@@ -274,7 +281,7 @@ footer .wrap{grid-template-columns:minmax(0,1fr)}}
 <div class="view" id="v-equipment" hidden>
 <section class="band" style="padding-top:clamp(30px,4vw,56px)"><div class="wrap">
 <h1 tabindex="-1">Equipment and supplies</h1>
-<div class="tools"><label class="field" for="q" style="max-width:520px">Search<input id="q" type="search" placeholder="Try walker, bed or pads" autocomplete="off"></label><div class="chips" id="filters" role="group" aria-label="Type of equipment"></div></div>
+<div class="tools"><label class="field" for="q" style="max-width:520px">Search<input id="q" type="search" placeholder="Try walker, lift chair or pads" autocomplete="off"></label><div class="chips" id="filters" role="group" aria-label="Type of equipment"></div></div>
 <p id="count" class="small" role="status" style="margin-top:1rem"></p>
 <div class="grid" id="grid"></div>
 </div></section>
@@ -312,9 +319,9 @@ footer .wrap{grid-template-columns:minmax(0,1fr)}}
 <!-- CONTACT -->
 <div class="view" id="v-contact" hidden>
 <section class="band" style="padding-top:clamp(30px,4vw,56px)"><div class="wrap two">
-<div><h1 tabindex="-1">Talk to a person</h1><p style="margin-top:.9rem;font-size:1.1rem">Call, text or stop by. Or fill in the form and we'll have what we need to help you quickly.</p>
-<dl class="info"><div><dt>Call or text</dt><dd><a data-tel data-b="phone"></a></dd></div><div><dt>Email</dt><dd><a data-mail data-b="email"></a></dd></div><div><dt>Store</dt><dd data-b="address"></dd></div><div><dt>Hours</dt><dd data-b="hours"></dd></div><div><dt>We deliver to</dt><dd>Las Vegas, North Las Vegas, Henderson and Summerlin</dd></div></dl>
-<p class="small" id="sample" style="margin-top:1.3rem">Sample phone, fax, email, address and hours. To be replaced before this site goes live.</p></div>
+<div><h1 tabindex="-1">Talk to a person</h1><p style="margin-top:.9rem;font-size:1.1rem">Call, email or stop by. Or fill in the form and we'll have what we need to help you quickly.</p>
+<dl class="info"><div><dt id="callword">Call</dt><dd><a data-tel data-b="phone"></a></dd></div><div><dt>Email</dt><dd><a data-mail data-b="email"></a></dd></div><div><dt>Fax</dt><dd data-b="fax"></dd></div><div><dt>Store</dt><dd><a data-map data-b="address"></a></dd></div><div data-row><dt>Hours</dt><dd data-b="hours"></dd></div><div><dt>Languages</dt><dd>English and Spanish. <span lang="es">Se habla español.</span></dd></div><div><dt>We deliver to</dt><dd>Las Vegas, North Las Vegas, Henderson and Summerlin</dd></div></dl>
+</div>
 <form id="f" novalidate>
 <h2>Prepare a request</h2>
 <div><b>Items you're interested in</b><ul id="list" style="margin-top:.5rem"></ul></div>
@@ -334,7 +341,7 @@ footer .wrap{grid-template-columns:minmax(0,1fr)}}
 <footer><div class="wrap">
 <div><div class="plate"><svg viewBox="-1000 -145 2850 945" role="img" aria-label="All Time Healthcare"><use href="#logo" x="-1000" y="-145" width="2850" height="945"/></svg></div><p>Home medical equipment and supplies for the Las Vegas valley.</p></div>
 <div><h3>Pages</h3><a href="#equipment">Equipment</a><br><a href="#coverage">Coverage</a><br><a href="#providers">For doctors and case managers</a><br><a href="#contact">Contact</a></div>
-<div><h3>Reach us</h3><a data-tel data-b="phone"></a><br><a data-mail data-b="email"></a><p style="margin-top:.4rem" data-b="address"></p><p data-b="hours"></p></div>
+<div><h3>Reach us</h3><a data-tel data-b="phone"></a><br><a data-mail data-b="email"></a><a data-map data-b="address"></a><p data-b="hours"></p><p style="margin-top:.4rem" lang="es">Se habla español</p></div>
 <p class="small" style="grid-column:1/-1">Coverage depends on your plan and medical need. We verify benefits before shipping. This site does not replace advice from your doctor. Product pictures are illustrations; the brand and model you receive may look different.</p>
 </div></footer>
 
@@ -346,12 +353,12 @@ footer .wrap{grid-template-columns:minmax(0,1fr)}}
 {
 /* ---------- Edit your business details here ---------- */
 const BUSINESS = {
-  phone:   '(702) 555-0142',
-  fax:     '(702) 555-0143',
-  email:   'hello@alltimehealthcare.example',
-  address: '1234 Sample Street, Las Vegas, NV',
-  hours:   'Monday to Friday, 9 am to 5 pm',
-  isSample: true            // set to false once the details above are real
+  phone:   '(702) 733-3030',
+  fax:     '(702) 836-9874',
+  email:   'alltimehealthcare19@gmail.com',
+  address: '6285 McLeod Dr #3, Las Vegas, NV 89120',
+  hours:   '',              // for example 'Monday to Friday, 9 am to 5 pm'. Hidden while empty
+  takesTexts: false         // set to true if the phone number can receive text messages
 };
 
 const RENT = 'Part B covers this when your doctor prescribes it for use at home. After the yearly deductible you usually pay 20%. Medicare often rents it for 13 months, then it is yours.';
@@ -363,35 +370,44 @@ const NVM = 'Nevada Medicaid may pay when your doctor documents the medical need
 const ASK = 'It depends on your plan and your medical need. We will check for you.';
 
 const CATS = [
-  ['mobility','Wheelchairs and scooters','Get around the house, the store and the neighborhood.','wheelchair'],
-  ['beds','Beds and pressure care','Rest better and protect fragile skin.','bed'],
+  ['mobility','Wheelchairs and scooters','Manual, power and travel models, in all weight capacities.','wheelchair'],
+  ['beds','Beds and patient lifts','Safer nights and safer transfers.','bed'],
+  ['seating','Lift chairs and seating','Stand up easier. Sit in comfort.','liftchair'],
   ['walking','Walking aids','Steady support for every step.','rollator'],
+  ['care','Incontinence and baby care','Dignified supplies, delivered to you.','briefs'],
   ['bath','Bathroom safety','Sit, stand and wash with less risk.','showerchair'],
-  ['care','Incontinence and skin care','Dignified supplies, delivered to you.','briefs']
+  ['breathing','Breathing treatments','Nebulizers and our Med-Neb program.','nebulizer']
 ];
 const ITEMS = [
-  {id:'wheelchair',c:'mobility',n:'Wheelchair',s:'A sturdy folding chair you can push yourself.',opt:'Common seat widths: 16, 18, 20 and 22 inches',fit:'People who can use their arms to roll, or have a helper part of the time.',tip:'Sit on a firm chair, measure across your hips, then add about 2 inches.',mc:['Often covered',RENT],md:['May be covered',NVM],spin:1},
+  {id:'wheelchair',c:'mobility',n:'Manual wheelchair',k:'reclining tilt bariatric rigid lightweight',s:'From standard folding chairs to custom lightweight frames.',opt:'Standard, reclining, tilt, bariatric, and custom lightweight in rigid or folding frames',fit:'People who can use their arms to roll, or have a helper part of the time.',tip:'Sit on a firm chair, measure across your hips, then add about 2 inches.',mc:['Often covered',RENT],md:['May be covered',NVM],spin:1},
   {id:'transport',c:'mobility',n:'Transport wheelchair',s:'Lightweight, folds for the car, pushed by a helper.',opt:'Seat widths: 17 or 19 inches',fit:'Doctor visits, errands and family outings.',tip:'The small wheels cannot be pushed by the rider. Pick a standard wheelchair if the rider wants to move alone.',mc:['Often covered',RENT],md:['May be covered',NVM]},
-  {id:'power',c:'mobility',n:'Power wheelchair',s:'Steers with a joystick and turns in small rooms.',opt:'Standard and complex rehab seating',fit:'People who cannot push a manual chair or steer a scooter.',tip:'Measure your narrowest doorway before you choose. We can go over the numbers with you.',mc:['Covered in some cases',POWER],md:['May be covered',NVM],spin:1},
-  {id:'scooter',c:'mobility',n:'Mobility scooter',s:'Comfortable seat, easy handlebar steering and a front basket.',opt:'Three-wheel and four-wheel styles',fit:'People who can sit upright, steer and get on and off safely.',tip:'Three wheels turn tighter indoors. Four wheels feel steadier outside.',mc:['Covered in some cases',POWER],md:['May be covered',NVM],spin:1},
-  {id:'walker',c:'walking',n:'Folding walker',s:'Light aluminum frame that folds flat.',opt:'Standard, or with front wheels',fit:'People who need firm support with each step.',tip:'Stand tall with your arms relaxed. The grips should line up with the crease of your wrist.',mc:['Often covered',BUY],md:['May be covered',NVM]},
+  {id:'power',c:'mobility',n:'Power wheelchair',s:'Steers with a joystick and turns in small rooms.',k:'electric jazzy travel captain bariatric',opt:'Captain\'s seat, folding, and travel or lightweight styles',fit:'People who cannot push a manual chair or steer a scooter.',tip:'Measure your narrowest doorway before you choose. We can go over the numbers with you.',mc:['Covered in some cases',POWER],md:['May be covered',NVM],spin:1},
+  {id:'scooter',c:'mobility',n:'Mobility scooter',s:'Comfortable seat, easy handlebar steering and a front basket.',k:'bariatric travel electric',opt:'Three-wheel and four-wheel models, in all weight capacities',fit:'People who can sit upright, steer and get on and off safely.',tip:'Three wheels turn tighter indoors. Four wheels feel steadier outside.',mc:['Covered in some cases',POWER],md:['May be covered',NVM],spin:1},
+  {id:'walker',c:'walking',n:'Folding walker',s:'Light aluminum frame that folds flat.',k:'bariatric tray',opt:'Standard, with front wheels, or with a tray',fit:'People who need firm support with each step.',tip:'Stand tall with your arms relaxed. The grips should line up with the crease of your wrist.',mc:['Often covered',BUY],md:['May be covered',NVM]},
   {id:'rollator',c:'walking',n:'Rollator with seat',s:'Four wheels, hand brakes, a padded seat and a bag.',opt:'Standard and heavy-duty',fit:'People who walk well but need to stop and rest.',tip:'Always lock both brakes before you sit down.',mc:['Often covered',BUY],md:['May be covered',NVM]},
   {id:'cane',c:'walking',n:'Walking canes',s:'Adjustable canes for a little extra balance.',opt:'Single tip, or a four-foot base',fit:'Mild balance trouble or weakness on one side.',tip:'Hold the cane on your stronger side. The handle should reach the crease of your wrist.',mc:['Often covered',BUY],md:['May be covered',NVM]},
-  {id:'bed',c:'beds',n:'Hospital bed',s:'Raises your head and knees at the touch of a button.',opt:'With half or full side rails',fit:'People who need to change position often, or need help getting in and out.',tip:'Most take a 36 by 80 inch mattress. Leave room to walk along at least one side.',mc:['Often covered',RENT],md:['May be covered',NVM]},
-  {id:'airmattress',c:'beds',n:'Pressure relief mattress',s:'Air cells fill and empty in turns to ease pressure on skin.',opt:'Overlays and full mattresses, with pump',fit:'People who spend most of the day in bed or have had pressure sores.',tip:'Use one loose sheet on top. Thick padding blocks the air from doing its job.',mc:['Covered in some cases','Part B may cover it when your doctor documents a pressure sore or a high risk of one. Some types need approval first.'],md:['May be covered',NVM]},
+  {id:'bed',c:'beds',n:'Electric hospital bed',k:'homecare bariatric',s:'Raises your head and knees at the touch of a button.',opt:'Beds, mattresses and side rails',fit:'People who need to change position often, or need help getting in and out.',tip:'Most take a 36 by 80 inch mattress. Leave room to walk along at least one side.',mc:['Often covered',RENT],md:['May be covered',NVM]},
+  {id:'airmattress',c:'beds',n:'Pressure relief mattress',s:'Air cells fill and empty in turns to ease pressure on skin.',k:'overlay low air loss alternating pad wound',opt:'Low air loss, alternating pressure pads and mattress overlays',fit:'People who spend most of the day in bed or have had pressure sores.',tip:'Use one loose sheet on top. Thick padding blocks the air from doing its job.',mc:['Covered in some cases','Part B may cover it when your doctor documents a pressure sore or a high risk of one. Some types need approval first.'],md:['May be covered',NVM]},
+  {id:'patientlift',c:'beds',n:'Patient lift and slings',k:'hoyer hydraulic electric transfer',s:'Moves a person safely between bed, chair and commode.',opt:'Hydraulic or electric Hoyer-style lifts, with slings',fit:'Caregivers helping someone who cannot stand.',tip:'Measure the space under your bed. The legs of the lift need to roll beneath it.',mc:['Often covered',BUY],md:['May be covered',NVM]},
+  {id:'trapeze',c:'beds',n:'Trapeze bar',k:'handle pull up bed',s:'An overhead handle to help you sit up and shift in bed.',opt:'Attaches to a hospital bed',fit:'People with good arm strength who need help changing position.',tip:'The handle should hang where you can reach it with your elbows slightly bent.',mc:['Covered in some cases','Part B may cover it when you are confined to bed and need it to sit up, change position, or get in and out.'],md:['May be covered',NVM]},
+  {id:'liftchair',c:'seating',n:'Lift chair',k:'recliner power pride',s:'A comfortable recliner that gently tips you up to standing.',opt:'Several sizes, colors and reclining positions',fit:'Sore knees, weak legs, or trouble getting out of a low chair.',tip:'When you sit back, your feet should rest flat on the floor. Allow space behind it to recline.',mc:['Covered in part','Part B may pay for the lifting motor, but not the chair itself. It applies when severe arthritis or a muscle condition keeps you from standing up on your own.'],md:['Ask us',ASK]},
+  {id:'cushions',c:'seating',n:'Seat cushions and backs',k:'foam gel air roho custom molded positioning',s:'Support that protects skin and keeps you sitting straight.',opt:'Foam, air and gel cushions. Standard to high-end backs. Custom molded seating',fit:'Anyone who spends hours a day in a wheelchair.',tip:'Match the cushion to the width and depth of your wheelchair seat.',mc:['Covered in some cases','Part B may cover a cushion or back for your wheelchair when your doctor documents a need for skin protection or positioning.'],md:['May be covered',NVM]},
+  {id:'nebulizer',c:'breathing',n:'Nebulizer',k:'respiratory asthma copd medneb med-neb breathing machine',s:'Turns liquid medicine into a fine mist you breathe in.',opt:'Tabletop compressors with tubing and mouthpiece. Ask about our Med-Neb program',fit:'People whose doctor has prescribed breathing treatments.',tip:'Rinse the cup and mouthpiece after each use and let them air dry.',mc:['Often covered','Part B covers nebulizers, and some of the medicine used in them, when your doctor prescribes them for use at home. You usually pay 20% after the yearly deductible.'],md:['May be covered',NVM]},
+  {id:'baby',c:'care',n:'Baby diapers and wipes',k:'infant toddler kids child',s:'Everyday basics for little ones.',opt:'Diapers from newborn to 7T, plus baby wipes',fit:'Babies, toddlers and older children who still need diapers.',tip:'Go up a size if the tabs barely reach or you see red marks.',mc:['Not covered','Medicare does not pay for baby diapers or wipes.'],md:['Ask us','Diapers for babies are usually not covered. Older children with a medical need may qualify.']},
   {id:'showerchair',c:'bath',n:'Shower chair',s:'Non-slip feet and legs that adjust to your height.',opt:'With or without a back',fit:'Anyone who gets tired or unsteady standing in the shower.',tip:'Set the legs so your feet rest flat on the floor.',mc:['Usually not covered',BATH],md:['Ask us',ASK]},
   {id:'tubbench',c:'bath',n:'Tub transfer bench',s:'Sit down outside the tub, then slide across.',opt:'Fits most bathtubs',fit:'People who cannot safely step over the side of the tub.',tip:'Two legs go inside the tub and two stay outside. Check that all four sit firmly.',mc:['Usually not covered',BATH],md:['Ask us',ASK]},
   {id:'raisedseat',c:'bath',n:'Raised toilet seat',s:'Extra height, so sitting and standing are easier.',opt:'With or without arms',fit:'Sore knees or hips, and recovery after surgery.',tip:'Look at your toilet bowl first. Round and long bowls take different seats.',mc:['Usually not covered',BATH],md:['Ask us',ASK]},
   {id:'commode',c:'bath',n:'Bedside commode',s:'A toilet beside the bed for nighttime.',opt:'Standard and heavy-duty',fit:'People who cannot reach the bathroom in time or at all.',tip:'Many also work as a raised seat over your own toilet.',mc:['Covered in some cases','Part B covers it when your doctor orders it because you cannot leave your bedroom to use a regular toilet.'],md:['May be covered',NVM]},
-  {id:'briefs',c:'care',n:'Briefs and pull-ups',s:'Tab briefs for overnight, pull-ups for active days, liners for light leaks.',opt:'Adult small to 2XL, plus youth sizes',fit:'Light to heavy leaks, day or night.',tip:'Measure your waist and your hips. Use the larger number to choose your size.',mc:['Not covered',CARE],md:['May be covered','Nevada Medicaid may pay with a doctor\'s order. Age and monthly quantity limits apply.']},
-  {id:'underpads',c:'care',n:'Bed pads',s:'Disposable or washable pads for beds and chairs.',opt:'Disposable 23x36, 30x30 and 30x36 inches. Washable 34x36 and 34x52 inches',fit:'Overnight protection and quick clean-ups.',tip:'Washable pads cost less over time. Disposable pads are easier when you travel.',mc:['Not covered',CARE],md:['May be covered','Nevada Medicaid may pay with a doctor\'s order. Age and monthly quantity limits apply.']},
+  {id:'briefs',c:'care',n:'Briefs, pull-ups and liners',k:'diapers shields adult underwear prevail mckesson',s:'Tab briefs for overnight, pull-ups for active days, liners for light leaks.',opt:'Adult small to 2XL, plus youth sizes',fit:'Light to heavy leaks, day or night.',tip:'Measure your waist and your hips. Use the larger number to choose your size.',mc:['Not covered',CARE],md:['May be covered','Nevada Medicaid may pay with a doctor\'s order. Age and monthly quantity limits apply.']},
+  {id:'underpads',c:'care',n:'Bed pads (underpads)',k:'chux prevail mckesson',s:'Disposable or washable pads for beds and chairs.',opt:'Disposable 23x36, 30x30 and 30x36 inches. Washable 34x36 and 34x52 inches',fit:'Overnight protection and quick clean-ups.',tip:'Washable pads cost less over time. Disposable pads are easier when you travel.',mc:['Not covered',CARE],md:['May be covered','Nevada Medicaid may pay with a doctor\'s order. Age and monthly quantity limits apply.']},
   {id:'skincare',c:'care',n:'Wipes, creams and gloves',s:'Gentle wipes, barrier cream and powder-free gloves.',opt:'Wipes 48 or 64 per pack. Cream 4 oz. Gloves small to XL',fit:'Everyday care and caregivers.',tip:'Pat skin dry before barrier cream. A thin layer is enough.',mc:['Not covered',CARE],md:['Ask us','Some plans include wipes and related supplies. We will check yours.']}
 ];
+{const o = CATS.map(c => c[0]); ITEMS.sort((a,b) => o.indexOf(a.c) - o.indexOf(b.c));}
 const SELF = ['Always an option','Pay cash at pickup, or by card over the phone. Call us for today\'s price.'];
 const LISTS = {
   ready:['Your insurance card, front and back','Your doctor\'s name and phone number','Your height, weight and any sizes you know','The width of your narrowest doorway, for beds and chairs','Your delivery address and the best time to reach you'],
   medi:['Your doctor writes an order that says why you need the item at home.','You use a supplier that works with Medicare and accepts its approved price.','After the yearly Part B deductible, you usually pay 20% of that price.','Some items are rented first. Others are bought outright.'],
-  gets:['Benefits checked before we ship','Forms filled in as far as possible, ready for a signature','Help with fit, including samples of many incontinence products','A call to the patient before every repeat shipment','A certified specialist for complex rehab seating'],
+  gets:['Benefits checked before we ship','Forms filled in as far as possible, ready for a signature','Help with fit, including samples of many incontinence products','A call to the patient before every repeat shipment','Custom molded seating and complex rehab chairs, with our certified specialist','Bariatric equipment and all weight capacities'],
   fax:['Patient name, date of birth and phone number','Copy of the insurance card','Signed order for the item, with the diagnosis','Recent visit notes that show the need','Name and direct number of your contact person']
 };
 
@@ -402,10 +418,17 @@ const by = id => ITEMS.find(i => i.id === id);
 const store = {get(k,d){try{return JSON.parse(localStorage.getItem(k)) ?? d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 const tel = '+1' + BUSINESS.phone.replace(/\D/g,'');
 
-$$('[data-b]').forEach(e => e.textContent = BUSINESS[e.dataset.b]);
+$$('[data-b]').forEach(e => {const v = BUSINESS[e.dataset.b]; if (v) e.textContent = v; else (e.closest('[data-row]') || e).hidden = true;});
+$$('[data-map]').forEach(e => e.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('All Time Healthcare, ' + BUSINESS.address));
 $$('[data-tel]').forEach(e => e.href = 'tel:' + tel);
 $$('[data-mail]').forEach(e => e.href = 'mailto:' + BUSINESS.email);
-$('#sample').hidden = !BUSINESS.isSample;
+$('#sms').hidden = !BUSINESS.takesTexts;
+if (BUSINESS.takesTexts) $('#callword').textContent = 'Call or text';
+else $('#eml').classList.remove('line');
+/* helps search engines show the store's details */
+const ld = document.createElement('script'); ld.type = 'application/ld+json';
+ld.textContent = JSON.stringify({'@context':'https://schema.org','@type':'Store',name:'All Time Healthcare',telephone:tel,faxNumber:BUSINESS.fax,email:BUSINESS.email,address:BUSINESS.address,areaServed:['Las Vegas','North Las Vegas','Henderson','Summerlin'],knowsLanguage:['en','es']});
+document.head.append(ld);
 for (const k in LISTS) $('#' + k).innerHTML = LISTS[k].map(t => `<li>${icon('check')}<span>${t}</span></li>`).join('');
 
 /* larger text */
@@ -466,7 +489,7 @@ $('#cats').innerHTML = CATS.map(([id,n,t,img]) => `<a href="#equipment" data-cat
 let cat = 'all';
 const grid = () => {
   const q = $('#q').value.trim().toLowerCase();
-  const r = ITEMS.filter(i => (cat === 'all' || i.c === cat) && (!q || q.split(/\s+/).every(w => (i.n + i.s + i.opt + i.fit + CATS.find(c => c[0] === i.c)[1]).toLowerCase().includes(w.replace(/s$/,'')))));
+  const r = ITEMS.filter(i => (cat === 'all' || i.c === cat) && (!q || q.split(/\s+/).every(w => (i.n + ' ' + (i.k || '') + ' ' + i.s + ' ' + i.opt + i.fit + CATS.find(c => c[0] === i.c)[1]).toLowerCase().includes(w.replace(/s$/,'')))));
   $('#filters').innerHTML = [['all','Everything'],...CATS].map(c => `<button type="button" data-f="${c[0]}" aria-pressed="${c[0] === cat}">${c[1]}</button>`).join('');
   $('#count').textContent = r.length ? r.length + (r.length === 1 ? ' item' : ' items') : 'Nothing matches that. Try another word, or call us and we will look for it.';
   $('#grid').innerHTML = r.map(i => `<article class="item"><button class="ph" type="button" data-open="${i.id}" aria-label="${i.n}, details"><img src="img/${i.id}.webp" alt="${i.n}" loading="lazy" width="900" height="900"></button><h3>${i.n}</h3><p>${i.s}</p><div class="row"><button class="btn" type="button" data-add="${i.id}"></button><button class="btn line" type="button" data-open="${i.id}">Details</button></div></article>`).join('');
