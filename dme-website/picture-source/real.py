@@ -1,4 +1,4 @@
-"""Lifelike room pictures:  python real.py walker,commode 900 40 out/real   or all the way around:  python real.py spin scooter 560 32 out/turn"""
+"""Lifelike room pictures:  python real.py walker,commode 900 40 out/real   or all the way around:  python real.py spin scooter 560 32 out/turn   or for the home page:  python real.py home wheelchair,liftchair 1300 40 out/home"""
 import sys,time,math; sys.path.insert(0,'.')
 from lib import *; import lib, prod, prod2, scenes
 from scenes import planks
@@ -127,8 +127,9 @@ def stage(n,res,smp,wide=1,sink=0):
     sc=bpy.context.scene; sc.view_settings.view_transform='AgX'; sc.view_settings.look='AgX - Medium High Contrast'; sc.view_settings.exposure=.55; sc.cycles.max_bounces=8; sc.cycles.transmission_bounces=8
     q=co.data.dof; q.use_dof=True; q.focus_distance=D-.12*span; q.aperture_fstop=3.6 if kind!='table' else 9/max(.55,span)
     return yaw
+HOME={'wheelchair':(1.32,-.02),'liftchair':(1.44,-.035)}      # home page: more room around the product, so all of it fits in the circle
 if __name__=='__main__':
-    import os; spin=sys.argv[1]=='spin'; a=sys.argv[2:] if spin else sys.argv[1:]; names,res,smp,out=a[0].split(','),int(a[1]),int(a[2]),a[3]; os.makedirs(out,exist_ok=True)
+    import os; spin=sys.argv[1]=='spin'; home=sys.argv[1]=='home'; a=sys.argv[2:] if spin or home else sys.argv[1:]; names,res,smp,out=a[0].split(','),int(a[1]),int(a[2]),a[3]; os.makedirs(out,exist_ok=True)
     for n in names:
         t=time.time()
         if spin:                                               # the product turns in place while the room stays still: 24 views
@@ -137,5 +138,7 @@ if __name__=='__main__':
                 f=f'{out}/{n}_{i:02d}'
                 if os.path.exists(f+'-photo.png'): continue
                 lib.ROOT.rotation_euler=(0,0,math.radians(yaw+15*i)); render(f+'.png'); finish(f+'.png',f+'-photo.png',3.5); print('VIEW',n,i,round(time.time()-t,1),flush=True)
-        else: stage(n,res,smp); render(f'{out}/{n}.png'); finish(f'{out}/{n}.png',f'{out}/{n}-photo.png')
+            for o in lib.ROOT.children_recursive: o.hide_render=True                  # the empty room, which join.py uses to keep the background still
+            render(f'{out}/{n}_room.png'); finish(f'{out}/{n}_room.png',f'{out}/{n}_room-photo.png',3.5)
+        else: stage(n,res,smp,*(HOME[n] if home else ())); render(f'{out}/{n}.png'); finish(f'{out}/{n}.png',f'{out}/{n}-photo.png')
         print('DONE',n,round(time.time()-t,1),flush=True)

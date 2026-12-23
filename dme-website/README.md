@@ -33,10 +33,11 @@ All product pictures and the turning views are computer-made, lifelike room scen
 The scenes are made with `picture-source/real.py` (Blender's `bpy` Python module, version 5.2.6):
 
     python real.py walker,commode 900 40 out          product pictures, 900 pixels wide
-    python real.py wheelchair,liftchair 1300 40 out   home page pictures
-    python real.py spin scooter 560 32 out            24 views all the way around
+    python real.py home wheelchair,liftchair 1300 40 out   home page pictures
+    python real.py spin scooter 560 32 out            24 views all the way around, plus the empty room
+    python join.py out joined scooter                 joins the 24 views into one file
 
-Use the files ending in `-photo.png`. The 24 views are joined 6 across and 4 down into `img/spin-<name>.webp`, and `img/turn-<name>.webp` is the first view. `run.py`, `spin.py` and `post.py` made the older plain-background pictures.
+Use the files ending in `-photo.png`. `join.py` puts the 24 views 6 across and 4 down into `spin-<name>.webp` and saves the first view as `turn-<name>.webp`; copy both into `img/`. It uses the empty room picture (`<name>_room`) to keep the floor and wall still while the product turns. `img/home-wheelchair-900.webp` is the same home page picture at 900 pixels, for phones; remake it whenever `home-wheelchair.webp` changes. `run.py`, `spin.py` and `post.py` made the older plain-background pictures.
 
 If you go back to stock photos, check whether the license needs a credit line on the site. Do not add makers' catalog photos without written permission.
 
