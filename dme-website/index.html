@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All Time Healthcare</title>
+<meta name="claude:search" content="Website for All Time Healthcare, a Las Vegas medical equipment store. Visitors browse wheelchairs, hospital beds, walkers, bathroom safety and incontinence supplies with large product pictures, spin some of them around, check what insurance may pay, and prepare a request to call, text or email. Navy, red and white with large circles and animated page changes. Also: DME website, home medical supply store site.">
+<meta name="description" content="Wheelchairs, hospital beds, walkers, bathroom safety and incontinence supplies in the Las Vegas valley. We help with sizing, coverage and delivery.">
+<link rel="icon" href="img/logo-mark.svg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Outfit:wght@500;600&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#0d1930);--ink:light-dark(#16233b,#e9f0fa);--soft:light-dark(#46556e,#b7c6dc);--head:light-dark(#1b3f7a,#fff);
+--navy:light-dark(#1b3f7a,#17386f);--sky:light-dark(#d6e4f2,#1b3459);--tile:light-dark(#dfeaf5,#2a4774);--line:light-dark(#c5d4e4,#34507a);
+--red:light-dark(#c9252b,#d5333a);--card:light-dark(#fff,#142746);--blue2:light-dark(#2e3192,#8f9bff);--allblue:light-dark(#1d4482,#a9c8f5);--logored:light-dark(#c9252b,#ff6a6f);--logok:light-dark(#3b3a3c,#e9f0fa);
+--display:Outfit,"Century Gothic",Futura,sans-serif;--g:max(5vw,18px)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{font-size:112.5%;scroll-padding-top:96px}
+html.big{font-size:131%}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 "Atkinson Hyperlegible Next","Atkinson Hyperlegible",Verdana,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.08;color:var(--head);margin:0;text-wrap:balance}
+h1{font-size:clamp(2rem,3.2vw + .5rem,3.2rem)}h2{font-size:clamp(1.65rem,2.4vw + .5rem,2.5rem)}h3{font-size:1.28rem;line-height:1.2}
+p{margin:0;max-width:62ch;text-wrap:pretty}img{max-width:100%;height:auto;display:block}a{color:var(--head)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:6px}
+h1:focus{outline:none}
+.wrap{max-width:1240px;margin-inline:auto}
+.band{padding:clamp(48px,6vw,96px) var(--g);position:relative;overflow:clip}
+.navy{background:var(--navy);color:#e8f0fa}.navy h2,.navy h3,.navy a{color:#fff}
+.sky{background:var(--sky)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:3.1rem;padding:.55rem 1.4rem;border-radius:99px;border:2px solid transparent;background:var(--red);color:#fff!important;font-weight:700;text-decoration:none;cursor:pointer;text-align:center;transition:transform .18s,background .18s}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:none}
+.btn.line{background:transparent;border-color:currentColor;color:var(--head)!important}.navy .btn.line{color:#fff!important}
+.row{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center}
+.ic{width:1.35em;height:1.35em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:99;background:var(--card);padding:12px}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:1.2rem;padding:.55rem var(--g);max-width:none}
+.logo{display:block;width:clamp(150px,17vw,206px);flex:none}.logo svg{display:block;width:100%;height:auto}
+.lr2{fill:var(--logored)}.lb2{fill:var(--blue2)}.lb{fill:var(--allblue)}.lr{fill:var(--logored)}.lk{stroke:var(--logok)}
+header nav{display:flex;gap:.2rem;margin-left:auto}
+header nav a{padding:.65rem .8rem;border-radius:99px;text-decoration:none;font-weight:600;color:var(--ink);white-space:nowrap}
+header nav a:hover{background:var(--sky)}header nav a[aria-current]{background:var(--navy);color:#fff}
+#big{border:2px solid var(--line);background:none;border-radius:99px;min-width:3rem;height:2.7rem;font-weight:700;cursor:pointer;flex:none}
+#big[aria-pressed=true]{background:var(--navy);color:#fff}
+header .btn{min-height:2.7rem;padding:.3rem 1.1rem;white-space:nowrap}
+#tabs{display:none}
+
+/* page change */
+.view[hidden]{display:none}
+#sweep{position:fixed;inset:0;z-index:60;pointer-events:none;overflow:hidden;visibility:hidden}
+#sweep i{position:absolute;border-radius:50%;background:var(--navy);box-shadow:0 0 0 2.4vmax #d6e4f2,0 0 0 4.6vmax #c9252b;will-change:transform}
+
+/* hero */
+.hero{position:relative;overflow:clip;padding:0 var(--g);min-height:min(51vw,800px);display:grid;align-items:center}
+.hero .txt{width:min(41vw,600px);padding-block:48px;display:grid;gap:1.3rem;position:relative;z-index:2}
+.hero .txt p{font-size:1.12rem;color:var(--soft)}
+.orb{position:absolute;border-radius:50%;background:var(--navy);padding:clamp(12px,1.9vw,30px)}
+.orb>div{border-radius:50%;background:#d6e4f2;padding:clamp(10px,1.6vw,26px);height:100%}
+.pic{border-radius:50%;overflow:hidden;height:100%;position:relative;transform:translateZ(0);background:#cfdeec}
+.pic img{width:100%;height:100%;object-fit:cover}
+.hero .orb{width:min(58vw,930px);aspect-ratio:1;right:max(-7.5vw,-130px);top:min(-9vw,-60px)}
+#slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;height:100%}
+#slides::-webkit-scrollbar{display:none}
+#slides>div{flex:0 0 100%;scroll-snap-align:center;position:relative;height:100%;overflow:hidden}
+#slides>div:nth-child(2){background:linear-gradient(#f3c9b9 0 62%,#e2a893 62%)}
+#slides>div:nth-child(2) img{position:absolute;object-fit:contain;height:auto}
+.s2a{width:62%!important;left:4%;top:33%}.s2b{width:52%!important;left:46%;top:27%}
+.ctl{display:flex;align-items:center;gap:.4rem;font-weight:600}
+.ctl button,.round{width:2.9rem;height:2.9rem;border-radius:50%;border:2px solid var(--line);background:var(--card);cursor:pointer;display:grid;place-items:center;flex:none}
+.ctl button:hover,.round:hover{border-color:var(--head)}
+#cap{margin-left:.5rem}
+
+/* categories */
+.cats{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px;margin-top:2rem}
+.cats a{position:relative;overflow:hidden;border-radius:28px;min-height:340px;padding:1.5rem;text-decoration:none;background:var(--tile);grid-column:span 4;isolation:isolate}
+.cats a:nth-child(-n+2){grid-column:span 6;min-height:400px}
+.cats a:nth-child(1){background:var(--navy)}.cats a:nth-child(1) *{color:#fff}
+.cats a:nth-child(5){background:var(--red)}.cats a:nth-child(5) *{color:#fff}
+.cats h3{font-size:1.55rem}.cats p{color:var(--ink);margin-top:.35rem;max-width:26ch}
+.cats img{position:absolute;right:-3%;bottom:-7%;width:min(78%,410px);z-index:-1;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.cats a:hover img{transform:translate(-3%,-3%) scale(1.05)}
+.cats a:nth-child(n+3){min-height:380px}.cats a:nth-child(n+3) img{width:min(80%,300px);bottom:-5%}
+
+/* spin */
+.spin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,5vw,80px);align-items:center}
+.stage{position:relative;aspect-ratio:1;width:min(100%,620px);margin-inline:auto;border-radius:50%;background:#d6e4f2;box-shadow:0 0 0 14px #2f5a9f;touch-action:pan-y;cursor:grab}
+.stage:active{cursor:grabbing}
+#frame{position:absolute;inset:3%}
+input[type=range]#turn{width:100%;height:2.6rem;min-height:0;margin:0;padding:0;border:0;appearance:none;background:linear-gradient(#7d9dcc,#7d9dcc) center/100% 6px no-repeat;border-radius:9px;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:2rem;height:2rem;border-radius:50%;background:#fff;border:6px solid #d5333a}
+input[type=range]::-moz-range-thumb{width:1.3rem;height:1.3rem;border-radius:50%;background:#fff;border:6px solid #d5333a}
+.chips{display:flex;flex-wrap:wrap;gap:.55rem}
+.chips button{min-height:2.8rem;padding:.3rem 1.1rem;border-radius:99px;border:2px solid var(--line);background:var(--card);font-weight:600;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.navy .chips button{background:transparent;border-color:#7d9dcc;color:#fff}.navy .chips button[aria-pressed=true]{background:#fff;color:#1b3f7a;border-color:#fff}
+
+/* steps */
+.how{min-height:min(52vw,760px);display:grid;align-items:center}
+.how .orb{width:min(50vw,760px);aspect-ratio:1;left:-9vw;top:50%;translate:0 -50%}
+.how .txt{margin-left:auto;width:min(46vw,620px);position:relative}
+ol.steps{list-style:none;margin:1.8rem 0 0;padding:0;display:grid;gap:1.5rem}
+.steps li{display:grid;grid-template-columns:3.2rem 1fr;gap:1.1rem;align-items:start}
+.steps .dot{width:3.2rem;height:3.2rem;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center}
+.steps li:nth-child(even) .dot{background:var(--red)}
+.steps p{color:var(--soft);margin-top:.2rem}
+
+/* lists, cards */
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,5vw,72px);align-items:start}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:26px 20px;margin-top:1.8rem}
+.item{display:flex;flex-direction:column;position:relative}
+.item .ph{background:var(--tile);border-radius:26px;overflow:hidden;aspect-ratio:1;border:0;padding:0;cursor:pointer;width:100%}
+.item .ph img{width:100%;height:100%;object-fit:contain;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.item .ph:hover img{transform:scale(1.07) rotate(-1.2deg)}
+.item h3{margin-top:.9rem}.item p{color:var(--soft);margin:.25rem 0 .8rem;flex:1}
+.item .row{gap:.5rem}.item .btn{min-height:2.75rem;padding:.3rem 1.1rem;flex:1}
+.item .btn[aria-pressed=true]{background:var(--navy)}
+.tools{display:grid;gap:1rem;margin-top:1.5rem}
+.field{display:grid;gap:.35rem;font-weight:600}
+.field input,.field select,.field textarea{width:100%;min-height:3.1rem;padding:.6rem .9rem;border-radius:14px;border:2px solid var(--line);background:var(--card);font-weight:400}
+.field textarea{min-height:6.5rem;resize:vertical}
+
+/* coverage */
+.pick{display:flex;gap:12px;overflow-x:auto;padding:6px 4px 14px;margin:1.6rem -4px 1rem;scroll-snap-type:x proximity}
+.pick button{flex:0 0 132px;scroll-snap-align:start;border:3px solid transparent;border-radius:22px;background:var(--card);padding:6px 6px 12px;cursor:pointer;font-weight:600;font-size:.88rem;line-height:1.2}
+.pick button img{background:var(--tile);border-radius:15px;margin-bottom:8px;width:100%}
+.pick button[aria-pressed=true]{border-color:var(--red)}
+.pays{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.pays>div{border-radius:26px;padding:1.5rem;background:var(--card)}
+.pays b{display:inline-flex;gap:.45rem;align-items:center;font:600 1.4rem/1.15 var(--display);margin:.45rem 0 .55rem;color:var(--head)}
+.pays .no b{color:var(--soft)}.pays p{color:var(--soft)}
+ul.ck{list-style:none;padding:0;margin:1.2rem 0 0;display:grid;gap:.85rem}
+.ck li{display:grid;grid-template-columns:1.6rem 1fr;gap:.7rem}.ck .ic{color:var(--red);margin-top:.12em;stroke-width:2.6}.navy .ck .ic{color:#ff8d91}
+details{border-top:2px solid var(--line);padding:.35rem 0}details:last-of-type{border-bottom:2px solid var(--line)}
+summary{cursor:pointer;font:600 1.12rem/1.3 var(--display);color:var(--head);padding:.8rem 2.4rem .8rem 0;list-style:none;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:.5rem;top:1.15rem;width:.65rem;height:.65rem;border:solid var(--red);border-width:0 3px 3px 0;rotate:45deg;transition:rotate .25s}
+details[open] summary::after{rotate:225deg}details p{padding:0 0 1rem;color:var(--soft)}
+
+/* contact */
+.info{display:grid;gap:1.1rem;margin:1.6rem 0 0}.info dt{font-weight:600;color:var(--soft)}.info dd{margin:0;font:600 1.35rem/1.25 var(--display);color:var(--head)}.info dd a{text-decoration-thickness:2px;text-underline-offset:4px}
+form{display:grid;gap:1.1rem;background:var(--sky);border-radius:30px;padding:clamp(20px,3vw,36px)}
+#list{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;margin:0;padding:0}
+#list li{display:flex;align-items:center;gap:.3rem;background:var(--card);border-radius:99px;padding:.15rem .3rem .15rem .95rem;font-weight:600}
+#list button{border:0;background:none;width:2.5rem;height:2.5rem;cursor:pointer;display:grid;place-items:center;border-radius:50%}
+#out{background:var(--card);border-radius:20px;padding:1.2rem;display:grid;gap:.9rem}#out[hidden]{display:none}
+#msg{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;margin:0;color:var(--soft)}
+.small{font-size:.88rem;color:var(--soft)}.navy .small,footer .small{color:#c9d8ec}
+
+/* dialog */
+dialog{border:0;padding:0;border-radius:32px;width:min(980px,calc(100vw - 28px));max-height:calc(100dvh - 28px);background:var(--card);color:var(--ink);overflow:auto}
+dialog::backdrop{background:#0b1a33b3}
+dialog[open]{animation:pop .38s cubic-bezier(.2,.9,.25,1.05)}@keyframes pop{from{transform:translateY(34px) scale(.94)}}
+.dlg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.dlg .ph{background:var(--tile);display:grid;place-items:center;padding:12px}
+.dlg .bd{padding:clamp(20px,3vw,38px);display:grid;gap:1rem;align-content:start}
+.dlg dl{margin:0;display:grid;gap:.75rem}.dlg dt{font-weight:700}.dlg dd{margin:0;color:var(--soft)}
+#x{position:absolute;right:14px;top:14px;z-index:2;color:var(--ink)}
+
+/* list bar */
+#bar{position:fixed;z-index:15;left:50%;translate:-50% 0;bottom:18px;background:var(--navy);color:#fff;border-radius:99px;padding:.45rem .5rem .45rem 1.4rem;display:flex;align-items:center;gap:1rem;font-weight:600;box-shadow:0 10px 30px #0b1a3355;transition:transform .35s cubic-bezier(.2,.9,.3,1.1);white-space:nowrap}
+#bar.off{transform:translateY(180%);visibility:hidden}#bar .btn{min-height:2.6rem;padding:.2rem 1.1rem}
+
+footer{background:var(--navy);color:#dce8f6;padding:clamp(40px,5vw,72px) var(--g) 40px;position:relative;overflow:clip}
+footer .wrap{display:grid;grid-template-columns:1.4fr 1fr 1.2fr;gap:36px}
+footer a{color:#fff;display:inline-block;padding:.35rem 0}footer h3{color:#fff;margin-bottom:.5rem}
+.plate{background:#fff;border-radius:20px;padding:16px 20px;width:min(100%,270px);margin-bottom:1rem}
+.plate{--logored:#c9252b;--blue2:#2e3192;--allblue:#1d4482;--logok:#3b3a3c}.plate svg{display:block}
+
+@supports (animation-timeline:view()){@media(prefers-reduced-motion:no-preference){
+.cats img{animation:drift linear both;animation-timeline:view()}@keyframes drift{from{translate:9% 7%}to{translate:-4% -4%}}
+.how .orb{animation:roll linear both;animation-timeline:view()}@keyframes roll{from{transform:translateX(-7vw)}to{transform:translateX(2vw)}}}}
+@media(max-width:1080px){header nav a{padding:.6rem .6rem;font-size:.94rem}header .btn span{display:none}header .btn{padding:.3rem .85rem}}
+@media(max-width:860px){
+header nav,header .btn{display:none}#big{margin-left:auto}body{padding-bottom:78px}#bar{bottom:90px}
+#tabs{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;inset:auto 0 0;z-index:18;background:var(--card);border-top:1px solid var(--line);padding:6px 6px max(6px,env(safe-area-inset-bottom,0px))}
+#tabs a{display:grid;justify-items:center;gap:2px;font-size:.78rem;font-weight:600;text-decoration:none;color:var(--soft);padding:7px 0;border-radius:14px}
+#tabs a[aria-current]{color:#fff;background:var(--navy)}#tabs .call{color:var(--red)}
+.hero{padding-top:min(72vw,400px);min-height:0}.hero .orb{width:min(104vw,640px);right:max(-20vw,-100px);top:max(-32vw,-230px)}.hero .txt{width:auto;padding-block:30px 44px}
+.cats a,.cats a:nth-child(-n+2){grid-column:span 6;min-height:300px}.cats a:nth-child(1){grid-column:span 12}.cats a:nth-child(2){grid-column:span 12}.cats a:nth-child(5){grid-column:span 12}
+.spin,.two{grid-template-columns:minmax(0,1fr)}.stage{width:min(88%,460px);order:-1}
+.how{padding-top:min(94vw,625px)}.how .orb{width:min(96vw,640px);left:-24vw;top:-60px;translate:none}.how .txt{width:auto;margin:0}
+.pays{grid-template-columns:minmax(0,1fr)}.dlg{grid-template-columns:minmax(0,1fr)}.dlg .ph img{max-height:42vh;object-fit:contain}
+footer .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.cats a:nth-child(n){grid-column:span 12;min-height:270px}.cats a:nth-child(n) img{width:min(66%,270px)}.grid{grid-template-columns:minmax(0,1fr)}.hero .btn{width:100%}#cap{font-size:.92rem}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.500 1.500a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7M6 9v11h12V9M10 20v-6h4v6"/></symbol>
+<symbol id="i-chair" viewBox="0 0 24 24"><circle cx="10" cy="16" r="5"/><path d="M8 3v8h8l2.500 8H21M8 7h6"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6zM8.500 12l2.500 2.500L15.500 10"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 7l9 6 9-6"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.500 9.500 18 20 6.500"/></symbol>
+<symbol id="i-l" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol><symbol id="i-r" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="i-tape" viewBox="0 0 24 24"><path d="M3 8h18v8H3zM7 8v3M11 8v4M15 8v3M19 8v4"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24"><path d="M3 7.500 12 3l9 4.500v9L12 21l-9-4.500zM3 7.500l9 4.500 9-4.500M12 12v9"/></symbol>
+<symbol id="logo" viewBox="-1000 -145 2850 945"><g transform="translate(-1209.6 -359) scale(1.152 1.144)"><g class="lr2"><circle cx="299" cy="299" r="75"/><path d="M211 714C211 713 212 701 211 688C210 600 226 528 252 507C262 500 268 499 326 499C509 499 492 500 495 495C498 491 499 447 498 405C497 358 498 301 499 296C504 277 541 269 636 265C679 264 675 255 624 238C563 218 460 222 410 246C396 253 396 252 399 277C402 318 396 340 375 363C348 394 318 404 274 397C252 394 252 394 241 409C213 447 201 474 192 518L189 534L189 583C189 626 189 634 190 644C192 659 199 693 201 699C202 701 204 706 205 709C207 717 210 719 211 714Z"/><path d="M722 971C754 966 775 961 790 954C804 947 804 948 801 923C798 882 804 860 825 837C852 806 882 796 926 803C948 806 948 806 959 791C987 753 999 726 1008 682L1011 666L1011 617C1012 562 1011 560 1004 524C993 473 988 469 989 512C990 600 974 672 948 693C938 700 932 701 874 701C691 701 708 700 705 705C702 709 701 753 702 795C703 842 702 899 701 904C696 923 659 931 564 935C521 936 525 945 576 962C614 974 679 978 722 971Z"/><circle cx="900" cy="900" r="75"/></g><g class="lb2"><path d="M952 619C960 608 963 595 965 572C966 564 967 552 968 546C972 504 964 445 950 418C944 404 945 405 912 405C875 405 868 403 839 384C831 378 820 366 812 354C810 352 807 348 806 346C797 335 793 312 794 278L795 256L788 248C781 241 765 230 754 224C737 215 724 210 709 205L692 200L666 200C647 201 639 201 633 203C627 204 624 204 620 203C616 203 610 203 605 203C600 204 594 204 592 204C587 204 578 207 578 208C578 210 584 211 598 213C640 219 686 237 697 254C707 269 707 270 707 390C707 479 707 478 713 483C720 490 715 489 804 490C850 490 889 490 893 490C918 492 931 516 936 569C941 622 944 632 952 619Z"/><circle cx="899" cy="299" r="73"/><path d="M567 997C573 996 576 996 580 997C584 997 590 997 595 997C600 996 606 996 608 996C613 996 622 993 622 992C622 990 616 989 602 987C560 981 514 963 503 946C493 931 493 930 493 810C493 721 493 722 487 717C480 710 485 711 396 710C350 710 311 710 307 710C282 708 269 684 264 631C258 571 254 563 242 592C237 604 236 608 235 628C234 636 233 648 232 654C228 696 236 755 250 782C256 796 255 795 288 795C325 795 332 797 361 816C369 822 380 834 388 846C390 848 393 852 394 854C403 865 407 888 406 922L405 944L412 952C419 959 435 970 446 976C463 985 475 990 490 995L506 1000L533 1000C553 999 561 999 567 997Z"/><circle cx="300" cy="900" r="73"/></g></g><path class="lb" fill-rule="evenodd" d="M43 318 160 52h21L298 318h-30L230 232H112L74 318zM124 206h93L171 113zM377 52h28v240h102v26H377zM585 52h28v240h103v26H585z"/><path class="lr" d="M909 50h148v26h-60v242h-28V76h-60zM1131 50h28v268h-28zM1246 318 1284 50h8l107 216L1508 50h8l37 268h-28L1501 125l-97 193h-10L1298 125l-25 193zM1647 50h158v26h-130v84h130v26h-130v106h130v26h-158z"/><path class="lk" fill="none" stroke-width="18" d="M60 356V552M60 480C60 440 85 417 118 417 150 417 165 440 165 475V552M252 474H378A63.5 64 0 1 0 373 510M591 411V552M590 481A63 64 0 1 0 464 481 63 64 0 1 0 590 481M685 356V552M797 356V552M764 420H836M910 356V552M910 480C910 440 935 417 968 417 1001 417 1016 440 1016 475V552M1235 446A70 64 0 1 0 1235 522M1453 415V555M1452 485A65 64 0 1 0 1322 485 65 64 0 1 0 1452 485M1541 415V556M1541 485C1541 440 1562 420 1604 421M1670 465H1832A81 80 0 1 0 1826 507"/></symbol>
+</defs></svg>
+
+<header><div class="wrap">
+<a class="logo" href="#home" aria-label="All Time Healthcare, home"><svg viewBox="-1000 -145 2850 945"><use href="#logo" x="-1000" y="-145" width="2850" height="945"/></svg></a>
+<nav aria-label="Main"><a href="#home">Home</a><a href="#equipment">Equipment</a><a href="#coverage">Coverage</a><a href="#providers">For doctors</a><a href="#contact">Contact</a></nav>
+<button id="big" type="button" aria-pressed="false" aria-label="Larger text">A+</button>
+<a class="btn" data-tel aria-label="Call us"><svg class="ic"><use href="#i-phone"/></svg><span data-b="phone"></span></a>
+</div></header>
+<nav id="tabs" aria-label="Quick links"><a href="#home"><svg class="ic"><use href="#i-home"/></svg>Home</a><a href="#equipment"><svg class="ic"><use href="#i-chair"/></svg>Equipment</a><a href="#coverage"><svg class="ic"><use href="#i-shield"/></svg>Coverage</a><a href="#contact"><svg class="ic"><use href="#i-mail"/></svg>Contact</a><a class="call" data-tel><svg class="ic"><use href="#i-phone"/></svg>Call</a></nav>
+
+<main id="main">
+<!-- HOME -->
+<div class="view" id="v-home">
+<section class="hero">
+<div class="orb"><div><div class="pic"><div id="slides" tabindex="0" role="group" aria-label="Pictures of our equipment">
+<div><img src="img/room.webp" alt="Sunny bedroom with a navy wheelchair on a round rug and a hospital bed with the head raised" fetchpriority="high"></div>
+<div><img class="s2b" src="img/power.webp" alt="Power wheelchair with a red base"><img class="s2a" src="img/scooter.webp" alt="Red mobility scooter with a front basket"></div>
+<div><img src="img/door.webp" alt="Three plain cardboard boxes delivered at a navy front door"></div>
+</div></div></div></div>
+<div class="txt">
+<h1 tabindex="-1">Home medical equipment, brought to your door in Las Vegas</h1>
+<p>Wheelchairs, hospital beds, walkers and incontinence supplies. We help you find the right size, check your coverage and deliver to your home.</p>
+<div class="row"><a class="btn" href="#equipment">See the equipment</a><a class="btn line" href="#coverage">Check my coverage</a></div>
+<div class="ctl"><button id="pv" type="button" aria-label="Previous picture"><svg class="ic"><use href="#i-l"/></svg></button><button id="pp" type="button" aria-label="Pause pictures"><svg class="ic"><use href="#i-pause"/></svg></button><button id="nx" type="button" aria-label="Next picture"><svg class="ic"><use href="#i-r"/></svg></button><span id="cap">Beds and wheelchairs</span></div>
+</div>
+</section>
+
+<section class="band"><div class="wrap">
+<h2>What do you need help with?</h2>
+<div class="cats" id="cats"></div>
+</div></section>
+
+<section class="band navy"><div class="wrap spin">
+<div style="display:grid;gap:1.3rem">
+<h2>Turn it around and take a good look</h2>
+<p>Drag the picture, or use the slider, to see it from every side.</p>
+<div class="chips" id="spinpick"></div>
+<div><h3 id="spinname"></h3><p id="spintxt" style="margin-top:.4rem"></p></div>
+<label class="field" style="color:#fff">Turn<input type="range" id="turn" min="0" max="23" value="0"></label>
+<div class="row"><button class="btn" id="spinmore" type="button">Sizes and details</button></div>
+</div>
+<div class="stage" id="stage"><div id="frame" role="img"></div></div>
+</div></section>
+
+<section class="band how"><div class="orb"><div><div class="pic"><img src="img/door.webp" alt="" loading="lazy"></div></div></div>
+<div class="wrap" style="width:100%"><div class="txt">
+<h2>From first call to front door</h2>
+<ol class="steps">
+<li><span class="dot"><svg class="ic"><use href="#i-phone"/></svg></span><div><h3>Call or send a request</h3><p>Tell us what is hard to do at home right now. We will suggest what can help.</p></div></li>
+<li><span class="dot"><svg class="ic"><use href="#i-shield"/></svg></span><div><h3>We check your coverage</h3><p>We verify your benefits and work with your doctor on the paperwork, before you pay anything.</p></div></li>
+<li><span class="dot"><svg class="ic"><use href="#i-tape"/></svg></span><div><h3>We find the right fit</h3><p>We help you measure, and samples are available for many incontinence products.</p></div></li>
+<li><span class="dot"><svg class="ic"><use href="#i-box"/></svg></span><div><h3>It comes to you</h3><p>Supplies arrive in plain, unmarked boxes. You can also pick up at our store.</p></div></li>
+</ol></div></div></section>
+
+<section class="band sky"><div class="wrap two">
+<div style="display:grid;gap:1.2rem;justify-items:start"><h2>Common questions</h2><p>If yours is not here, call us. We are happy to talk it through.</p><a class="btn" data-tel><svg class="ic"><use href="#i-phone"/></svg><span data-b="phone"></span></a></div>
+<div>
+<details open><summary>Will my insurance pay for it?</summary><p>It depends on your plan, the item and your medical need. We check your benefits before anything ships. <a href="#coverage">See what is often covered</a>.</p></details>
+<details><summary>Does Medicare pay for adult briefs?</summary><p>Original Medicare does not cover briefs, pull-ups or bed pads. Nevada Medicaid may, with a doctor's order. Some Medicare Advantage plans offer extra help.</p></details>
+<details><summary>Do I need a prescription?</summary><p>Not for everyday supplies you pay for yourself. If you want insurance to pay, your doctor needs to write an order. We can help with that paperwork.</p></details>
+<details><summary>Which areas do you serve?</summary><p>Las Vegas, North Las Vegas, Henderson and Summerlin.</p></details>
+<details><summary>Will the neighbors know what is in the box?</summary><p>No. Supplies come in plain boxes with nothing on the outside about what is inside.</p></details>
+</div></div></section>
+</div>
+
+<!-- EQUIPMENT -->
+<div class="view" id="v-equipment" hidden>
+<section class="band" style="padding-top:clamp(30px,4vw,56px)"><div class="wrap">
+<h1 tabindex="-1">Equipment and supplies</h1>
+<div class="tools"><label class="field" for="q" style="max-width:520px">Search<input id="q" type="search" placeholder="Try walker, bed or pads" autocomplete="off"></label><div class="chips" id="filters" role="group" aria-label="Type of equipment"></div></div>
+<p id="count" class="small" role="status" style="margin-top:1rem"></p>
+<div class="grid" id="grid"></div>
+</div></section>
+<section class="band sky"><div class="wrap two" style="align-items:center"><div><h2>Not sure what to choose?</h2><p style="margin-top:.8rem">Tell us about the person, the room and what is hard to do. We will help you narrow it down.</p></div><div class="row"><a class="btn" data-tel><svg class="ic"><use href="#i-phone"/></svg><span data-b="phone"></span></a><a class="btn line" href="#contact">Send a request</a></div></div></section>
+</div>
+
+<!-- COVERAGE -->
+<div class="view" id="v-coverage" hidden>
+<section class="band sky" style="padding-top:clamp(30px,4vw,56px)"><div class="wrap">
+<h1 tabindex="-1">What will insurance pay for?</h1>
+<p style="margin-top:.9rem;font-size:1.1rem">Pick an item to see how it is usually handled. We always check your own plan before you pay.</p>
+<div class="pick" id="pick" role="group" aria-label="Choose an item"></div>
+<h2 id="payname" style="margin:.6rem 0 1rem"></h2>
+<div class="pays" id="pays" aria-live="polite"></div>
+<p class="small" style="margin-top:1.1rem">General information, not a promise of coverage. Your plan, your medical need and your doctor's records decide.</p>
+</div></section>
+<section class="band"><div class="wrap two">
+<div><h2>Have these ready when you call</h2><ul class="ck" id="ready"></ul></div>
+<div><h2>How Medicare usually works</h2><ul class="ck" id="medi"></ul></div>
+</div></section>
+</div>
+
+<!-- PROVIDERS -->
+<div class="view" id="v-providers" hidden>
+<section class="band navy" style="padding-top:clamp(30px,4vw,56px)"><div class="wrap two" style="align-items:center">
+<div style="display:grid;gap:1.3rem;justify-items:start"><h1 tabindex="-1" style="color:#fff">Referrals that don't add to your day</h1><p style="font-size:1.1rem">For doctors' offices, case managers and discharge planners across the Las Vegas valley. We verify benefits, prepare the paperwork and only come back to you for signatures.</p><div class="row"><a class="btn" data-tel><svg class="ic"><use href="#i-phone"/></svg><span data-b="phone"></span></a><span>Fax <b data-b="fax"></b></span></div></div>
+<div class="stage" style="cursor:default"><img src="img/bed.webp" alt="Hospital bed with side rails and the head raised" style="position:absolute;inset:4%;width:92%"></div>
+</div></section>
+<section class="band"><div class="wrap two">
+<div><h2>What your office gets</h2><ul class="ck" id="gets"></ul></div>
+<div><h2>What to fax with a referral</h2><ul class="ck" id="fax"></ul><p class="small" style="margin-top:1.2rem">Please don't send patient information through this website or by regular email. Use fax or phone.</p></div>
+</div></section>
+</div>
+
+<!-- CONTACT -->
+<div class="view" id="v-contact" hidden>
+<section class="band" style="padding-top:clamp(30px,4vw,56px)"><div class="wrap two">
+<div><h1 tabindex="-1">Talk to a person</h1><p style="margin-top:.9rem;font-size:1.1rem">Call, text or stop by. Or fill in the form and we'll have what we need to help you quickly.</p>
+<dl class="info"><div><dt>Call or text</dt><dd><a data-tel data-b="phone"></a></dd></div><div><dt>Email</dt><dd><a data-mail data-b="email"></a></dd></div><div><dt>Store</dt><dd data-b="address"></dd></div><div><dt>Hours</dt><dd data-b="hours"></dd></div><div><dt>We deliver to</dt><dd>Las Vegas, North Las Vegas, Henderson and Summerlin</dd></div></dl>
+<p class="small" id="sample" style="margin-top:1.3rem">Sample phone, fax, email, address and hours. To be replaced before this site goes live.</p></div>
+<form id="f" novalidate>
+<h2>Prepare a request</h2>
+<div><b>Items you're interested in</b><ul id="list" style="margin-top:.5rem"></ul></div>
+<label class="field" for="cname">Your name<input id="cname" autocomplete="name"></label>
+<label class="field" for="cphone">Phone number<input id="cphone" type="tel" autocomplete="tel" inputmode="tel"></label>
+<label class="field" for="cwho">Who is it for?<select id="cwho"><option>Me</option><option>A family member</option><option>A patient or client</option></select></label>
+<label class="field" for="ctime">Best time to call<select id="ctime"><option>Any time</option><option>Morning</option><option>Afternoon</option></select></label>
+<label class="field" for="cnote">Anything else?<textarea id="cnote" placeholder="For example, sizes or a delivery area"></textarea></label>
+<p class="small">Please leave out medical details and insurance numbers. We'll ask for those by phone.</p>
+<p id="err" role="alert" style="color:var(--logored);font-weight:700" hidden></p>
+<button class="btn" type="submit">Prepare my request</button>
+<div id="out" hidden><h3 tabindex="-1">Ready. Now send it to us.</h3><p id="msg"></p><div class="row"><a class="btn" id="sms">Text it</a><a class="btn line" id="eml">Email it</a><button class="btn line" type="button" id="copy">Copy it</button></div><p class="small">Nothing has been sent yet. Choose one of these, or read it to us by phone.</p></div>
+</form></div></section>
+</div>
+</main>
+
+<footer><div class="wrap">
+<div><div class="plate"><svg viewBox="-1000 -145 2850 945" role="img" aria-label="All Time Healthcare"><use href="#logo" x="-1000" y="-145" width="2850" height="945"/></svg></div><p>Home medical equipment and supplies for the Las Vegas valley.</p></div>
+<div><h3>Pages</h3><a href="#equipment">Equipment</a><br><a href="#coverage">Coverage</a><br><a href="#providers">For doctors and case managers</a><br><a href="#contact">Contact</a></div>
+<div><h3>Reach us</h3><a data-tel data-b="phone"></a><br><a data-mail data-b="email"></a><p style="margin-top:.4rem" data-b="address"></p><p data-b="hours"></p></div>
+<p class="small" style="grid-column:1/-1">Coverage depends on your plan and medical need. We verify benefits before shipping. This site does not replace advice from your doctor. Product pictures are illustrations; the brand and model you receive may look different.</p>
+</div></footer>
+
+<div id="bar" class="off" role="status"><span id="barn"></span><a class="btn" href="#contact">Send request</a></div>
+<dialog id="dlg" aria-labelledby="dn"><button id="x" class="round" type="button" aria-label="Close"><svg class="ic"><use href="#i-x"/></svg></button><div class="dlg" id="dbody"></div></dialog>
+<div id="sweep" aria-hidden="true"><i></i></div>
+
+<script>
+{
+/* ---------- Edit your business details here ---------- */
+const BUSINESS = {
+  phone:   '(702) 555-0142',
+  fax:     '(702) 555-0143',
+  email:   'hello@alltimehealthcare.example',
+  address: '1234 Sample Street, Las Vegas, NV',
+  hours:   'Monday to Friday, 9 am to 5 pm',
+  isSample: true            // set to false once the details above are real
+};
+
+const RENT = 'Part B covers this when your doctor prescribes it for use at home. After the yearly deductible you usually pay 20%. Medicare often rents it for 13 months, then it is yours.';
+const BUY = 'Part B covers this when your doctor prescribes it for use at home. After the yearly deductible you usually pay 20%.';
+const POWER = 'You must need it to get around inside your home. Your doctor has to see you in person and write an order, and some models need approval first.';
+const BATH = 'Original Medicare treats this as a comfort item, so it does not pay for it.';
+const CARE = 'Original Medicare does not pay for these. Some Medicare Advantage plans offer extra help.';
+const NVM = 'Nevada Medicaid may pay when your doctor documents the medical need. Some items need approval first.';
+const ASK = 'It depends on your plan and your medical need. We will check for you.';
+
+const CATS = [
+  ['mobility','Wheelchairs and scooters','Get around the house, the store and the neighborhood.','wheelchair'],
+  ['beds','Beds and pressure care','Rest better and protect fragile skin.','bed'],
+  ['walking','Walking aids','Steady support for every step.','rollator'],
+  ['bath','Bathroom safety','Sit, stand and wash with less risk.','showerchair'],
+  ['care','Incontinence and skin care','Dignified supplies, delivered to you.','briefs']
+];
+const ITEMS = [
+  {id:'wheelchair',c:'mobility',n:'Wheelchair',s:'A sturdy folding chair you can push yourself.',opt:'Common seat widths: 16, 18, 20 and 22 inches',fit:'People who can use their arms to roll, or have a helper part of the time.',tip:'Sit on a firm chair, measure across your hips, then add about 2 inches.',mc:['Often covered',RENT],md:['May be covered',NVM],spin:1},
+  {id:'transport',c:'mobility',n:'Transport wheelchair',s:'Lightweight, folds for the car, pushed by a helper.',opt:'Seat widths: 17 or 19 inches',fit:'Doctor visits, errands and family outings.',tip:'The small wheels cannot be pushed by the rider. Pick a standard wheelchair if the rider wants to move alone.',mc:['Often covered',RENT],md:['May be covered',NVM]},
+  {id:'power',c:'mobility',n:'Power wheelchair',s:'Steers with a joystick and turns in small rooms.',opt:'Standard and complex rehab seating',fit:'People who cannot push a manual chair or steer a scooter.',tip:'Measure your narrowest doorway before you choose. We can go over the numbers with you.',mc:['Covered in some cases',POWER],md:['May be covered',NVM],spin:1},
+  {id:'scooter',c:'mobility',n:'Mobility scooter',s:'Comfortable seat, easy handlebar steering and a front basket.',opt:'Three-wheel and four-wheel styles',fit:'People who can sit upright, steer and get on and off safely.',tip:'Three wheels turn tighter indoors. Four wheels feel steadier outside.',mc:['Covered in some cases',POWER],md:['May be covered',NVM],spin:1},
+  {id:'walker',c:'walking',n:'Folding walker',s:'Light aluminum frame that folds flat.',opt:'Standard, or with front wheels',fit:'People who need firm support with each step.',tip:'Stand tall with your arms relaxed. The grips should line up with the crease of your wrist.',mc:['Often covered',BUY],md:['May be covered',NVM]},
+  {id:'rollator',c:'walking',n:'Rollator with seat',s:'Four wheels, hand brakes, a padded seat and a bag.',opt:'Standard and heavy-duty',fit:'People who walk well but need to stop and rest.',tip:'Always lock both brakes before you sit down.',mc:['Often covered',BUY],md:['May be covered',NVM]},
+  {id:'cane',c:'walking',n:'Walking canes',s:'Adjustable canes for a little extra balance.',opt:'Single tip, or a four-foot base',fit:'Mild balance trouble or weakness on one side.',tip:'Hold the cane on your stronger side. The handle should reach the crease of your wrist.',mc:['Often covered',BUY],md:['May be covered',NVM]},
+  {id:'bed',c:'beds',n:'Hospital bed',s:'Raises your head and knees at the touch of a button.',opt:'With half or full side rails',fit:'People who need to change position often, or need help getting in and out.',tip:'Most take a 36 by 80 inch mattress. Leave room to walk along at least one side.',mc:['Often covered',RENT],md:['May be covered',NVM]},
+  {id:'airmattress',c:'beds',n:'Pressure relief mattress',s:'Air cells fill and empty in turns to ease pressure on skin.',opt:'Overlays and full mattresses, with pump',fit:'People who spend most of the day in bed or have had pressure sores.',tip:'Use one loose sheet on top. Thick padding blocks the air from doing its job.',mc:['Covered in some cases','Part B may cover it when your doctor documents a pressure sore or a high risk of one. Some types need approval first.'],md:['May be covered',NVM]},
+  {id:'showerchair',c:'bath',n:'Shower chair',s:'Non-slip feet and legs that adjust to your height.',opt:'With or without a back',fit:'Anyone who gets tired or unsteady standing in the shower.',tip:'Set the legs so your feet rest flat on the floor.',mc:['Usually not covered',BATH],md:['Ask us',ASK]},
+  {id:'tubbench',c:'bath',n:'Tub transfer bench',s:'Sit down outside the tub, then slide across.',opt:'Fits most bathtubs',fit:'People who cannot safely step over the side of the tub.',tip:'Two legs go inside the tub and two stay outside. Check that all four sit firmly.',mc:['Usually not covered',BATH],md:['Ask us',ASK]},
+  {id:'raisedseat',c:'bath',n:'Raised toilet seat',s:'Extra height, so sitting and standing are easier.',opt:'With or without arms',fit:'Sore knees or hips, and recovery after surgery.',tip:'Look at your toilet bowl first. Round and long bowls take different seats.',mc:['Usually not covered',BATH],md:['Ask us',ASK]},
+  {id:'commode',c:'bath',n:'Bedside commode',s:'A toilet beside the bed for nighttime.',opt:'Standard and heavy-duty',fit:'People who cannot reach the bathroom in time or at all.',tip:'Many also work as a raised seat over your own toilet.',mc:['Covered in some cases','Part B covers it when your doctor orders it because you cannot leave your bedroom to use a regular toilet.'],md:['May be covered',NVM]},
+  {id:'briefs',c:'care',n:'Briefs and pull-ups',s:'Tab briefs for overnight, pull-ups for active days, liners for light leaks.',opt:'Adult small to 2XL, plus youth sizes',fit:'Light to heavy leaks, day or night.',tip:'Measure your waist and your hips. Use the larger number to choose your size.',mc:['Not covered',CARE],md:['May be covered','Nevada Medicaid may pay with a doctor\'s order. Age and monthly quantity limits apply.']},
+  {id:'underpads',c:'care',n:'Bed pads',s:'Disposable or washable pads for beds and chairs.',opt:'Disposable 23x36, 30x30 and 30x36 inches. Washable 34x36 and 34x52 inches',fit:'Overnight protection and quick clean-ups.',tip:'Washable pads cost less over time. Disposable pads are easier when you travel.',mc:['Not covered',CARE],md:['May be covered','Nevada Medicaid may pay with a doctor\'s order. Age and monthly quantity limits apply.']},
+  {id:'skincare',c:'care',n:'Wipes, creams and gloves',s:'Gentle wipes, barrier cream and powder-free gloves.',opt:'Wipes 48 or 64 per pack. Cream 4 oz. Gloves small to XL',fit:'Everyday care and caregivers.',tip:'Pat skin dry before barrier cream. A thin layer is enough.',mc:['Not covered',CARE],md:['Ask us','Some plans include wipes and related supplies. We will check yours.']}
+];
+const SELF = ['Always an option','Pay cash at pickup, or by card over the phone. Call us for today\'s price.'];
+const LISTS = {
+  ready:['Your insurance card, front and back','Your doctor\'s name and phone number','Your height, weight and any sizes you know','The width of your narrowest doorway, for beds and chairs','Your delivery address and the best time to reach you'],
+  medi:['Your doctor writes an order that says why you need the item at home.','You use a supplier that works with Medicare and accepts its approved price.','After the yearly Part B deductible, you usually pay 20% of that price.','Some items are rented first. Others are bought outright.'],
+  gets:['Benefits checked before we ship','Forms filled in as far as possible, ready for a signature','Help with fit, including samples of many incontinence products','A call to the patient before every repeat shipment','A certified specialist for complex rehab seating'],
+  fax:['Patient name, date of birth and phone number','Copy of the insurance card','Signed order for the item, with the diagnosis','Recent visit notes that show the need','Name and direct number of your contact person']
+};
+
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const icon = n => `<svg class="ic" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const by = id => ITEMS.find(i => i.id === id);
+const store = {get(k,d){try{return JSON.parse(localStorage.getItem(k)) ?? d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const tel = '+1' + BUSINESS.phone.replace(/\D/g,'');
+
+$$('[data-b]').forEach(e => e.textContent = BUSINESS[e.dataset.b]);
+$$('[data-tel]').forEach(e => e.href = 'tel:' + tel);
+$$('[data-mail]').forEach(e => e.href = 'mailto:' + BUSINESS.email);
+$('#sample').hidden = !BUSINESS.isSample;
+for (const k in LISTS) $('#' + k).innerHTML = LISTS[k].map(t => `<li>${icon('check')}<span>${t}</span></li>`).join('');
+
+/* larger text */
+const big = on => {document.documentElement.classList.toggle('big',on);$('#big').setAttribute('aria-pressed',on);store.set('ath-big',on)};
+big(store.get('ath-big',false));
+$('#big').onclick = () => big(!document.documentElement.classList.contains('big'));
+
+/* pages, with a sweeping circle between them */
+const VIEWS = ['home','equipment','coverage','providers','contact'];
+let current = 'home', busy = null, from = null;
+const show = v => {
+  VIEWS.forEach(n => $('#v-' + n).hidden = n !== v);
+  $$('header nav a,#tabs a').forEach(a => a.getAttribute('href') === '#' + v ? a.setAttribute('aria-current','page') : a.removeAttribute('aria-current'));
+  current = v; scrollTo({top:0,behavior:'instant'}); $('#bar').classList.toggle('off',!picked.length || v === 'contact');
+};
+const go = v => {
+  if (v === current && !busy) return;
+  if (busy) {busy.forEach(a => a.cancel()); busy = null;}
+  const s = $('#sweep'), c = s.firstElementChild, done = () => {show(v); $('#v-' + v + ' h1').focus({preventScroll:true});};
+  if (calm || !c.animate) return done();
+  const x = from?.x ?? innerWidth / 2, y = from?.y ?? 40, R = Math.hypot(Math.max(x,innerWidth - x),Math.max(y,innerHeight - y)) * 1.12;
+  Object.assign(c.style,{width:R * 2 + 'px',height:R * 2 + 'px',left:x - R + 'px',top:y - R + 'px'}); s.style.visibility = 'visible';
+  const a = c.animate([{transform:'scale(0)'},{transform:'scale(1)'}],{duration:360,easing:'cubic-bezier(.5,0,.6,1)',fill:'forwards'});
+  busy = [a];
+  a.onfinish = () => {
+    done();
+    const b = c.animate([{transform:'scale(1)'},{transform:`translate(${innerWidth * 1.1 + R - (x - innerWidth / 2)}px,${-innerHeight * .75 - R * .7}px) scale(1.05)`}],{duration:620,easing:'cubic-bezier(.5,0,.2,1)',fill:'forwards'});
+    busy = [a,b]; b.onfinish = () => {s.style.visibility = 'hidden'; a.cancel(); b.cancel(); busy = null;};
+  };
+};
+document.addEventListener('click',e => {
+  const a = e.target.closest('a[href^="#"]'); if (!a) return;
+  from = e.clientX || e.clientY ? {x:e.clientX,y:e.clientY} : null;
+  if (a.dataset.cat) {cat = a.dataset.cat; $('#q').value = ''; grid();}
+});
+addEventListener('hashchange',() => {const h = location.hash.slice(1); if (VIEWS.includes(h) || !h) go(h || 'home');});
+
+/* request list */
+let picked = store.get('ath-list',[]).filter(by);
+const drawList = () => {
+  store.set('ath-list',picked);
+  $('#barn').textContent = picked.length + (picked.length === 1 ? ' item' : ' items') + ' on your list';
+  $('#bar').classList.toggle('off',!picked.length || current === 'contact');
+  $('#list').innerHTML = picked.map(id => `<li>${by(id).n}<button type="button" data-rm="${id}" aria-label="Remove ${by(id).n}">${icon('x')}</button></li>`).join('') || '<li style="padding-right:.95rem;min-height:2.6rem">Nothing yet. <a href="#equipment">Browse equipment</a></li>';
+  $$('[data-add]').forEach(b => {const on = picked.includes(b.dataset.add); b.setAttribute('aria-pressed',on); b.innerHTML = on ? icon('check') + 'Added' : 'Add to list';});
+};
+document.addEventListener('click',e => {
+  const b = e.target.closest('[data-add],[data-rm],[data-open]'); if (!b) return;
+  if (b.dataset.open) return openItem(b.dataset.open);
+  const id = b.dataset.add || b.dataset.rm;
+  picked = picked.includes(id) ? picked.filter(i => i !== id) : [...picked,id]; drawList();
+});
+
+/* home: categories */
+$('#cats').innerHTML = CATS.map(([id,n,t,img]) => `<a href="#equipment" data-cat="${id}"><h3>${n}</h3><p>${t}</p><img src="img/${img}.webp" alt="" loading="lazy" width="900" height="900"></a>`).join('');
+
+/* equipment grid */
+let cat = 'all';
+const grid = () => {
+  const q = $('#q').value.trim().toLowerCase();
+  const r = ITEMS.filter(i => (cat === 'all' || i.c === cat) && (!q || q.split(/\s+/).every(w => (i.n + i.s + i.opt + i.fit + CATS.find(c => c[0] === i.c)[1]).toLowerCase().includes(w.replace(/s$/,'')))));
+  $('#filters').innerHTML = [['all','Everything'],...CATS].map(c => `<button type="button" data-f="${c[0]}" aria-pressed="${c[0] === cat}">${c[1]}</button>`).join('');
+  $('#count').textContent = r.length ? r.length + (r.length === 1 ? ' item' : ' items') : 'Nothing matches that. Try another word, or call us and we will look for it.';
+  $('#grid').innerHTML = r.map(i => `<article class="item"><button class="ph" type="button" data-open="${i.id}" aria-label="${i.n}, details"><img src="img/${i.id}.webp" alt="${i.n}" loading="lazy" width="900" height="900"></button><h3>${i.n}</h3><p>${i.s}</p><div class="row"><button class="btn" type="button" data-add="${i.id}"></button><button class="btn line" type="button" data-open="${i.id}">Details</button></div></article>`).join('');
+  drawList();
+};
+$('#filters').onclick = e => {const b = e.target.closest('[data-f]'); if (b) {cat = b.dataset.f; grid(); $(`[data-f="${cat}"]`).focus();}};
+$('#q').oninput = () => {if ($('#q').value) cat = 'all'; grid();};
+
+/* details */
+const openItem = id => {
+  const i = by(id);
+  $('#dbody').innerHTML = `<div class="ph"><img src="img/${id}.webp" alt="${i.n}"></div><div class="bd"><h2 id="dn">${i.n}</h2><p>${i.s}</p><dl><div><dt>Choices</dt><dd>${i.opt}</dd></div><div><dt>Good for</dt><dd>${i.fit}</dd></div><div><dt>Fit tip</dt><dd>${i.tip}</dd></div><div><dt>Medicare</dt><dd>${i.mc[0]}.</dd></div><div><dt>Nevada Medicaid</dt><dd>${i.md[0]}.</dd></div></dl><p class="small">We check your own plan before you pay.</p><div class="row"><button class="btn" type="button" data-add="${id}"></button><a class="btn line" href="tel:${tel}">${icon('phone')}Call about this</a></div></div>`;
+  drawList(); $('#dlg').showModal(); $('#dlg').scrollTop = 0;
+};
+$('#x').onclick = () => $('#dlg').close();
+$('#dlg').onclick = e => {if (e.target === $('#dlg')) $('#dlg').close();};
+
+/* coverage */
+const pay = id => {
+  const i = by(id); $('#payname').textContent = i.n;
+  $('#pays').innerHTML = [['Medicare',i.mc],['Nevada Medicaid',i.md],['Paying yourself',SELF]].map(([t,[a,b]]) => {const no = /not covered/i.test(a); return `<div class="${no ? 'no' : ''}"><span>${t}</span><br><b>${icon(no ? 'x' : 'check')}${a}</b><p>${b}</p></div>`;}).join('');
+  $$('#pick button').forEach(b => b.setAttribute('aria-pressed',b.dataset.p === id));
+};
+$('#pick').innerHTML = ITEMS.map(i => `<button type="button" data-p="${i.id}"><img src="img/${i.id}.webp" alt="" loading="lazy" width="900" height="900">${i.n}</button>`).join('');
+$('#pick').onclick = e => {const b = e.target.closest('[data-p]'); if (b) pay(b.dataset.p);};
+pay('wheelchair');
+
+/* 360 viewer */
+const N = 24; let spinId = 'wheelchair', turn = 0, auto = null, ready = false;
+const face = k => {turn = ((k % N) + N) % N; if (ready) $('#frame').style.backgroundPosition = `${turn % 6 * 20}% ${Math.floor(turn / 6) * 100 / 3}%`; $('#turn').value = turn;};
+const spinTo = id => {
+  const i = by(id), f = $('#frame'), im = new Image(); spinId = id; halt();
+  f.style.background = `url(img/${id}.webp) center/contain no-repeat`;   // still picture until the turning one has loaded
+  im.onload = () => {if (spinId !== id) return; f.style.background = `url(img/spin-${id}.webp) 0 0/600% 400% no-repeat`; ready = true; face(0); whirl();};
+  ready = false; im.src = `img/spin-${id}.webp`; $('#frame').setAttribute('aria-label',i.n + ', seen from different sides');
+  $('#spinname').textContent = i.n; $('#spintxt').textContent = i.s; $$('#spinpick button').forEach(b => b.setAttribute('aria-pressed',b.dataset.s === id));
+};
+const halt = () => {clearInterval(auto); auto = null;};
+const whirl = () => {halt(); if (calm) return; let n = 0; auto = setInterval(() => {face(turn + 1); if (++n >= N) halt();},85);};
+$('#spinpick').innerHTML = ITEMS.filter(i => i.spin).map(i => `<button type="button" data-s="${i.id}">${i.n}</button>`).join('');
+$('#spinpick').onclick = e => {const b = e.target.closest('[data-s]'); if (b) spinTo(b.dataset.s);};
+$('#turn').oninput = e => {halt(); face(+e.target.value);};
+$('#spinmore').onclick = () => openItem(spinId);
+let grab = null; const stage = $('#stage');
+stage.onpointerdown = e => {halt(); grab = {x:e.clientX,t:turn}; stage.setPointerCapture(e.pointerId);};
+stage.onpointermove = e => {if (grab) face(grab.t + Math.round((e.clientX - grab.x) / stage.clientWidth * N * 1.1));};
+stage.onpointerup = stage.onpointercancel = () => grab = null;
+const spinSeen = new IntersectionObserver(es => {if (es[0].isIntersecting) {spinSeen.disconnect(); spinTo(spinId);}},{threshold:.15});
+spinSeen.observe(stage); face(0); $('#spinname').textContent = by(spinId).n; $('#spintxt').textContent = by(spinId).s;
+
+/* hero pictures */
+const CAPS = ['Beds and wheelchairs','Power chairs and scooters','Delivered in plain boxes'], sl = $('#slides');
+let at = 0, playing = !calm, timer;
+const slide = k => {at = (k + 3) % 3; sl.scrollTo({left:sl.clientWidth * at,behavior:calm ? 'instant' : 'smooth'});};
+const play = on => {playing = on; clearInterval(timer); if (on) timer = setInterval(() => {if (current === 'home' && !document.hidden) slide(at + 1);},5500); $('#pp').innerHTML = icon(on ? 'pause' : 'play'); $('#pp').setAttribute('aria-label',on ? 'Pause pictures' : 'Play pictures');};
+sl.onscroll = () => {if (!sl.clientWidth) return; const k = Math.round(sl.scrollLeft / sl.clientWidth); $('#cap').textContent = CAPS[k]; at = k;};
+$('#pv').onclick = () => {play(false); slide(at - 1);}; $('#nx').onclick = () => {play(false); slide(at + 1);}; $('#pp').onclick = () => play(!playing);
+sl.onkeydown = e => {if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {e.preventDefault(); play(false); slide(at + (e.key === 'ArrowLeft' ? -1 : 1));}};
+sl.onpointerdown = () => play(false);
+play(playing);
+
+/* request form: prepares a message, never claims it was sent */
+$('#f').onsubmit = e => {
+  e.preventDefault();
+  const v = id => $('#' + id).value.trim(), digits = v('cphone').replace(/\D/g,'');
+  const bad = !v('cname') ? ['cname','Please add your name.'] : digits.length < 10 ? ['cphone','Please add a phone number with area code.'] : null;
+  $('#err').hidden = !bad; if (bad) {$('#err').textContent = bad[1]; $('#out').hidden = true; return $('#' + bad[0]).focus();}
+  const m = [`Hello, this is ${v('cname')}.`,picked.length ? 'I am interested in: ' + picked.map(i => by(i).n).join(', ') + '.' : 'I would like help choosing equipment.',`It is for: ${v('cwho').toLowerCase()}.`,`Please call me at ${v('cphone')} (${v('ctime').toLowerCase()}).`,v('cnote')].filter(Boolean).join('\n');
+  $('#msg').textContent = m; $('#sms').href = `sms:${tel}?&body=${encodeURIComponent(m)}`; $('#eml').href = `mailto:${BUSINESS.email}?subject=${encodeURIComponent('Equipment request')}&body=${encodeURIComponent(m)}`;
+  $('#copy').textContent = 'Copy it'; $('#out').hidden = false; $('#out h3').focus();
+};
+$('#copy').onclick = async () => {
+  try {await navigator.clipboard.writeText($('#msg').textContent); $('#copy').textContent = 'Copied';}
+  catch {const r = document.createRange(); r.selectNodeContents($('#msg')); getSelection().removeAllRanges(); getSelection().addRange(r); $('#copy').textContent = 'Selected, now copy';}
+};
+
+grid();
+show(VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'home');
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
