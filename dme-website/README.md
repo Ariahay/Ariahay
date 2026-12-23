@@ -24,3 +24,13 @@ The request form prepares a message for the visitor to email or copy (or text, w
 ## Pictures
 
 The product pictures and rooms are 3D renders made for this site. Their source is in `picture-source/` (Blender's `bpy` Python module, version 5.2.6, then `post.py` to export to WebP).
+
+## Using real product photos
+
+`picture-source/photo.py` cuts a product out of its background and exports it in the site's format, replacing the render of the same name:
+
+    python photo.py still photo.jpg wheelchair
+    python photo.py spin walk-around.mp4 wheelchair
+
+Take photos in front of a plain, light background (a white wall and floor or a sheet) with good light. Thin metal parts get lost on dark or busy backgrounds.
+For a turning picture, walk slowly all the way around the product while filming, at a steady height and distance.
