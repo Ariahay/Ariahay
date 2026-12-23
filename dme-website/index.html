@@ -77,9 +77,6 @@ header{view-transition-name:head}#tabs{view-transition-name:tabs}
 #slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;height:100%}
 #slides::-webkit-scrollbar{display:none}
 #slides>div{flex:0 0 100%;scroll-snap-align:center;position:relative;height:100%;overflow:hidden}
-#slides>div:nth-child(2){background:linear-gradient(#f3c9b9 0 62%,#e2a893 62%)}
-#slides>div:nth-child(2) img{position:absolute;object-fit:contain;height:auto}
-.s2a{width:62%!important;left:4%;top:33%}.s2b{width:52%!important;left:46%;top:27%}
 .ctl{display:flex;align-items:center;gap:.4rem;font-weight:600}
 .ctl button,.round{width:2.9rem;height:2.9rem;border-radius:50%;border:2px solid var(--edge);background:var(--card);cursor:pointer;display:grid;place-items:center;flex:none}
 .ctl button:hover,.round:hover{border-color:var(--head)}
@@ -96,6 +93,7 @@ header{view-transition-name:head}#tabs{view-transition-name:tabs}
 .cats img{position:absolute;right:-3%;bottom:-7%;width:min(78%,410px);z-index:-1;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
 .cats a{padding-bottom:5.2rem}
 .cats a:hover img{transform:translate(-3%,-3%) scale(1.05)}
+.cats a.full{padding-right:calc(50% + 1.2rem)}.cats a.full:nth-child(n) img{right:0;top:0;bottom:0;width:50%;max-width:none;height:100%;object-fit:cover;transform:none;animation:none}.cats a.full:hover img{transform:scale(1.05)}
 .cats a:nth-child(n+3){min-height:380px}.cats a:nth-child(n+3) img{width:min(72%,268px);bottom:-5%}
 
 .cats a:nth-child(n+6){grid-column:span 6;min-height:340px}.cats a:nth-child(7){background:var(--navy)}.cats a:nth-child(7) *{color:#fff}
@@ -143,7 +141,7 @@ ol.steps{list-style:none;margin:1.8rem 0 0;padding:0;display:grid;gap:1.5rem}
 
 /* coverage */
 .cov{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:clamp(20px,3vw,44px);margin-top:1.8rem;align-items:start}
-.cov .field select{font-size:1.1rem;text-overflow:ellipsis;min-height:3.4rem;border-color:var(--head)}#payimg{background:var(--tile);border-radius:26px;margin-top:1.1rem;width:100%;aspect-ratio:1.15;object-fit:contain}.sky #payimg{background:var(--stage)}
+.cov .field select{font-size:1.1rem;text-overflow:ellipsis;min-height:3.4rem;border-color:var(--head)}#payimg{background:var(--tile);border-radius:26px;margin-top:1.1rem;width:100%;aspect-ratio:1.15;object-fit:contain}#payimg.full{object-fit:cover}.sky #payimg{background:var(--stage)}
 .pays{display:grid;gap:14px}
 .pays>div{border-radius:22px;padding:1.2rem 1.5rem;background:var(--card);display:grid;grid-template-columns:3rem 1fr;gap:0 1.1rem}.pays .dot{width:3rem;height:3rem;border-radius:50%;background:var(--yes);color:#fff;display:grid;place-items:center;grid-row:1/4;font:700 1.6rem/1 var(--display)}.pays .no .dot{background:var(--no)}.pays .ask .dot{background:var(--navy)}.pays .ic{stroke-width:2.8}
 .pays b{font:600 min(1.4rem,6.6vw)/1.15 var(--display);margin:.1rem 0 .4rem;color:var(--head)}.pays p{color:var(--soft)}
@@ -172,7 +170,7 @@ dialog{border:0;padding:0;border-radius:32px;width:min(1120px,calc(100vw - 28px)
 dialog::backdrop{background:#0b1a33b3}
 dialog[open]{animation:pop .38s cubic-bezier(.2,.9,.25,1.05)}@keyframes pop{from{transform:translateY(34px) scale(.94)}}
 .dlg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}.dlg .row{gap:.6rem}.nb,[data-b=phone],[data-b=fax]{white-space:nowrap}.ctl{flex-wrap:wrap}
-.dlg .ph{background:var(--tile);display:grid;place-items:center;padding:12px}
+.dlg .ph{background:var(--tile);display:grid;place-items:center;padding:12px}.dlg .ph.full{padding:0}.dlg .ph.full img{width:100%;height:100%;object-fit:cover}
 .dlg .bd h2{padding-right:7.6rem}.dlg .bd{padding:clamp(20px,3vw,38px);display:grid;gap:1rem;align-content:start}
 .dlg dl{margin:0;display:grid;gap:.75rem}.dlg dt{font-weight:700}.dlg dd{margin:0;color:var(--soft)}
 #x{position:sticky;float:right;margin:14px 14px -74px 0;top:14px;z-index:2;display:flex;align-items:center;gap:.35rem;min-height:3rem;padding:.2rem 1.1rem;border-radius:99px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;cursor:pointer}
@@ -183,7 +181,7 @@ dialog[open]{animation:pop .38s cubic-bezier(.2,.9,.25,1.05)}@keyframes pop{from
 
 footer{background:var(--navy);color:#dce8f6;padding:clamp(40px,5vw,72px) var(--g) 40px;position:relative;overflow:hidden;overflow:clip}
 footer .wrap{display:grid;grid-template-columns:1.4fr 1fr 1.2fr;gap:36px}
-footer a{color:#fff;display:inline-flex;align-items:center;min-height:46px}footer h3{color:#fff;margin-bottom:.5rem}
+footer a{color:#fff;display:inline-flex;align-items:center;min-height:46px}footer .legal a{display:inline}footer h3{color:#fff;margin-bottom:.5rem}
 .plate{background:#fff;border-radius:20px;padding:16px 20px;width:min(100%,270px);margin-bottom:1rem}
 .plate{--logored:#c9252b;--blue2:#2e3192;--allblue:#1d4482;--logok:#3b3a3c}.plate svg{display:block}
 
@@ -200,6 +198,7 @@ header nav{display:none}header .btn{margin-left:auto}#top a,#top .hrs{display:no
 #tabs a[aria-current]{color:#fff;background:var(--navy)}
 .hero{padding-top:min(72vw,400px);min-height:0}.hero .orb{width:min(104vw,640px);right:max(-20vw,-100px);top:max(-32vw,-230px)}.hero .txt{width:auto;padding-block:30px 44px}
 .cats a,.cats a:nth-child(-n+2){grid-column:span 6;min-height:300px}.cats a:nth-child(1){grid-column:span 12}.cats a:nth-child(2){grid-column:span 12}.cats a:nth-child(5){grid-column:span 12}
+.cats a.full:nth-child(6){padding:1.5rem 1.5rem 62%}.cats a.full:nth-child(6) img{width:100%;top:auto;height:56%}
 .spin,.two{grid-template-columns:minmax(0,1fr)}.stage{width:min(88%,460px);order:-1}
 .how{padding-top:min(94vw,625px)}.how .orb{width:min(96vw,640px);left:-24vw;top:-60px;translate:none}.how .txt{width:auto;margin:0}
 .dlg{grid-template-columns:minmax(0,1fr)}.dlg .ph img{max-height:42vh;object-fit:contain}.dlg .bd h2{padding-right:0}
@@ -213,7 +212,7 @@ footer .wrap{grid-template-columns:minmax(0,1fr)}}
 .hero{padding-top:52vw}.hero .orb{width:84vw;right:-14vw;top:-30vw}.hero .txt{display:flex;flex-direction:column;padding-top:20px}.hero h1{font-size:min(1.75rem,9.2vw)}.legal h2{font-size:min(1.55rem,8.2vw)}.legal h1{font-size:min(1.9rem,9.6vw)}.btn.lead{font-size:min(1.15rem,5.7vw);padding-inline:.8rem}.hero .txt>p:not(.acc){order:1}.hero .acc{order:2}.hero .txt>.ctl{order:3}
 .cats{gap:12px}.cats a:nth-child(n){grid-column:span 12;min-height:158px;padding:1.1rem 45% 1.1rem 1.2rem;display:grid;align-content:center;gap:.7rem;border-radius:22px}.cats p{display:none}.cats h3{font-size:min(1.25rem,6vw)}
 .cats .go{position:static;width:2.4rem;height:2.4rem}.cats a:nth-child(n) img{width:44%;max-width:170px;right:0;bottom:50%;transform:translateY(50%);animation:none}
-html.big .cats a:nth-child(n){padding-right:38%}html.big .cats h3{font-size:min(1.05rem,6.4vw)}html.big .cats a:nth-child(n) img{width:37%}
+.cats a.full:nth-child(n){padding:1.1rem 45% 1.1rem 1.2rem}.cats a.full:nth-child(n) img{width:41%;top:0;height:100%}html.big .cats a:nth-child(n){padding-right:38%}html.big .cats a.full:nth-child(n) img{width:35%}html.big .cats h3{font-size:min(1.05rem,6.4vw)}html.big .cats a:nth-child(n) img{width:37%}
 .hero .btn,.item .btn,.bd .btn{width:100%}#cap{font-size:.92rem}dialog{width:100vw;max-width:100vw;height:100vh;height:100dvh;max-height:none;border-radius:0}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -248,16 +247,16 @@ html.big .cats a:nth-child(n){padding-right:38%}html.big .cats h3{font-size:min(
 <div class="view" id="v-home">
 <section class="hero">
 <div class="orb"><div><div class="pic"><div id="slides" tabindex="0" role="group" aria-label="Pictures of our equipment">
-<div><img src="img/room.webp" alt="Sunny bedroom with a navy wheelchair on a round rug and a hospital bed with the head raised" fetchpriority="high"></div>
-<div><img class="s2b" src="img/power.webp" alt="Power wheelchair with a red base"><img class="s2a" src="img/scooter.webp" alt="Red mobility scooter with a front basket"></div>
-<div><img src="img/door.webp" alt="Three plain cardboard boxes delivered at a navy front door"></div>
+<div><img src="img/home-wheelchair.webp" alt="Folding wheelchair on a garden path with a helper behind it" width="1400" height="1400" fetchpriority="high"></div>
+<div><img src="img/home-liftchair.webp" alt="Brown leather lift chair in a bright living room" width="1400" height="1400" loading="lazy"></div>
+<div><img src="img/home-door.webp" alt="Cardboard box delivered at a light blue front door" width="1100" height="1100" loading="lazy"></div>
 </div></div></div></div>
 <div class="txt">
 <h1 tabindex="-1">Home medical equipment, brought to your door in Las Vegas</h1>
 <p>Wheelchairs, beds, lift chairs, incontinence supplies and more. We help you find the right fit, check your coverage and deliver to your home.</p>
 <div class="row"><a class="btn lead" data-tel><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>Call <span data-b="phone"></span></a><a class="btn line lead" href="#equipment">See our equipment</a></div>
 <p class="acc"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><span>We accept Medicare, Medicaid and private pay. <a href="#coverage">See what is covered</a></span></p>
-<div class="ctl"><button id="pv" type="button" aria-label="Previous picture"><svg class="ic"><use href="#i-l"/></svg></button><button id="pp" type="button" aria-label="Pause pictures"><svg class="ic"><use href="#i-pause"/></svg></button><button id="nx" type="button" aria-label="Next picture"><svg class="ic"><use href="#i-r"/></svg></button><span id="cap">Beds and wheelchairs</span></div>
+<div class="ctl"><button id="pv" type="button" aria-label="Previous picture"><svg class="ic"><use href="#i-l"/></svg></button><button id="pp" type="button" aria-label="Pause pictures"><svg class="ic"><use href="#i-pause"/></svg></button><button id="nx" type="button" aria-label="Next picture"><svg class="ic"><use href="#i-r"/></svg></button><span id="cap">Wheelchairs</span></div>
 </div>
 </section>
 
@@ -279,7 +278,7 @@ html.big .cats a:nth-child(n){padding-right:38%}html.big .cats h3{font-size:min(
 <div class="stage" id="stage"><div id="frame" role="img" aria-label="Manual wheelchair, seen from different sides"></div></div>
 </div></section>
 
-<section class="band how"><div class="orb"><div><div class="pic"><img src="img/door.webp" alt="" loading="lazy"></div></div></div>
+<section class="band how"><div class="orb"><div><div class="pic"><img src="img/home-door.webp" alt="" loading="lazy" width="1100" height="1100"></div></div></div>
 <div class="wrap" style="width:100%"><div class="txt">
 <h2>From first call to front door</h2>
 <ol class="steps">
@@ -317,7 +316,7 @@ html.big .cats a:nth-child(n){padding-right:38%}html.big .cats h3{font-size:min(
 <section class="band sky" style="padding-top:clamp(30px,4vw,56px)"><div class="wrap">
 <h1 tabindex="-1">What will insurance pay for?</h1>
 <p style="margin-top:.9rem;font-size:1.1rem">Choose an item to see how it is usually handled. We always check your own plan before you pay.</p>
-<div class="cov"><div><label class="field" for="pick">What do you need?<select id="pick"></select></label><img id="payimg" src="img/wheelchair.webp" alt="" width="900" height="900"></div>
+<div class="cov"><div><label class="field" for="pick">What do you need?<select id="pick"></select></label><img id="payimg" class="full" src="img/wheelchair.webp" alt="" width="900" height="900"></div>
 <div class="pays" id="pays" aria-live="polite"></div></div>
 <p class="small" style="margin-top:1.1rem">General information, not a promise of coverage. Your plan, your medical need and your doctor's records decide.</p>
 </div></section>
@@ -445,7 +444,9 @@ html.big .cats a:nth-child(n){padding-right:38%}html.big .cats h3{font-size:min(
 <div><div class="plate"><svg viewBox="-1000 -145 2850 945" role="img" aria-label="All Time Healthcare"><use href="#logo" x="-1000" y="-145" width="2850" height="945"/></svg></div><p>Home medical equipment and supplies for the Las Vegas valley.</p></div>
 <div><h3>Pages</h3><a href="#equipment">Equipment</a><br><a href="#coverage">Coverage</a><br><a href="#providers">For doctors and case managers</a><br><a href="#contact">Contact</a><br><a href="#privacy">Privacy notice (HIPAA)</a></div>
 <div><h3>Reach us</h3><a data-tel data-b="phone"></a><br><a data-mail data-b="email"></a><a data-map data-b="address"></a><p data-b="hours"></p><p class="en" style="margin-top:.4rem" lang="es">Se habla español</p></div>
-<p class="small" style="grid-column:1/-1">Coverage depends on your plan and medical need. We verify benefits before shipping. This site does not replace advice from your doctor. Product pictures are illustrations; the brand and model you receive may look different.</p>
+<p class="small" style="grid-column:1/-1">Coverage depends on your plan and medical need. We verify benefits before shipping. This site does not replace advice from your doctor. Pictures show examples; the brand and model you receive may look different.</p>
+<p class="small legal en" style="grid-column:1/-1">Photo credits: Pexels, <a href="https://amazon-berkeley-objects.s3.amazonaws.com/index.html">Amazon.com</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>) and <a href="https://www.flickr.com/photos/thelivingroominkenmore/4861775529">The Living Room</a> (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>). Photos were cropped, combined or had backgrounds removed. They do not endorse this store.</p>
+<p class="small legal es" lang="es" style="grid-column:1/-1">Créditos de las fotos: Pexels, <a href="https://amazon-berkeley-objects.s3.amazonaws.com/index.html">Amazon.com</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>) y <a href="https://www.flickr.com/photos/thelivingroominkenmore/4861775529">The Living Room</a> (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>). Las fotos se recortaron, se combinaron o se les quitó el fondo. No respaldan a esta tienda.</p>
 </div></footer>
 
 <div id="bar" class="off" role="status"><span id="barn"></span><a class="btn" href="#contact">Send request</a></div>
@@ -494,7 +495,7 @@ const ITEMS = [
   {id:'cane',c:'walking',n:'Walking canes',s:'Adjustable canes for a little extra balance.',opt:'Single tip, or a four-foot base',fit:'Mild balance trouble or weakness on one side.',tip:'Hold the cane on your stronger side. The handle should reach the crease of your wrist.',mc:['Often covered',BUY],md:['May be covered',NVM]},
   {id:'armsling',c:'walking',n:'Arm sling',k:'shoulder brace immobilizer support',s:'Holds your arm gently against your body.',opt:'Call us for sizes and styles',fit:'An injury or surgery on the arm, wrist or shoulder.',tip:'Your elbow should sit all the way back in the pouch, with your hand a little higher than your elbow.',mc:['Ask us',ASK],md:['Ask us',ASK]},
   {id:'bed',c:'beds',n:'Electric hospital bed',k:'homecare bariatric',s:'Raises your head and knees at the touch of a button.',opt:'Beds, mattresses and side rails',fit:'People who need to change position often, or need help getting in and out.',tip:'Most take a 36 by 80 inch mattress. Leave room to walk along at least one side.',mc:['Often covered',RENT],md:['May be covered',NVM]},
-  {id:'airmattress',c:'beds',n:'Pressure relief mattress',s:'Air cells fill and empty in turns to ease pressure on skin.',k:'overlay low air loss alternating pad wound',opt:'Low air loss, alternating pressure pads and mattress overlays',fit:'People who spend most of the day in bed or have had pressure sores.',tip:'Use one loose sheet on top. Thick padding blocks the air from doing its job.',mc:['Covered in some cases','Part B may cover it when your doctor documents a pressure sore or a high risk of one. Some types need approval first.'],md:['May be covered',NVM]},
+  {id:'airmattress',c:'beds',n:'Pressure relief mattress',s:'Eases pressure on skin during long hours in bed. Air and overlay styles.',k:'overlay low air loss alternating pad wound',opt:'Low air loss, alternating pressure pads and mattress overlays',fit:'People who spend most of the day in bed or have had pressure sores.',tip:'Use one loose sheet on top. Thick padding blocks the air from doing its job.',mc:['Covered in some cases','Part B may cover it when your doctor documents a pressure sore or a high risk of one. Some types need approval first.'],md:['May be covered',NVM]},
   {id:'patientlift',c:'beds',n:'Patient lift and slings',k:'hoyer hydraulic electric transfer',s:'Moves a person safely between bed, chair and commode.',opt:'Hydraulic or electric Hoyer-style lifts, with slings',fit:'Caregivers helping someone who cannot stand.',tip:'Measure the space under your bed. The legs of the lift need to roll beneath it.',mc:['Often covered',BUY],md:['May be covered',NVM]},
   {id:'trapeze',c:'beds',n:'Trapeze bar',k:'handle pull up bed',s:'An overhead handle to help you sit up and shift in bed.',opt:'Attaches to a hospital bed',fit:'People with good arm strength who need help changing position.',tip:'The handle should hang where you can reach it with your elbows slightly bent.',mc:['Covered in some cases','Part B may cover it when you are confined to bed and need it to sit up, change position, or get in and out.'],md:['May be covered',NVM]},
   {id:'liftchair',c:'seating',n:'Lift chair',k:'recliner power pride',s:'A comfortable recliner that gently tips you up to standing.',opt:'Several sizes, colors and reclining positions',fit:'Sore knees, weak legs, or trouble getting out of a low chair.',tip:'When you sit back, your feet should rest flat on the floor. Allow space behind it to recline.',mc:['Covered in part','Part B may pay for the lifting motor, but not the chair itself. It applies when severe arthritis or a muscle condition keeps you from standing up on your own.'],md:['Ask us',ASK]},
@@ -525,11 +526,11 @@ const ES = {
   'Skip to content':'Saltar al contenido','Store information':'Información de la tienda','Bigger text':'Letra más grande','Main':'Principal','Quick links':'Accesos rápidos','All Time Healthcare, home':'All Time Healthcare, inicio',
   'Home':'Inicio','Equipment':'Equipo','Coverage':'Cobertura','For doctors':'Para médicos','Contact':'Contacto','Call us':'Llámenos','Call':'Llame al',
   // home
-  'Pictures of our equipment':'Fotos de nuestro equipo','Sunny bedroom with a navy wheelchair on a round rug and a hospital bed with the head raised':'Recámara soleada con una silla de ruedas azul sobre una alfombra redonda y una cama de hospital con la cabecera levantada','Power wheelchair with a red base':'Silla de ruedas eléctrica con base roja','Red mobility scooter with a front basket':'Escúter eléctrico rojo con canasta al frente','Three plain cardboard boxes delivered at a navy front door':'Tres cajas de cartón sin letreros entregadas frente a una puerta azul',
+  'Pictures of our equipment':'Fotos de nuestro equipo','Folding wheelchair on a garden path with a helper behind it':'Silla de ruedas plegable en un camino de jardín con una persona detrás','Brown leather lift chair in a bright living room':'Sillón elevador de piel café en una sala luminosa','Cardboard box delivered at a light blue front door':'Caja de cartón entregada frente a una puerta celeste',
   'Home medical equipment, brought to your door in Las Vegas':'Equipo médico para el hogar, hasta su puerta en Las Vegas',
   'Wheelchairs, beds, lift chairs, incontinence supplies and more. We help you find the right fit, check your coverage and deliver to your home.':'Sillas de ruedas, camas, sillones elevadores, productos para la incontinencia y más. Le ayudamos a encontrar la medida correcta, revisamos su cobertura y se lo llevamos a casa.',
   'See our equipment':'Vea nuestro equipo','We accept Medicare, Medicaid and private pay.':'Aceptamos Medicare, Medicaid y pago particular.','See what is covered':'Vea qué está cubierto',
-  'Previous picture':'Foto anterior','Next picture':'Foto siguiente','Pause pictures':'Pausar las fotos','Play pictures':'Mover las fotos','Beds and wheelchairs':'Camas y sillas de ruedas','Power chairs and scooters':'Sillas eléctricas y escúteres','Delivered in plain boxes':'Entrega en cajas sin letreros',
+  'Previous picture':'Foto anterior','Next picture':'Foto siguiente','Pause pictures':'Pausar las fotos','Play pictures':'Mover las fotos','Wheelchairs':'Sillas de ruedas','Lift chairs':'Sillones elevadores','Delivered to your door':'Entrega hasta su puerta',
   'What do you need help with?':'¿En qué necesita ayuda?','Brands we carry':'Marcas que manejamos','Take a closer look':'Véalo más de cerca','Press the buttons, or drag the picture, to see it from every side.':'Presione los botones o arrastre la foto para verlo por todos lados.','Turn left':'Girar a la izquierda','Turn right':'Girar a la derecha','Choices and details':'Opciones y detalles','seen from different sides':'vista desde varios lados',
   'From first call to front door':'De la primera llamada a su puerta','Call or send a request':'Llame o envíe una solicitud','Tell us what is hard to do at home right now. We will suggest what can help.':'Díganos qué le cuesta trabajo hacer en casa. Le sugeriremos qué puede ayudar.','We check your coverage':'Revisamos su cobertura','We verify your benefits and work with your doctor on the paperwork, before you pay anything.':'Verificamos sus beneficios y vemos los papeles con su médico antes de que usted pague algo.','We find the right fit':'Encontramos la medida correcta','We help you measure and go over the sizes and choices with you.':'Le ayudamos a medir y repasamos con usted las tallas y opciones.','It comes to you':'Se lo llevamos','Supplies arrive in plain, unmarked boxes. You can also pick up at our store.':'Los productos llegan en cajas sencillas, sin letreros. También puede recogerlos en nuestra tienda.',
   'Common questions':'Preguntas frecuentes','If yours is not here, call us. We are happy to talk it through.':'Si no ve su pregunta, llámenos. Con gusto le explicamos.','Will my insurance pay for it?':'¿Lo pagará mi seguro?','It depends on your plan, the item and your medical need. We check your benefits before anything ships.':'Depende de su plan, del artículo y de su necesidad médica. Revisamos sus beneficios antes de enviar cualquier cosa.','See what is often covered':'Vea lo que suele estar cubierto',
@@ -548,7 +549,7 @@ const ES = {
   'Talk to a person':'Hable con una persona','Call, email or stop by. Or fill in the form and we\'ll have what we need to help you quickly.':'Llame, escriba o visítenos. O llene el formulario y tendremos lo necesario para ayudarle rápido.','Phone':'Teléfono','Phone (call or text)':'Teléfono (llamadas o mensajes de texto)','Email':'Correo electrónico','Store':'Tienda','Hours':'Horario','Languages':'Idiomas','English and Spanish.':'Español e inglés.','We deliver to':'Entregamos en',
   'Prepare a request':'Prepare una solicitud','Items you\'re interested in':'Artículos que le interesan','Nothing yet':'Todavía nada','See equipment':'Ver el equipo','Remove':'Quitar','on your list':'en su lista','Send request':'Enviar solicitud','Your name':'Su nombre','Phone number':'Número de teléfono','Who is it for?':'¿Para quién es?','Me':'Para mí','A family member':'Para un familiar','A patient or client':'Para un paciente o cliente','Best time to call':'¿A qué hora le llamamos?','Any time':'A cualquier hora','Morning':'Por la mañana','Afternoon':'Por la tarde','Anything else?':'¿Algo más?','For example, sizes or a delivery area':'Por ejemplo, tallas o la zona de entrega','Please leave out medical details and insurance numbers. We\'ll ask for those by phone.':'Por favor no incluya datos médicos ni números de seguro. Se los pediremos por teléfono.','Prepare my request':'Preparar mi solicitud','Ready. Now send it to us.':'Listo. Ahora envíenosla.','Text it':'Enviar por mensaje','Email it':'Enviar por correo','Copy it':'Copiar','Copied':'Copiado','Selected, now copy':'Seleccionado, ahora cópielo','Nothing has been sent yet. Choose one of these, or read it to us by phone.':'Todavía no se ha enviado nada. Elija una de estas opciones, o léanosla por teléfono.','Please add your name.':'Por favor escriba su nombre.','Please add a phone number with area code.':'Por favor escriba un número de teléfono con código de área.',
   // footer
-  'Home medical equipment and supplies for the Las Vegas valley.':'Equipo y productos médicos para el hogar en el valle de Las Vegas.','Pages':'Páginas','For doctors and case managers':'Para médicos y administradores de casos','Reach us':'Comuníquese','Privacy notice (HIPAA)':'Aviso de privacidad (HIPAA)','Read our privacy notice':'Lea nuestro aviso de privacidad','Coverage depends on your plan and medical need. We verify benefits before shipping. This site does not replace advice from your doctor. Product pictures are illustrations; the brand and model you receive may look different.':'La cobertura depende de su plan y de su necesidad médica. Verificamos los beneficios antes de enviar. Este sitio no reemplaza los consejos de su médico. Las fotos de los productos son ilustraciones; la marca y el modelo que reciba pueden verse diferentes.',
+  'Home medical equipment and supplies for the Las Vegas valley.':'Equipo y productos médicos para el hogar en el valle de Las Vegas.','Pages':'Páginas','For doctors and case managers':'Para médicos y administradores de casos','Reach us':'Comuníquese','Privacy notice (HIPAA)':'Aviso de privacidad (HIPAA)','Read our privacy notice':'Lea nuestro aviso de privacidad','Coverage depends on your plan and medical need. We verify benefits before shipping. This site does not replace advice from your doctor. Pictures show examples; the brand and model you receive may look different.':'La cobertura depende de su plan y de su necesidad médica. Verificamos los beneficios antes de enviar. Este sitio no reemplaza los consejos de su médico. Las fotos son ejemplos; la marca y el modelo que reciba pueden verse diferentes.',
   // groups
   'Wheelchairs and scooters':'Sillas de ruedas y escúteres','Manual, power and travel models.':'Modelos manuales, eléctricos y de viaje.','Beds and patient lifts':'Camas y elevadores de pacientes','Safer nights and safer transfers.':'Noches y traslados más seguros.','Lift chairs and seating':'Sillones elevadores y cojines','Stand up easier. Sit in comfort.':'Levántese más fácil. Siéntese cómodo.','Walking aids and arm slings':'Andadores, bastones y cabestrillos','Steady support for every step.':'Apoyo firme en cada paso.','Incontinence and baby care':'Incontinencia y cuidado del bebé','Dignified supplies, delivered to you.':'Con dignidad y hasta su puerta.','Bathroom safety':'Seguridad en el baño','Sit, stand and wash with less risk.':'Siéntese, párese y báñese con menos riesgo.','Breathing treatments':'Tratamientos para respirar','Nebulizers and our Med-Neb program.':'Nebulizadores y nuestro programa Med-Neb.',
   // coverage notes
@@ -585,7 +586,7 @@ const ES_ITEMS = {
   cane:['Bastones','Bastones ajustables para un poco más de equilibrio.','De una punta o con base de cuatro patas','Problemas leves de equilibrio o debilidad de un lado.','Lleve el bastón del lado más fuerte. El mango debe llegar al pliegue de su muñeca.','baston'],
   armsling:['Cabestrillo para el brazo','Sostiene su brazo con suavidad cerca del cuerpo.','Llámenos para saber las tallas y los estilos','Una lesión o cirugía del brazo, la muñeca o el hombro.','El codo debe quedar hasta el fondo de la bolsa, con la mano un poco más arriba que el codo.','cabestrillo hombro inmovilizador soporte'],
   bed:['Cama de hospital eléctrica','Levanta la cabeza y las rodillas con solo tocar un botón.','Camas, colchones y barandales','Personas que cambian de posición seguido o necesitan ayuda para acostarse y levantarse.','La mayoría usa un colchón de 36 por 80 pulgadas. Deje espacio para caminar por lo menos de un lado.','cama barandal'],
-  airmattress:['Colchón para aliviar la presión','Las celdas de aire se inflan y desinflan por turnos para aliviar la presión en la piel.','Baja pérdida de aire, colchonetas de presión alterna y sobrecolchones','Personas que pasan casi todo el día en cama o han tenido úlceras por presión.','Ponga encima una sola sábana suelta. El acolchado grueso no deja trabajar al aire.','colchon aire llagas escaras'],
+  airmattress:['Colchón para aliviar la presión','Alivia la presión en la piel durante muchas horas en cama. De aire o como sobrecolchón.','Baja pérdida de aire, colchonetas de presión alterna y sobrecolchones','Personas que pasan casi todo el día en cama o han tenido úlceras por presión.','Ponga encima una sola sábana suelta. El acolchado grueso no deja trabajar al aire.','colchon aire llagas escaras'],
   patientlift:['Elevador de pacientes y arneses','Mueve a una persona con seguridad entre la cama, la silla y el inodoro portátil.','Elevadores tipo Hoyer, hidráulicos o eléctricos, con arneses','Personas que cuidan a alguien que no puede ponerse de pie.','Mida el espacio debajo de su cama. Las patas del elevador tienen que entrar por ahí.','grua hoyer levantar'],
   trapeze:['Barra de trapecio','Una agarradera sobre la cama para ayudarle a sentarse y acomodarse.','Se conecta a una cama de hospital','Personas con buena fuerza en los brazos que necesitan ayuda para cambiar de posición.','La agarradera debe quedar donde la alcance con los codos un poco doblados.','triangulo agarradera'],
   liftchair:['Sillón elevador','Un sillón reclinable cómodo que lo inclina con suavidad hasta ponerlo de pie.','Varios tamaños, colores y posiciones','Rodillas adoloridas, piernas débiles o dificultad para levantarse de un sillón bajo.','Al sentarse, sus pies deben quedar planos en el piso. Deje espacio atrás para reclinarlo.','silla elevadora reclinable reposet sillon'],
@@ -684,7 +685,8 @@ document.addEventListener('click',e => {
 });
 
 /* home: categories */
-const cats = () => $('#cats').innerHTML = CATS.map(([id,n,t,img]) => `<a href="#equipment" data-cat="${id}"><h3>${T(n)}</h3><p>${T(t)}</p><span class="go">${icon('r')}</span><img src="img/${img}.webp" alt="" loading="lazy" width="900" height="900"></a>`).join('');
+const SCENE = /^(wheelchair|transport|scooter|bed|trapeze|armsling|cane|showerchair|tubbench)$/, full = id => SCENE.test(id) ? 'full' : '';
+const cats = () => $('#cats').innerHTML = CATS.map(([id,n,t,img]) => `<a href="#equipment" data-cat="${id}" class="${full(img)}"><h3>${T(n)}</h3><p>${T(t)}</p><span class="go">${icon('r')}</span><img src="img/${img}.webp" alt="" loading="lazy" width="900" height="900"></a>`).join('');
 
 /* equipment grid */
 let cat = 'all';
@@ -710,7 +712,7 @@ $('#q').oninput = () => {if ($('#q').value) cat = 'all'; grid();};
 const openItem = id => {
   const i = by(id);
   const rows = [['Choices',L(i,'opt')],['Good for',L(i,'fit')],['Fit tip',L(i,'tip')],['Medicare',T(i.mc[0]) + '.'],['Nevada Medicaid',T(i.md[0]) + '.']];
-  $('#dbody').innerHTML = `<div class="ph"><img src="img/${id}.webp" alt="${L(i,'n')}"></div><div class="bd"><h2 id="dn">${nb(L(i,'n'))}</h2><p>${L(i,'s')}</p><dl>${rows.map(([a,b]) => `<div><dt>${T(a)}</dt><dd>${b}</dd></div>`).join('')}</dl><p class="small">${T('We check your own plan before you pay.')}</p><div class="row"><button class="btn" type="button" data-add="${id}"></button><a class="btn line" href="tel:${tel}">${icon('phone')}${T('Call about this')}</a></div></div>`;
+  $('#dbody').innerHTML = `<div class="ph ${full(id)}"><img src="img/${id}.webp" alt="${L(i,'n')}"></div><div class="bd"><h2 id="dn">${nb(L(i,'n'))}</h2><p>${L(i,'s')}</p><dl>${rows.map(([a,b]) => `<div><dt>${T(a)}</dt><dd>${b}</dd></div>`).join('')}</dl><p class="small">${T('We check your own plan before you pay.')}</p><div class="row"><button class="btn" type="button" data-add="${id}"></button><a class="btn line" href="tel:${tel}">${icon('phone')}${T('Call about this')}</a></div></div>`;
   drawList(); $('#dlg').showModal(); $('#dlg').scrollTop = 0;
 };
 $('#x').onclick = () => $('#dlg').close();
@@ -719,7 +721,7 @@ $('#dlg').onclick = e => {if (e.target === $('#dlg')) $('#dlg').close();};
 /* coverage */
 let paid = 'wheelchair';
 const pay = id => {
-  const i = by(paid = id); $('#payimg').src = `img/${id}.webp`; $('#pick').value = id;
+  const i = by(paid = id); $('#payimg').src = `img/${id}.webp`; $('#payimg').className = full(id); $('#pick').value = id;
   $('#pays').innerHTML = [['Medicare',i.mc],['Nevada Medicaid',i.md],['Paying yourself',SELF]].map(([t,[a,b]]) => {const k = /not covered/i.test(a) ? 'no' : /ask|some|part|may/i.test(a) ? 'ask' : ''; return `<div class="${k}"><span class="dot">${k === 'ask' ? '?' : icon(k ? 'x' : 'check')}</span><span>${T(t)}</span><b>${T(a)}</b><p>${T(b)}</p></div>`;}).join('');
 };
 $('#pick').onchange = e => pay(e.target.value);
@@ -733,7 +735,7 @@ const spinWords = () => {
 };
 const spinTo = id => {
   const f = $('#frame'), im = new Image(); spinId = id; halt();
-  f.style.background = `url(img/${id}.webp) center/contain no-repeat`;   // still picture until the turning one has loaded
+  f.style.background = `url(img/turn-${id}.webp) center/contain no-repeat`;   // still picture until the turning one has loaded
   im.onload = () => {if (spinId !== id) return; f.style.background = `url(img/spin-${id}.webp) 0 0/600% 400% no-repeat`; ready = true; $('#turns').hidden = $('#turnhint').hidden = false; face(0); whirl();};
   ready = false; im.src = `img/spin-${id}.webp`; spinWords();
 };
@@ -751,7 +753,7 @@ const spinSeen = new IntersectionObserver(es => {if (es[0].isIntersecting) {spin
 spinSeen.observe(stage); face(0);
 
 /* hero pictures */
-const CAPS = ['Beds and wheelchairs','Power chairs and scooters','Delivered in plain boxes'], sl = $('#slides');
+const CAPS = ['Wheelchairs','Lift chairs','Delivered to your door'], sl = $('#slides');
 let at = 0, playing = !calm, timer, shown = 0;
 const slide = k => {at = (k + 3) % 3; sl.scrollTo({left:sl.clientWidth * at,behavior:calm ? 'instant' : 'smooth'});};
 const play = on => {playing = on; clearInterval(timer); if (on) timer = setInterval(() => {if (current !== 'home' || document.hidden) return; slide(at + 1); if (++shown >= 3) {shown = 0; play(false);}},7000); $('#pp').innerHTML = icon(on ? 'pause' : 'play'); $('#pp').setAttribute('aria-label',T(on ? 'Pause pictures' : 'Play pictures'));};

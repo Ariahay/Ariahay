@@ -28,11 +28,23 @@ The request form prepares a message for the visitor to email or copy (or text, w
 
 ## Pictures
 
-The product pictures and rooms are 3D renders made for this site. Their source is in `picture-source/` (Blender's `bpy` Python module, version 5.2.6, then `post.py` to export to WebP).
+Most product pictures are real photos of similar items, not the exact models in the store. The photo credits in the footer are required by the licenses, so keep them while these photos are in use.
+
+| Source | License | Used for |
+| --- | --- | --- |
+| [Pexels](https://www.pexels.com/license/) 8415561, 6129583, 20164641, 13393794, 12081340, 12081338, 20164977, 33101000, 7140013, 6170463 | Pexels license | wheelchair (also `home-wheelchair`), transport, power, scooter, bed, trapeze, rollator, cane, armsling, `home-door` (box labels removed) |
+| [Amazon Berkeley Objects](https://amazon-berkeley-objects.s3.amazonaws.com/index.html): images by Amazon.com; dataset by Matthieu Guillaumin, Thomas Dideriksen, Kenan Deng, Himanshu Arora, Jasmine Collins and Jitendra Malik | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | liftchair, `home-liftchair`, airmattress, cushions, baby, briefs, underpads, skincare |
+| The Living Room on Flickr, [4861775529](https://www.flickr.com/photos/thelivingroominkenmore/4861775529) and [4913942488](https://www.flickr.com/photos/thelivingroominkenmore/4913942488) | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | showerchair, tubbench, raisedseat |
+
+Photos were cropped, combined, brightened or had their backgrounds removed. Do not add makers' catalog photos without written permission.
+
+Still computer-made: walker, patientlift, nebulizer, commode, and the turning views (`spin-*.webp`, `turn-*.webp`). Their source is in `picture-source/` (Blender's `bpy` Python module, version 5.2.6, then `post.py` to export to WebP). `post.py` writes every product name into `img/`, so do not run it over the real photos.
+
+A photo that fills its tile must be listed in `SCENE` in `index.html`. Products cut out on a clear background are not listed there.
 
 ## Using real product photos
 
-`picture-source/photo.py` cuts a product out of its background and exports it in the site's format, replacing the render of the same name:
+`picture-source/photo.py` cuts a product out of its background and exports it in the site's format, replacing the picture of the same name (take that name out of `SCENE` in `index.html`):
 
     python photo.py still photo.jpg wheelchair
     python photo.py spin walk-around.mp4 wheelchair
