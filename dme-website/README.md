@@ -28,25 +28,21 @@ The request form prepares a message for the visitor to email or copy (or text, w
 
 ## Pictures
 
-Most product pictures are real photos of similar items, not the exact models in the store. The photo credits in the footer are required by the licenses, so keep them while these photos are in use.
+All product pictures and the turning views are computer-made, lifelike room scenes, not photos of the exact models in the store. The note in the footer says so; keep it while these pictures are in use. Delivery picture (`home-door`): [Pexels](https://www.pexels.com/license/) photo 6170463, box labels removed.
 
-| Source | License | Used for |
-| --- | --- | --- |
-| [Pexels](https://www.pexels.com/license/) 8415561, 6129583, 20164641, 13393794, 12081340, 12081338, 20164977, 33101000, 7140013, 6170463 | Pexels license | wheelchair (also `home-wheelchair`), transport, power, scooter, bed, trapeze, rollator, cane, armsling, `home-door` (box labels removed) |
-| [Amazon Berkeley Objects](https://amazon-berkeley-objects.s3.amazonaws.com/index.html): images by Amazon.com; dataset by Matthieu Guillaumin, Thomas Dideriksen, Kenan Deng, Himanshu Arora, Jasmine Collins and Jitendra Malik | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | liftchair, `home-liftchair`, airmattress, cushions, baby, briefs, underpads, skincare |
-| The Living Room on Flickr, [4861775529](https://www.flickr.com/photos/thelivingroominkenmore/4861775529) and [4913942488](https://www.flickr.com/photos/thelivingroominkenmore/4913942488) | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | showerchair, tubbench, raisedseat |
+The scenes are made with `picture-source/real.py` (Blender's `bpy` Python module, version 5.2.6):
 
-Photos were cropped, combined, brightened or had their backgrounds removed. Do not add makers' catalog photos without written permission.
+    python real.py walker,commode 900 40 out          product pictures, 900 pixels wide
+    python real.py wheelchair,liftchair 1300 40 out   home page pictures
+    python real.py spin scooter 560 32 out            24 views all the way around
 
-Still computer-made: walker, patientlift, nebulizer, commode, and the turning views (`spin-*.webp`, `turn-*.webp`). Their source is in `picture-source/` (Blender's `bpy` Python module, version 5.2.6, then `post.py` to export to WebP). `post.py` writes every product name into `img/`, so do not run it over the real photos.
+Use the files ending in `-photo.png`. The 24 views are joined 6 across and 4 down into `img/spin-<name>.webp`, and `img/turn-<name>.webp` is the first view. `run.py`, `spin.py` and `post.py` made the older plain-background pictures.
 
-`picture-source/real.py` makes lifelike room pictures of all 23 products, as an option to compare with the photos. The site does not use them yet.
-
-A photo that fills its tile must be listed in `SCENE` in `index.html`. Products cut out on a clear background are not listed there.
+If you go back to stock photos, check whether the license needs a credit line on the site. Do not add makers' catalog photos without written permission.
 
 ## Using real product photos
 
-`picture-source/photo.py` cuts a product out of its background and exports it in the site's format, replacing the picture of the same name (take that name out of `SCENE` in `index.html`):
+`picture-source/photo.py` cuts a product out of its background and exports it in the site's format, replacing the picture of the same name:
 
     python photo.py still photo.jpg wheelchair
     python photo.py spin walk-around.mp4 wheelchair

@@ -1,4 +1,4 @@
-"""Lifelike room pictures of every product:  python real.py walker,commode 900 128 out/real"""
+"""Lifelike room pictures:  python real.py walker,commode 900 40 out/real   or all the way around:  python real.py spin scooter 560 32 out/turn"""
 import sys,time,math; sys.path.insert(0,'.')
 from lib import *; import lib, prod, prod2, scenes
 from scenes import planks
@@ -119,14 +119,23 @@ SET={'wheelchair':('room',-38,1.5,.44,13),'transport':('room',-38,1.45,.45,13),'
 'bed':('room',-52,2.75,.42,17),'airmattress':('room',-50,2.35,.05,26),'patientlift':('room',-52,2.35,.8,10),'trapeze':('room',-52,3.0,.9,13),'liftchair':('room',-34,1.75,.58,12),'commode':('room',-30,1.3,.43,14),
 'showerchair':('bath',-30,1.2,.42,14),'tubbench':('bath',-24,1.3,.42,14),'raisedseat':('bath',-34,1.25,.38,16),
 'nebulizer':('table',-6,.52,.055,24),'cushions':('table',-4,1.12,.04,28),'briefs':('table',-8,.84,.13,17),'underpads':('table',-6,1.12,.08,22),'skincare':('table',-6,.7,.08,17),'baby':('table',-6,.82,.11,18),'armsling':('table',14,.94,.36,8)}
+def stage(n,res,smp,wide=1,sink=0):
+    kind,yaw,span,tz,tilt=SET[n]; span*=wide; tz-=sink*span; lib.reset(); looks(n); {'nebulizer':nebulizer,'cane':quadcane}.get(n,prod.P[n][0])(); after(n); lib.ROOT.rotation_euler=(0,0,math.radians(yaw))
+    D=span*2.3; e=math.radians(tilt); cam=(.05*span,-D*math.cos(e),tz+D*math.sin(e)); co=studio(res,smp,cam=cam,target=(0,0,tz),span=span,catcher=False); setting(kind,span,.42 if n=='cane' else None)
+    if n=='cane': leaning(.42)
+    if n in ('briefs','baby','underpads','skincare'): soften()
+    sc=bpy.context.scene; sc.view_settings.view_transform='AgX'; sc.view_settings.look='AgX - Medium High Contrast'; sc.view_settings.exposure=.55; sc.cycles.max_bounces=8; sc.cycles.transmission_bounces=8
+    q=co.data.dof; q.use_dof=True; q.focus_distance=D-.12*span; q.aperture_fstop=3.6 if kind!='table' else 9/max(.55,span)
+    return yaw
 if __name__=='__main__':
-    names,res,smp,out=sys.argv[1].split(','),int(sys.argv[2]),int(sys.argv[3]),sys.argv[4]
-    import os; os.makedirs(out,exist_ok=True)
+    import os; spin=sys.argv[1]=='spin'; a=sys.argv[2:] if spin else sys.argv[1:]; names,res,smp,out=a[0].split(','),int(a[1]),int(a[2]),a[3]; os.makedirs(out,exist_ok=True)
     for n in names:
-        t=time.time(); kind,yaw,span,tz,tilt=SET[n]; lib.reset(); looks(n); {'nebulizer':nebulizer,'cane':quadcane}.get(n,prod.P[n][0])(); after(n); lib.ROOT.rotation_euler=(0,0,math.radians(yaw))
-        D=span*2.3; e=math.radians(tilt); cam=(.05*span,-D*math.cos(e),tz+D*math.sin(e)); co=studio(res,smp,cam=cam,target=(0,0,tz),span=span,catcher=False); setting(kind,span,.42 if n=='cane' else None)
-        if n=='cane': leaning(.42)
-        if n in ('briefs','baby','underpads','skincare'): soften()
-        sc=bpy.context.scene; sc.view_settings.view_transform='AgX'; sc.view_settings.look='AgX - Medium High Contrast'; sc.view_settings.exposure=.55; sc.cycles.max_bounces=8; sc.cycles.transmission_bounces=8
-        q=co.data.dof; q.use_dof=True; q.focus_distance=D-.12*span; q.aperture_fstop=3.6 if kind!='table' else 9/max(.55,span)
-        render(f'{out}/{n}.png'); finish(f'{out}/{n}.png',f'{out}/{n}-photo.png'); print('DONE',n,round(time.time()-t,1),flush=True)
+        t=time.time()
+        if spin:                                               # the product turns in place while the room stays still: 24 views
+            yaw=stage(n,res,smp,1.12,.02)
+            for i in range(24):
+                f=f'{out}/{n}_{i:02d}'
+                if os.path.exists(f+'-photo.png'): continue
+                lib.ROOT.rotation_euler=(0,0,math.radians(yaw+15*i)); render(f+'.png'); finish(f+'.png',f+'-photo.png',3.5); print('VIEW',n,i,round(time.time()-t,1),flush=True)
+        else: stage(n,res,smp); render(f'{out}/{n}.png'); finish(f'{out}/{n}.png',f'{out}/{n}-photo.png')
+        print('DONE',n,round(time.time()-t,1),flush=True)
