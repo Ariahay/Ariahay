@@ -40,6 +40,8 @@ Photos were cropped, combined, brightened or had their backgrounds removed. Do n
 
 Still computer-made: walker, patientlift, nebulizer, commode, and the turning views (`spin-*.webp`, `turn-*.webp`). Their source is in `picture-source/` (Blender's `bpy` Python module, version 5.2.6, then `post.py` to export to WebP). `post.py` writes every product name into `img/`, so do not run it over the real photos.
 
+`picture-source/real.py` makes lifelike room pictures of all 23 products, as an option to compare with the photos. The site does not use them yet.
+
 A photo that fills its tile must be listed in `SCENE` in `index.html`. Products cut out on a clear background are not listed there.
 
 ## Using real product photos

@@ -91,6 +91,7 @@ def door():
         a=i*2.399; el=.35+1.1*(i/26); leaf((px,py,.48),(math.cos(a)*math.cos(el),math.sin(a)*math.cos(el),math.sin(el)),.42+.12*(i%3),.045,'leaf' if i%2 else 'leaf2',.05)
     s=bpy.data.lights.new('sun','SUN'); s.energy=4.2; s.angle=.03; s.color=(1,.93,.84); so=bpy.data.objects.new('sun',s); bpy.context.scene.collection.objects.link(so); so.rotation_euler=V((.75,1.0,-.95)).to_track_quat('-Z','Y').to_euler()
 SC={'room':(room,(1.0,1.0),(-1.15,-4.3,1.55),(.22,.6,.82),3.7),'door':(door,(1.25,1),(-.75,-4.2,1.5),(.02,.8,.98),2.9)}
-n,res,smp,out=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]),sys.argv[4]
-t=time.time(); fn,size,cam,tg,span=SC[n]; fn(); studio(res,smp,size,cam,tg,span,catcher=False); bpy.context.scene.world.node_tree.nodes['Background'].inputs[1].default_value=.5 if n=='room' else .75
-bpy.context.scene.cycles.max_bounces=8; render(f'{out}/{n}.png'); print('DONE',n,time.time()-t)
+if __name__=='__main__':
+    n,res,smp,out=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]),sys.argv[4]
+    t=time.time(); fn,size,cam,tg,span=SC[n]; fn(); studio(res,smp,size,cam,tg,span,catcher=False); bpy.context.scene.world.node_tree.nodes['Background'].inputs[1].default_value=.5 if n=='room' else .75
+    bpy.context.scene.cycles.max_bounces=8; render(f'{out}/{n}.png'); print('DONE',n,time.time()-t)
