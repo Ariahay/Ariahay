@@ -108,13 +108,13 @@ def slab(pts,h,m,b=.0015,z=0,smooth=False):                     # flat shape cut
     o=mesh_obj('slab',f,m,smooth); q=o.modifiers.new('b','BEVEL'); q.width=b; q.segments=3; q.limit_method='ANGLE'; o.modifiers.new('w','WEIGHTED_NORMAL'); return o
 def group(x,y,turn):
     o=bpy.data.objects.new('kit',None); bpy.context.scene.collection.objects.link(o); o.location=(x,y,0); o.rotation_euler=(0,0,math.radians(turn)); lib.ROOT=o; return o
-def toolkit():                                                 # repairs: a toolbox, and tools with a new front wheel laid out on a cloth
-    keep=lib.ROOT; keep.location=(-.15,.2,0); mat('kitred','#9c1f22',.34,coat=.3); vary('kitred','#921a1d','#a6262a',7); rough('kitred',.26,.46,14)
-    group(.47,-.27,-16); box((0,0,.088),(.46,.21,.172),'kitred',.007); box((0,0,.172),(.474,.224,.014),'kitred',.005); box((0,-.1045,.082),(.36,.006,.07),'kitred',.003)
+def toolkit():                                                 # repairs: a power chair with a toolbox, and tools with a new front wheel laid out on a cloth
+    keep=lib.ROOT; keep.location=(-.15,.2,0); tube([(0,-.12,.5357),(0,-.2,.45),(0,-.214,.435)],.02,'black',0); mat('kitred','#9c1f22',.34,coat=.3); vary('kitred','#921a1d','#a6262a',7); rough('kitred',.26,.46,14)
+    group(.49,-.24,-16); box((0,0,.088),(.46,.21,.172),'kitred',.007); box((0,0,.172),(.474,.224,.014),'kitred',.005); box((0,-.1045,.082),(.36,.006,.07),'kitred',.003)
     lid=slab([(-.105,0),(-.109,.03),(-.064,.068),(.064,.068),(.109,.03),(.105,0)],.466,'kitred',.004); lid.rotation_mode='XYZ'; lid.rotation_euler=(math.pi/2,0,math.pi/2); lid.location=(-.233,0,.18)
     for x in (-.13,.13): box((x,-.114,.172),(.04,.008,.066),'chrome',.003); box((x,-.12,.156),(.03,.008,.02),'steel',.003); box((x*.72,0,.251),(.03,.03,.008),'steel',.003)
     tube([(-.094,0,.25),(-.094,0,.288),(.094,0,.288),(.094,0,.25)],.0062,'steel',.022); cyl((-.066,0,.288),(.066,0,.288),.0135,'black'); cyl((0,-.112,.172),(0,-.118,.172),.011,'chrome')
-    g=group(.03,-.62,9); mat('cloth_','#3d5674',.95,sheen=.4); vary('cloth_','#36506e','#46607f',26,bump=.8,dist=.002,bs=210)
+    g=group(.06,-.56,9); mat('cloth_','#3d5674',.95,sheen=.4); vary('cloth_','#36506e','#46607f',26,bump=.8,dist=.002,bs=210)
     def cloth(bm):
         nx,ny=70,46; v=[[bm.verts.new((.56*(i/nx-.5)+.006*math.sin(j*.21+1),.34*(j/ny-.5)+.006*math.sin(i*.16),.0035+.0035*math.sin(i*.19+j*.13)*math.sin(j*.11-i*.05)+(.004*abs(math.sin(i*.33+j*.2)) if min(i,nx-i,j,ny-j)<2 else 0))) for j in range(ny+1)] for i in range(nx+1)]
         for i in range(nx):
@@ -148,9 +148,9 @@ def finish(src,dst,grain=5):
 SET={'wheelchair':('room',-38,1.5,.44,13),'transport':('room',-38,1.45,.45,13),'power':('room',-36,1.6,.55,13),'scooter':('room',-46,1.7,.45,14),'walker':('room',-32,1.32,.43,13),'rollator':('room',-38,1.45,.44,13),'cane':('room',-24,1.22,.46,10),
 'bed':('room',-52,2.75,.42,17),'airmattress':('room',-50,2.35,.05,26),'patientlift':('room',-52,2.35,.8,10),'trapeze':('room',-52,3.0,.9,13),'liftchair':('room',-34,1.75,.58,12),'commode':('room',-30,1.3,.43,14),
 'showerchair':('bath',-30,1.2,.42,14),'tubbench':('bath',-24,1.3,.42,14),'raisedseat':('bath',-34,1.25,.38,16),
-'nebulizer':('table',-6,.52,.055,24),'cushions':('table',-4,1.12,.04,28),'briefs':('table',-8,.84,.13,17),'underpads':('table',-6,1.12,.08,22),'skincare':('table',-6,.7,.08,17),'baby':('table',-6,.82,.11,18),'armsling':('table',14,.94,.36,8),'repair':('room',-38,1.6,.34,16)}
+'nebulizer':('table',-6,.52,.055,24),'cushions':('table',-4,1.12,.04,28),'briefs':('table',-8,.84,.13,17),'underpads':('table',-6,1.12,.08,22),'skincare':('table',-6,.7,.08,17),'baby':('table',-6,.82,.11,18),'armsling':('table',14,.94,.36,8),'repair':('room',-36,2.04,.515,15)}
 def stage(n,res,smp,wide=1,sink=0):
-    kind,yaw,span,tz,tilt=SET[n]; span*=wide; tz-=sink*span; fix=n=='repair'; n='wheelchair' if fix else n; lib.reset(); looks(n); {'nebulizer':nebulizer,'cane':quadcane}.get(n,prod.P[n][0])(); after(n); lib.ROOT.rotation_euler=(0,0,math.radians(yaw))
+    kind,yaw,span,tz,tilt=SET[n]; span*=wide; tz-=sink*span; fix=n=='repair'; n='power' if fix else n; lib.reset(); looks(n); {'nebulizer':nebulizer,'cane':quadcane}.get(n,prod.P[n][0])(); after(n); lib.ROOT.rotation_euler=(0,0,math.radians(yaw))
     D=span*2.3; e=math.radians(tilt); cam=(.05*span,-D*math.cos(e),tz+D*math.sin(e)); co=studio(res,smp,cam=cam,target=(0,0,tz),span=span,catcher=False); setting(kind,span,.42 if n=='cane' else None)
     if n=='cane': leaning(.42)
     if fix: toolkit()
