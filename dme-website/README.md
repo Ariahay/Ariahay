@@ -24,6 +24,8 @@ The Spanish wording is in the `ES` and `ES_ITEMS` lists in `index.html`. When En
 
 Products, sizes, tips and coverage notes are in the `ITEMS` list just below the business details.
 
+The store does not rent equipment. The site says so in the common questions and when someone searches for a rental. For wheelchairs and hospital beds, Medicare's 13-month rule is written as monthly payments (`MONTHLY`), so it does not sound like the store rents.
+
 ## Repairs
 
 The Repairs page (`#repairs`) uses `FIXPAY` for the insurance notes and `fixready` and `fixstop` in `LISTS` for its two lists. The insurance notes follow Medicare's equipment guide and Nevada Medicaid's rules; have them reviewed with the rest of the coverage wording.
