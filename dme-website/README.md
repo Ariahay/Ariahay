@@ -26,6 +26,12 @@ Products, sizes, tips and coverage notes are in the `ITEMS` list just below the 
 
 The store rents equipment only through Medicare (13 monthly payments, then the patient owns it), and picks it up when it is no longer needed. The common questions, the search notes, the "Paying yourself" cards (`BUYONLY`), the Repairs page and the doctors' list all say so; keep them in step.
 
+## Cart
+
+Every product has an "Add to cart" button, and the cart button at the top of every page opens the cart. The cart only lists what the visitor wants and how many: nothing is charged, and the items go into the request form. It is kept in the visitor's own browser (`ath-cart`) until they send the request or remove the items.
+
+A product that comes in kinds and sizes has a `kinds` line in `ITEMS`, such as `kinds:{Briefs:SIZES,'Pull-ups':SIZES,Liners:0}` (0 means no sizes). `SIZES` is the list of sizes, just above `ITEMS`. New kinds and sizes also need their Spanish words in `ES`, and the product's `opt` line (in both languages) should say the same sizes.
+
 ## Repairs
 
 The Repairs page (`#repairs`) uses `FIXPAY` for the insurance notes and `fixready` and `fixstop` in `LISTS` for its two lists. The insurance notes follow Medicare's equipment guide and Nevada Medicaid's rules; have them reviewed with the rest of the coverage wording.

@@ -47,7 +47,7 @@ function save(r) {
     book = SpreadsheetApp.openById(PropertiesService.getScriptProperties().getProperty('SHEET'));
     const sheet = book.getSheetByName(TAB);
     if (sheet.createTextFinder(id).matchEntireCell(true).findNext()) return true;   // already saved: the customer pressed Send again
-    sheet.appendRow([now,'',type,name,phone,text(r.time,40),text(r.who,60),text(r.items,1000),text(r.note,3000),text(r.language,20),"'" + id]);
+    sheet.appendRow([now,'',type,name,phone,text(r.time,40),text(r.who,60),text(r.items,3000),text(r.note,3000),text(r.language,20),"'" + id]);
     const row = sheet.getLastRow();
     sheet.getRange(row,1).setNumberFormat('ddd, mmm d, yyyy h:mm am/pm');
     sheet.getRange(row,2).insertCheckboxes();
