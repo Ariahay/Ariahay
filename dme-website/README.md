@@ -24,7 +24,7 @@ The Spanish wording is in the `ES` and `ES_ITEMS` lists in `index.html`. When En
 
 Products, sizes, tips and coverage notes are in the `ITEMS` list just below the business details.
 
-The store does not rent equipment. The site says so in the common questions and when someone searches for a rental. For wheelchairs and hospital beds, Medicare's 13-month rule is written as monthly payments (`MONTHLY`), so it does not sound like the store rents.
+The store rents equipment only through insurance such as Medicare (13 monthly payments, then the patient owns it), never without insurance. The common questions, the search note, the "Paying yourself" cards (`BUYONLY`) and the Repairs page (`FIXPAY`) all say so; keep them in step.
 
 ## Repairs
 
