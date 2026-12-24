@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>YouTube goal tracker</title>
+<meta name="claude:search" content="Weekly progress tracker for getting a YouTube channel monetized. You type in subscribers and public watch hours once a week, and it shows how far each is from the YouTube Partner Program targets, your weekly pace, and when you would get there. Drawn as a metro map with a red subscriber line and a blue watch-hour line. Also called a YPP tracker or monetization progress log.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#0b0c0e,#f3f5f7);--mute:light-dark(#53585f,#aab2bb);--rule:light-dark(#d8dbdf,#2b323b);
+  --subs:light-dark(#e6261f,#ff5a50);--hours:light-dark(#0a5cff,#5f95ff)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip}
+.band{padding-block:clamp(26px,4vw,52px);padding-inline:max(5vw,16px)}
+.in{max-width:1180px;margin-inline:auto}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.05;font-weight:800;letter-spacing:-.02em;max-width:20ch;text-wrap:balance}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.1;font-weight:800;letter-spacing:-.01em}
+.name{font-weight:600;margin-bottom:10px}
+.lede{margin-top:12px;max-width:62ch;color:var(--mute)}
+.lede b{color:var(--ink);font-weight:600}
+.small{font-size:14px;color:var(--mute);max-width:70ch}
+a{color:inherit;text-underline-offset:3px}
+button,input{font:inherit}
+button{min-height:44px;padding:0 18px;border-radius:8px;border:0;font-weight:600;cursor:pointer}
+:focus-visible{outline:3px solid #ffb400;outline-offset:2px}
+
+.top{padding-bottom:clamp(14px,2vw,24px)}
+.hd{display:grid;gap:0 clamp(28px,5vw,72px)}
+@media(min-width:900px){.hd{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:end}.hd .lede{margin-top:0}}
+.go{display:inline-flex;align-items:center;min-height:44px;margin-top:18px;padding:0 18px;border-radius:8px;background:var(--ink);color:var(--bg);font-weight:600;text-decoration:none}
+#map{display:block;width:100%;margin-top:22px;overflow:visible}
+#map text{fill:var(--ink)}
+#map .q{fill:var(--mute)}
+
+.log{background:#0a5cff;color:#fff}
+.log .lede{color:#fff}
+.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:14px;align-items:end;margin-top:22px}
+label{display:block;font-weight:600}
+input{display:block;width:100%;height:50px;margin-top:6px;padding:0 12px;border:2px solid transparent;border-radius:8px;background:#fff;color:#0b0c0e;color-scheme:light;font-size:18px;font-weight:600}
+.log button{height:50px;background:#0b0c0e;color:#fff}
+.log button.ghost{background:transparent;box-shadow:inset 0 0 0 2px #fff}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+#say{min-height:24px;margin-top:12px;margin-bottom:-12px;font-weight:600}
+#say button{height:auto;min-height:44px;margin-left:8px;background:transparent;text-decoration:underline;text-underline-offset:3px;padding:0 6px}
+.note{margin-top:4px;color:#fff;font-size:15px;max-width:70ch}
+
+#rows{list-style:none;margin:20px 0 0;padding:0}
+#rows li{display:grid;grid-template-columns:130px minmax(0,1fr) minmax(0,1.25fr) auto;gap:8px 28px;align-items:center;padding:16px 0;border-top:1px solid var(--rule)}
+#rows h3{font-size:17px;font-weight:600}
+.m{display:grid;grid-template-columns:auto 1fr;gap:0 10px;align-items:baseline}
+.m b{font-size:24px;font-weight:800;line-height:1.2}
+.m span{color:var(--mute);font-size:15px}
+.m i{grid-column:1/-1;display:block;height:10px;border-radius:5px;margin:6px 0 4px;border:2px solid var(--c);background:linear-gradient(var(--c),var(--c)) 0/var(--p) 100% no-repeat}
+.m em{grid-column:1/-1;font-style:normal;font-size:15px}
+.s{--c:var(--subs)}.h{--c:var(--hours)}
+.act{display:flex;gap:4px}
+.act button{background:transparent;color:var(--ink);padding:0 10px;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.empty{margin-top:18px;padding:26px 0;border-top:1px solid var(--rule);max-width:58ch}
+
+.pace{border-top:1px solid var(--rule)}
+.set{display:flex;flex-wrap:wrap;align-items:end;gap:14px 22px;margin-top:20px}
+.set label{flex:0 1 230px}
+.set input{border-color:var(--rule);background:var(--bg);color:var(--ink);color-scheme:inherit}
+.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px clamp(24px,5vw,72px);margin-top:28px}
+.cmp h3{font-size:18px;font-weight:600;padding-top:12px;border-top:6px solid var(--c)}
+.cmp dl{margin:12px 0 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:baseline}
+.cmp dt{color:var(--mute)}
+.cmp dd{margin:0;text-align:right;font-weight:600;font-size:18px}
+.cmp dd.big{font-size:32px;font-weight:800;line-height:1.1}
+.why{margin-top:22px}
+footer{padding-top:0}
+footer p+p{margin-top:8px}
+@media(max-width:820px){
+  .fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fields label:first-child,.btns{grid-column:1/-1}
+  .btns button{flex:1}
+  #rows li{grid-template-columns:minmax(0,1fr) auto}
+  .m{grid-column:1/-1}
+  #rows .act{grid-row:1;grid-column:2}
+}
+@media(max-width:600px){.cmp{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main>
+<section class="band top"><div class="in">
+  <p class="name">YouTube goal tracker</p>
+  <div class="hd">
+    <h1 id="head" aria-live="polite">1,000 subscribers and the watch hours to go</h1>
+    <div><p class="lede" id="lede"></p><a class="go" href="#log" id="jump">Log this week</a></div>
+  </div>
+  <svg id="map" role="img" height="330"></svg>
+  <p class="small">Fan funding also needs 3 public uploads in the last 90 days.</p>
+</div></section>
+
+<section class="band log" id="log"><div class="in">
+  <h2 id="formTitle">Log this week</h2>
+  <p class="note">In YouTube Studio, open <b>Earn</b> and copy both numbers. It can run 2 to 3 days behind. Don't use Analytics: it shows hours that YouTube won't count.</p>
+  <form id="form" class="fields" novalidate>
+    <label for="date">Date<input id="date" type="date" required></label>
+    <label for="subs">Subscribers<input id="subs" inputmode="numeric" autocomplete="off" placeholder="0" required></label>
+    <label for="hours">Watch hours<input id="hours" inputmode="decimal" autocomplete="off" placeholder="0" required></label>
+    <div class="btns"><button id="save">Save week</button><button class="ghost" type="button" id="cancel" hidden>Cancel</button></div>
+  </form>
+  <p id="say" role="status"></p>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2>Week by week</h2>
+  <ol id="rows"></ol>
+  <p class="empty" id="empty">Loading your weeks…</p>
+</div></section>
+
+<section class="band pace"><div class="in">
+  <h2>What each week has to bring</h2>
+  <div class="set">
+    <label for="goal">Get there by<input id="goal" type="date"></label>
+    <label for="mins">Average minutes per view<input id="mins" inputmode="decimal" autocomplete="off"></label>
+  </div>
+  <div class="cmp">
+    <div class="s"><h3>Subscribers</h3><dl>
+      <dt>Needed each week</dt><dd class="big" id="needS"></dd>
+      <dt>Your last 4 weeks, per week</dt><dd id="paceS"></dd>
+      <dt>1,000 at that pace</dt><dd id="etaS"></dd></dl></div>
+    <div class="h"><h3>Watch hours</h3><dl>
+      <dt>Needed each week</dt><dd class="big" id="needH"></dd>
+      <dt>That is about</dt><dd id="views"></dd>
+      <dt>Your last 4 weeks, per week</dt><dd id="paceH"></dd>
+      <dt id="etaL"></dt><dd id="etaH"></dd></dl></div>
+  </div>
+  <p class="small why">Watch hours count for 365 days and then drop off. Averaging fewer than 154 a week means the total levels off below 8,000 and never gets there, however long you wait.</p>
+</div></section>
+
+<footer class="band"><div class="in">
+  <p class="small">Targets checked December 24, 2026 against YouTube Help: <a href="https://support.google.com/youtube/answer/12843009">changes to the Partner Program</a> and <a href="https://support.google.com/youtube/answer/72851">who is eligible</a>. Reaching the numbers lets you apply. YouTube then reviews the channel.</p>
+  <p class="small">Your numbers are saved with this page, and only people you share it with can see them.</p>
+</div></footer>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const SWITCH='2027-02-01', SUBS=1000, OLD=4000, NEW=8000, YEAR=365/7;
+
+/* dates are local calendar days, held as YYYY-MM-DD */
+const pad=n=>String(n).padStart(2,'0');
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const day=s=>{const[y,m,d]=s.split('-').map(Number);return Date.UTC(y,m-1,d)/864e5};
+const iso=n=>{const d=new Date(n*864e5);return d.getUTCFullYear()+'-'+pad(d.getUTCMonth()+1)+'-'+pad(d.getUTCDate())};
+const show=(s,o={month:'short',day:'numeric',year:'numeric'})=>new Intl.DateTimeFormat('en-US',{timeZone:'UTC',...o}).format(day(s)*864e5);
+const isDay=s=>/^\d{4}-\d\d-\d\d$/.test(s)&&iso(day(s))===s;
+
+const int=n=>new Intl.NumberFormat('en-US',{maximumFractionDigits:0}).format(n);
+const dec=n=>new Intl.NumberFormat('en-US',{maximumFractionDigits:1}).format(n);
+const plus=n=>(n<0?'−':'+')+dec(Math.abs(n));
+const read=s=>{const t=String(s).replace(/[,\s]/g,'');return /^\d+(\.\d+)?$/.test(t)?Number(t):NaN};
+const plural=(n,w)=>int(n)+' '+w+(n===1?'':'s');
+
+let weeks=[], opts={}, db=null, editing=null, dateTouched=false, state='loading';
+
+const last=()=>weeks.at(-1)||{subs:0,hours:0,date:null};
+const left=(goal,now)=>Math.max(0,Math.ceil(goal-now));
+const target=d=>d<SWITCH?OLD:NEW;
+
+/* average gain per week over the last 28 days of entries */
+function pace(){
+  if(weeks.length<2)return null;
+  const z=weeks.at(-1);
+  let a=weeks.find(w=>day(z.date)-day(w.date)<=28);
+  if(a===z)a=weeks.at(-2);
+  const w=(day(z.date)-day(a.date))/7;
+  return{subs:(z.subs-a.subs)/w,hours:(z.hours-a.hours)/w};
+}
+const after=(from,now,goal,perWeek)=>iso(day(from)+Math.ceil((goal-now)/perWeek*7));
+
+function etaSubs(p){
+  const z=last();
+  if(z.subs>=SUBS)return'Done';
+  if(!p)return'Log 2 weeks';
+  if(p.subs<=0)return'Not at this pace';
+  const d=after(z.date,z.subs,SUBS,p.subs);
+  return day(d)-day(z.date)>3650?'Over 10 years':show(d,{month:'short',year:'numeric'});
+}
+function etaHours(p){
+  const z=last(), t=today();
+  if(z.hours>=target(t))return[target(t),'Done'];
+  if(!p)return[t<SWITCH?OLD:NEW,'Log 2 weeks'];
+  if(p.hours<=0)return[target(t),'Not at this pace'];
+  if(t<SWITCH&&z.hours<OLD){const d=after(z.date,z.hours,OLD,p.hours);if(d<SWITCH)return[OLD,show(d,{month:'short',day:'numeric'})]}
+  if(p.hours*YEAR<NEW)return[NEW,'Levels off near '+int(p.hours*YEAR)];
+  return[NEW,show(after(z.date,z.hours,NEW,p.hours),{month:'short',year:'numeric'})];
+}
+
+const goalDate=()=>isDay(opts.goal||'')?opts.goal:iso(day(today())+364);
+const minutes=()=>opts.minutes>0?opts.minutes:4;
+
+function needed(){
+  const z=last(), g=goalDate(), w=(day(g)-day(today()))/7;
+  if(w<=0)return null;
+  const goal=target(g);
+  /* hours logged now have expired if the date is a year or more away */
+  const h=w>=YEAR?goal/YEAR:Math.max(0,goal-z.hours)/w;
+  return{subs:Math.max(0,SUBS-z.subs)/w,hours:h};
+}
+
+/* ---------- the map ---------- */
+const NS='http://www.w3.org/2000/svg';
+function el(tag,attrs,text){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!==undefined)e.textContent=text;return e}
+function draw(){
+  const svg=$('map'), W=Math.round(svg.clientWidth); if(!W)return;
+  const z=last(), small=W<640, t=today(), before=t<SWITCH;
+  const R=small?13:18, line=small?11:14, y1=small?92:104, y2=small?244:264, H=small?312:336;
+  const yM=(y1+y2)/2, bend=(y2-y1)/2, xT=W-R-6, xG=xT-bend-(small?2:14), x0=line/2+2;
+  svg.setAttribute('height',H); svg.setAttribute('viewBox','0 0 '+W+' '+H); svg.replaceChildren();
+  svg.setAttribute('aria-label',int(z.subs)+' of 1,000 subscribers and '+int(z.hours)+' of '+(before?'4,000 watch hours, 8,000 from February 1, 2027':'8,000 watch hours')+'.');
+  const add=(...a)=>svg.append(el(...a));
+  const X=(v,goal)=>x0+(xG-x0)*Math.min(1,Math.max(0,v/goal));
+  const track=(y,dir,col,v,goal)=>{
+    const d='M'+x0+' '+y+'H'+xG+'l'+(xT-xG-bend)+' 0l'+bend+' '+(dir*bend);
+    add('path',{d,fill:'none',stroke:col,'stroke-width':line,'stroke-linecap':'round','stroke-linejoin':'round'});
+    add('path',{d,fill:'none',stroke:'var(--bg)','stroke-width':line-6,'stroke-linecap':'round','stroke-linejoin':'round'});
+    if(v>0)add('path',{d:v>=goal?d:'M'+x0+' '+y+'H'+X(v,goal),fill:'none',stroke:col,'stroke-width':line,'stroke-linecap':'round','stroke-linejoin':'round'});
+  };
+  const station=(x,y,done)=>add('circle',{cx:x,cy:y,r:small?8:10,fill:done?'var(--ink)':'var(--bg)',stroke:'var(--ink)','stroke-width':4});
+  const label=(x,y,a,b,lean=0)=>{
+    const y0=y+(small?26:32), at={x:x-lean*(small?8:10),'text-anchor':lean<0?'end':lean>0?'start':'middle'};
+    add('text',{...at,y:y0,'font-size':small?14:16,'font-weight':800},a);
+    if(b)add('text',{...at,y:y0+(small?15:19),'font-size':small?13:15,class:'q'},b);
+  };
+  const title=(y,name,now)=>{
+    add('text',{x:2,y:y-(small?58:62),'font-size':small?15:17,'font-weight':600},name);
+    add('text',{x:2,y:y-(small?29:28),'font-size':small?28:34,'font-weight':800},now);
+  };
+  const train=(x,y)=>{
+    const w=small?34:46,h=small?20:26,g=el('g',{transform:'translate('+Math.max(w/2,x)+' '+y+')'});
+    g.append(el('rect',{x:-w/2,y:-h/2,width:w,height:h,rx:h/3,fill:'var(--ink)',stroke:'var(--bg)','stroke-width':3}));
+    for(const k of[-1,0,1])g.append(el('rect',{x:k*w*.27-w*.09,y:-h*.24,width:w*.18,height:h*.36,rx:1.5,fill:'var(--bg)'}));
+    svg.append(g);
+  };
+  track(y1,1,'var(--subs)',z.subs,SUBS);
+  track(y2,-1,'var(--hours)',z.hours,NEW);
+  title(y1,'Subscribers',int(z.subs));
+  title(y2,'Public watch hours',int(z.hours));
+
+  station(X(500,SUBS),y1,z.subs>=500); label(X(500,SUBS),y1,'500',small?'fan funding':'fan funding opens');
+  station(xG,y1,z.subs>=SUBS); label(xG,y1,'1,000',small?'':'subscribers',-1);
+  const tight=before&&W<1000;
+  station(X(3000,NEW),y2,z.hours>=3000); label(X(3000,NEW),y2,'3,000',small?'fan funding':'fan funding opens',tight?-1:0);
+  if(before){station(X(OLD,NEW),y2,z.hours>=OLD); label(X(OLD,NEW),y2,'4,000',small?'to Jan 31':'until January 31',tight?1:0)}
+  station(xG,y2,z.hours>=NEW); label(xG,y2,'8,000',before?(small?'from Feb 1':'from February 1'):'');
+
+  const done=z.subs>=SUBS&&z.hours>=target(t);
+  add('circle',{cx:xT,cy:yM,r:R,fill:done?'var(--ink)':'var(--bg)',stroke:'var(--ink)','stroke-width':small?6:8});
+  add('text',{x:xT-R-10,y:yM+6,'text-anchor':'end','font-size':small?15:18,'font-weight':800},'Ad revenue');
+  train(X(z.subs,SUBS),y1); train(X(z.hours,NEW),y2);
+}
+
+/* ---------- the rest of the page ---------- */
+function metric(kind,now,gain,share,text){
+  const d=document.createElement('div'); d.className='m '+kind;
+  const b=document.createElement('b'), s=document.createElement('span'), i=document.createElement('i'), e=document.createElement('em');
+  b.textContent=dec(now); s.textContent=gain===null?(kind==='s'?'subscribers':'watch hours'):plus(gain)+(kind==='s'?' subscribers':' watch hours');
+  i.style.setProperty('--p',Math.min(100,share*100)+'%'); e.textContent=text;
+  d.append(b,s,i,e); return d;
+}
+function row(w,prev){
+  const li=document.createElement('li'), h=document.createElement('h3'), act=document.createElement('div');
+  h.textContent=show(w.date);
+  const h8=left(NEW,w.hours), h4=left(OLD,w.hours);
+  const hoursText=w.date<SWITCH?(h4?int(h4)+' to 4,000, ':'4,000 reached, ')+int(h8)+' to 8,000':(h8?int(h8)+' to go':'8,000 reached');
+  const s=left(SUBS,w.subs);
+  act.className='act';
+  for(const[name,fn]of[['Edit',()=>edit(w)],['Delete',()=>remove(w)]]){
+    const b=document.createElement('button'); b.type='button'; b.textContent=name; b.setAttribute('aria-label',name+' '+show(w.date)); b.onclick=fn; act.append(b);
+  }
+  li.append(h,metric('s',w.subs,prev?w.subs-prev.subs:null,w.subs/SUBS,s?int(s)+' to go':'1,000 reached'),metric('h',w.hours,prev?w.hours-prev.hours:null,w.hours/NEW,hoursText),act);
+  return li;
+}
+function headline(){
+  const z=last(), t=today(), s=left(SUBS,z.subs), h=left(target(t),z.hours);
+  if(!s&&!h)return'You have both numbers. Apply in YouTube Studio.';
+  if(!s)return'Subscribers done. '+plural(h,'watch hour')+' to go';
+  if(!h)return'Watch hours done. '+plural(s,'subscriber')+' to go';
+  return plural(s,'subscriber')+' and '+plural(h,'watch hour')+' to go';
+}
+function lede(){
+  const z=last(), t=today(), p=$('lede'), b=document.createElement('b'); p.textContent='';
+  const as=z.date?' Last logged '+show(z.date,{month:'short',day:'numeric'})+'.':'';
+  if(t<SWITCH){
+    const n=day(SWITCH)-day(t);
+    b.textContent='The 4,000-hour target ends in '+n+(n===1?' day.':' days.');
+    p.append(b,' From February 1, 2027 new channels need 8,000, which is '+int(left(NEW,z.hours))+' to go for you.'+as);
+  }else p.append('New channels have needed 8,000 watch hours since February 1, 2027. It was 4,000 before that.'+as);
+}
+function render(){
+  $('head').textContent=headline(); lede(); draw();
+  $('rows').replaceChildren(...weeks.map((w,i)=>row(w,weeks[i-1])).reverse());
+  const e=$('empty'); e.hidden=weeks.length>0;
+  e.textContent=state==='loading'?'Loading your weeks…':state==='slow'?'Your saved weeks can’t be reached yet. This page keeps trying.':state==='off'?'Saving isn’t available in this view, so anything you log here disappears when you close it. Open the page while signed in to Claude to keep it.':'No weeks yet. Save your first one above, even if both numbers are 0, so you have a starting point to measure from.';
+  if(document.activeElement!==$('goal'))$('goal').value=goalDate();
+  if(document.activeElement!==$('mins'))$('mins').value=String(minutes());
+  const p=pace(), n=needed(), [g,eta]=etaHours(p);
+  $('needS').textContent=n?'+'+int(Math.ceil(n.subs)):'Pick a later date';
+  $('needH').textContent=n?'+'+int(Math.ceil(n.hours)):'Pick a later date';
+  $('views').textContent=n?plural(Math.ceil(n.hours*60/minutes()),'view'):'';
+  $('paceS').textContent=p?plus(p.subs):'Log 2 weeks'; $('paceH').textContent=p?plus(p.hours):'Log 2 weeks';
+  $('etaS').textContent=etaSubs(p); $('etaL').textContent=int(g)+' at that pace'; $('etaH').textContent=eta;
+}
+
+/* ---------- saving ---------- */
+function say(text,undo){
+  const s=$('say'); s.textContent=text;
+  if(undo){const b=document.createElement('button'); b.type='button'; b.textContent='Undo'; b.onclick=undo; s.append(b)}
+}
+const why=e=>e?.code==='quota_exceeded'?'Storage is full, so this wasn’t saved.':'That didn’t save. Try again in a moment.';
+async function put(w){
+  if(db)await db.doc('weeks/'+w.date).set({date:w.date,subs:w.subs,hours:w.hours});
+  else{weeks=[...weeks.filter(x=>x.date!==w.date),w].sort((a,b)=>a.date<b.date?-1:1);render()}
+}
+async function drop(date){
+  if(db)await db.doc('weeks/'+date).delete();
+  else{weeks=weeks.filter(x=>x.date!==date);render()}
+}
+function clear(){editing=null;dateTouched=false;$('form').reset();$('date').value=today();$('formTitle').textContent='Log this week';$('save').textContent='Save week';$('cancel').hidden=true}
+function edit(w){
+  editing=w.date;dateTouched=true;$('date').value=w.date;$('subs').value=w.subs;$('hours').value=w.hours;
+  $('formTitle').textContent='Change '+show(w.date);$('save').textContent='Save change';$('cancel').hidden=false;say('');
+  $('log').scrollIntoView();$('subs').focus({preventScroll:true});
+}
+async function remove(w){
+  try{await drop(w.date);if(editing===w.date)clear();say('Deleted '+show(w.date)+'.',async()=>{try{await put(w);say('Put back '+show(w.date)+'.')}catch(e){say(why(e))}})}
+  catch(e){say(why(e))}
+}
+let busy=false;
+$('form').addEventListener('submit',async ev=>{
+  ev.preventDefault(); if(busy)return;
+  const date=dateTouched?$('date').value:today(), subs=read($('subs').value), hours=read($('hours').value);
+  if(!isDay(date)){say('Pick a date first.');$('date').focus();return}
+  if(date>today()){say('That date is in the future.');$('date').focus();return}
+  if(!Number.isInteger(subs)){say('Subscribers needs a whole number, such as 120.');$('subs').focus();return}
+  if(Number.isNaN(hours)){say('Watch hours needs a number, such as 85.5.');$('hours').focus();return}
+  busy=true;$('save').disabled=true;
+  const had=weeks.some(w=>w.date===date), old=editing;
+  try{
+    await put({date,subs,hours});
+    if(old&&old!==date)await drop(old);
+    clear(); say((had||old?'Updated ':'Saved ')+show(date)+'.');
+  }catch(e){say(why(e))}
+  busy=false;$('save').disabled=false;
+});
+$('cancel').onclick=()=>{clear();say('')};
+$('date').addEventListener('input',()=>{dateTouched=true});
+$('jump').onclick=ev=>{ev.preventDefault();$('log').scrollIntoView();$('subs').focus({preventScroll:true})};
+
+let timer;
+function keep(){clearTimeout(timer);timer=setTimeout(()=>{if(db)db.doc('settings/main').set(opts).catch(e=>say(why(e)))},500)}
+$('goal').addEventListener('change',()=>{const v=$('goal').value;if(isDay(v)){opts={...opts,goal:v};render();keep()}});
+$('mins').addEventListener('change',()=>{const v=read($('mins').value);if(v>0){opts={...opts,minutes:v};keep()}$('mins').value=String(minutes());render()});
+
+/* a page left open overnight moves to the new day */
+let shownDay=today();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&today()!==shownDay){shownDay=today();if(!dateTouched)$('date').value=shownDay;render()}});
+
+const ro=new ResizeObserver(draw); ro.observe($('map'));
+clear(); render();
+
+(async()=>{
+  const slow=setTimeout(()=>{if(state==='loading'){state='slow';render()}},10000);
+  try{db=await window.claude?.use?.('db')??null}catch{db=null}
+  if(!db){clearTimeout(slow);state='off';render();return}
+  const gone=()=>{clearTimeout(slow);db=null;state='off';render()};
+  db.collection('weeks').onSnapshot(snap=>{
+    weeks=snap.docs.map(d=>d.data()).filter(w=>w&&isDay(String(w.date))&&Number.isFinite(w.subs)&&Number.isFinite(w.hours)).map(w=>({date:w.date,subs:w.subs,hours:w.hours})).sort((a,b)=>a.date<b.date?-1:1);
+    if(!snap.metadata.fromCache){clearTimeout(slow);state='ready'}
+    render();
+  },gone);
+  db.doc('settings/main').onSnapshot(snap=>{const d=snap.data()||{};opts={...d};render()},()=>{});
+})();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#form input').forEach(e=>{was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
