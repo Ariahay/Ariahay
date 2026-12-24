@@ -101,6 +101,36 @@ def leaning(wy):                                               # single-tip cane
     tube([(0,0,.02),(0,0,.86),(0,-.012,.935),(0,-.1,.935),(0,-.115,.87)],.0115,'caneblue',.05); tube([(0,-.004,.905),(0,-.014,.936),(0,-.1,.936),(0,-.114,.875)],.0165,'black',.05); cyl((0,0,0),(0,0,.05),.0185,'tip',.0145); cyl((0,0,.36),(0,0,.39),.0155,'steel')
     for k in range(5): ball((.0112,0,.2+.028*k),.0036,'black')
     a=math.asin(.2/.95); o.rotation_euler=(-a,math.radians(-3),0); o.location=(-.17,wy-.2-.02,.004); lib.ROOT=keep
+def slab(pts,h,m,b=.0015,z=0,smooth=False):                     # flat shape cut from a plate: pts in x,y
+    def f(bm):
+        lo=[bm.verts.new((x,y,z)) for x,y in pts]; hi=[bm.verts.new((x,y,z+h)) for x,y in pts]; n=len(pts); bm.faces.new(lo[::-1]); bm.faces.new(hi)
+        for i in range(n): bm.faces.new((lo[i],lo[(i+1)%n],hi[(i+1)%n],hi[i]))
+    o=mesh_obj('slab',f,m,smooth); q=o.modifiers.new('b','BEVEL'); q.width=b; q.segments=3; q.limit_method='ANGLE'; o.modifiers.new('w','WEIGHTED_NORMAL'); return o
+def group(x,y,turn):
+    o=bpy.data.objects.new('kit',None); bpy.context.scene.collection.objects.link(o); o.location=(x,y,0); o.rotation_euler=(0,0,math.radians(turn)); lib.ROOT=o; return o
+def toolkit():                                                 # repairs: a toolbox, and tools with a new front wheel laid out on a cloth
+    keep=lib.ROOT; keep.location=(-.15,.2,0); mat('kitred','#9c1f22',.34,coat=.3); vary('kitred','#921a1d','#a6262a',7); rough('kitred',.26,.46,14)
+    group(.47,-.27,-16); box((0,0,.088),(.46,.21,.172),'kitred',.007); box((0,0,.172),(.474,.224,.014),'kitred',.005); box((0,-.1045,.082),(.36,.006,.07),'kitred',.003)
+    lid=slab([(-.105,0),(-.109,.03),(-.064,.068),(.064,.068),(.109,.03),(.105,0)],.466,'kitred',.004); lid.rotation_mode='XYZ'; lid.rotation_euler=(math.pi/2,0,math.pi/2); lid.location=(-.233,0,.18)
+    for x in (-.13,.13): box((x,-.114,.172),(.04,.008,.066),'chrome',.003); box((x,-.12,.156),(.03,.008,.02),'steel',.003); box((x*.72,0,.251),(.03,.03,.008),'steel',.003)
+    tube([(-.094,0,.25),(-.094,0,.288),(.094,0,.288),(.094,0,.25)],.0062,'steel',.022); cyl((-.066,0,.288),(.066,0,.288),.0135,'black'); cyl((0,-.112,.172),(0,-.118,.172),.011,'chrome')
+    g=group(.03,-.62,9); mat('cloth_','#3d5674',.95,sheen=.4); vary('cloth_','#36506e','#46607f',26,bump=.8,dist=.002,bs=210)
+    def cloth(bm):
+        nx,ny=70,46; v=[[bm.verts.new((.56*(i/nx-.5)+.006*math.sin(j*.21+1),.34*(j/ny-.5)+.006*math.sin(i*.16),.0035+.0035*math.sin(i*.19+j*.13)*math.sin(j*.11-i*.05)+(.004*abs(math.sin(i*.33+j*.2)) if min(i,nx-i,j,ny-j)<2 else 0))) for j in range(ny+1)] for i in range(nx+1)]
+        for i in range(nx):
+            for j in range(ny): bm.faces.new((v[i][j],v[i+1][j],v[i+1][j+1],v[i][j+1]))
+    c=mesh_obj('cloth',cloth,'cloth_'); q=c.modifiers.new('s','SOLIDIFY'); q.thickness=.0022
+    z=.009
+    def wrench(x,y,turn,k=1):
+        o=bpy.data.objects.new('w',None); bpy.context.scene.collection.objects.link(o); o.parent=g; o.location=(x,y,z); o.rotation_euler=(0,0,math.radians(turn)); lib.ROOT=o
+        slab([(-.085*k,-.0072*k),(.085*k,-.0062*k),(.085*k,.0062*k),(-.085*k,.0072*k)],.0062*k,'chrome',.0024*k,.0012); ring((.099*k,0,.0052*k),(0,0,1),.0135*k,.0056*k,'chrome',.95)
+        a0=.46; j=[(-.1*k+.0215*k*math.cos(t),.0215*k*math.sin(t)) for t in [math.pi-a0-(2*math.pi-2*a0)*i/40 for i in range(41)]]; j+=[(-.1*k-.0010*k,-.0092*k),(-.1*k+.0045*k,0),(-.1*k-.0010*k,.0092*k)]
+        o2=slab(j,.0086*k,'chrome',.0014*k); lib.ROOT=g
+    wrench(-.13,-.075,14,1.12); wrench(-.105,-.015,20,.86)
+    o=bpy.data.objects.new('d',None); bpy.context.scene.collection.objects.link(o); o.parent=g; o.location=(-.08,.075,z+.0145); o.rotation_euler=(0,0,math.radians(9)); lib.ROOT=o; mat('grip','#c98a1b',.35,coat=.3)
+    cyl((-.125,0,0),(-.03,0,0),.0148,'grip',.0142,.004); cyl((-.105,0,0),(-.045,0,0),.0156,'black',.0152,.002); cyl((-.03,0,0),(-.02,0,0),.011,'grip',.007); cyl((-.02,0,0),(.095,0,0),.0036,'chrome'); box((.099,0,0),(.012,.0082,.0022),'chrome',.0006)
+    lib.ROOT=g; ring((.165,.02,.026),(0,0,1),.063,.0165,'rubber',1.05); cyl((.165,.02,.012),(.165,.02,.04),.05,'lgrey'); cyl((.165,.02,.01),(.165,.02,.048),.0165,'steel'); cyl((.165,.02,.0485),(.165,.02,.0495),.007,'black')
+    lib.ROOT=keep
 def soften():                                                  # packs become soft plastic bags: creased film, pinched top
     for o in [o for o in bpy.data.objects if o.type=='MESH' and o.data.materials and o.data.materials[0]==M['film']]:
         s=max(v.co.z for v in o.data.vertices); w=max(v.co.x for v in o.data.vertices)
@@ -118,11 +148,12 @@ def finish(src,dst,grain=5):
 SET={'wheelchair':('room',-38,1.5,.44,13),'transport':('room',-38,1.45,.45,13),'power':('room',-36,1.6,.55,13),'scooter':('room',-46,1.7,.45,14),'walker':('room',-32,1.32,.43,13),'rollator':('room',-38,1.45,.44,13),'cane':('room',-24,1.22,.46,10),
 'bed':('room',-52,2.75,.42,17),'airmattress':('room',-50,2.35,.05,26),'patientlift':('room',-52,2.35,.8,10),'trapeze':('room',-52,3.0,.9,13),'liftchair':('room',-34,1.75,.58,12),'commode':('room',-30,1.3,.43,14),
 'showerchair':('bath',-30,1.2,.42,14),'tubbench':('bath',-24,1.3,.42,14),'raisedseat':('bath',-34,1.25,.38,16),
-'nebulizer':('table',-6,.52,.055,24),'cushions':('table',-4,1.12,.04,28),'briefs':('table',-8,.84,.13,17),'underpads':('table',-6,1.12,.08,22),'skincare':('table',-6,.7,.08,17),'baby':('table',-6,.82,.11,18),'armsling':('table',14,.94,.36,8)}
+'nebulizer':('table',-6,.52,.055,24),'cushions':('table',-4,1.12,.04,28),'briefs':('table',-8,.84,.13,17),'underpads':('table',-6,1.12,.08,22),'skincare':('table',-6,.7,.08,17),'baby':('table',-6,.82,.11,18),'armsling':('table',14,.94,.36,8),'repair':('room',-38,1.6,.34,16)}
 def stage(n,res,smp,wide=1,sink=0):
-    kind,yaw,span,tz,tilt=SET[n]; span*=wide; tz-=sink*span; lib.reset(); looks(n); {'nebulizer':nebulizer,'cane':quadcane}.get(n,prod.P[n][0])(); after(n); lib.ROOT.rotation_euler=(0,0,math.radians(yaw))
+    kind,yaw,span,tz,tilt=SET[n]; span*=wide; tz-=sink*span; fix=n=='repair'; n='wheelchair' if fix else n; lib.reset(); looks(n); {'nebulizer':nebulizer,'cane':quadcane}.get(n,prod.P[n][0])(); after(n); lib.ROOT.rotation_euler=(0,0,math.radians(yaw))
     D=span*2.3; e=math.radians(tilt); cam=(.05*span,-D*math.cos(e),tz+D*math.sin(e)); co=studio(res,smp,cam=cam,target=(0,0,tz),span=span,catcher=False); setting(kind,span,.42 if n=='cane' else None)
     if n=='cane': leaning(.42)
+    if fix: toolkit()
     if n in ('briefs','baby','underpads','skincare'): soften()
     sc=bpy.context.scene; sc.view_settings.view_transform='AgX'; sc.view_settings.look='AgX - Medium High Contrast'; sc.view_settings.exposure=.55; sc.cycles.max_bounces=8; sc.cycles.transmission_bounces=8
     q=co.data.dof; q.use_dof=True; q.focus_distance=D-.12*span; q.aperture_fstop=3.6 if kind!='table' else 9/max(.55,span)

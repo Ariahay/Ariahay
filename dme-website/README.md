@@ -24,7 +24,15 @@ The Spanish wording is in the `ES` and `ES_ITEMS` lists in `index.html`. When En
 
 Products, sizes, tips and coverage notes are in the `ITEMS` list just below the business details.
 
-The request form prepares a message for the visitor to email or copy (or text, when `takesTexts` is on). It does not send or store anything.
+## Repairs
+
+The Repairs page (`#repairs`) uses `FIXPAY` for the insurance notes and `fixready` and `fixstop` in `LISTS` for its two lists. The insurance notes follow Medicare's equipment guide and Nevada Medicaid's rules; have them reviewed with the rest of the coverage wording.
+
+## Request form
+
+Visitors choose "Equipment or supplies" or "A repair". Until `sendTo` is filled in, the form prepares a message for the visitor to email or copy (or text, when `takesTexts` is on). It does not send or store anything.
+
+To have requests go straight to the store, follow [request-inbox/README.md](request-inbox/README.md). It needs a Google Workspace account with Google's HIPAA agreement accepted, and the site at its own web address.
 
 ## Pictures
 
@@ -34,6 +42,7 @@ The scenes are made with `picture-source/real.py` (Blender's `bpy` Python module
 
     python real.py walker,commode 900 40 out          product pictures, 900 pixels wide
     python real.py home wheelchair,liftchair 1300 40 out   home page pictures
+    python real.py repair 1100 44 out                 the Repairs page picture
     python real.py spin scooter 560 32 out            24 views all the way around, plus the empty room
     python join.py out joined scooter                 joins the 24 views into one file
 

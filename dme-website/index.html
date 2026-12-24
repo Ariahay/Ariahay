@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>All Time Healthcare</title>
-<meta name="claude:search" content="Website for All Time Healthcare, a Las Vegas medical equipment store. Visitors browse wheelchairs, beds, lift chairs, nebulizers, bathroom safety and incontinence supplies with large product pictures, spin some of them around, check what insurance may pay, and prepare a request to send. Navy, red and white with large circles and animated page changes. Also: DME website, home medical supply store site.">
-<meta name="description" content="Wheelchairs, scooters, hospital beds, lift chairs, nebulizers and incontinence supplies in Las Vegas. Medicare, Medicaid and private pay. Se habla español.">
+<meta name="claude:search" content="Website for All Time Healthcare, a Las Vegas medical equipment store. Visitors browse wheelchairs, beds, lift chairs, nebulizers, bathroom safety and incontinence supplies with large product pictures, spin some of them around, check what insurance may pay, ask for a repair, and prepare a request to send. Navy, red and white with large circles and animated page changes. Also: DME website, home medical supply store site.">
+<meta name="description" content="Wheelchairs, scooters, hospital beds, lift chairs, nebulizers, incontinence supplies and equipment repairs in Las Vegas. Medicare, Medicaid and private pay. Se habla español.">
 <link rel="icon" href="img/logo-mark.svg">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Outfit:wght@500;600&display=swap">
@@ -48,10 +48,15 @@ header .wrap{display:flex;align-items:center;gap:1rem;padding:.6rem var(--g);max
 .logo{display:block;width:clamp(150px,17vw,214px);flex:none}.logo svg{display:block;width:100%;height:auto}
 .lr2{fill:var(--logored)}.lb2{fill:var(--blue2)}.lb{fill:var(--allblue)}.lr{fill:var(--logored)}.lk{stroke:var(--logok)}
 header nav{display:flex;gap:.1rem;margin-left:auto}
-header nav a{padding:.65rem .75rem;border-radius:12px;text-decoration:none;font-weight:600;color:var(--ink);white-space:nowrap}
+header nav,header nav a,header .btn{flex:none}header nav a{padding:.65rem .75rem;border-radius:12px;text-decoration:none;font-weight:600;color:var(--ink);white-space:nowrap}
 header nav a:hover{background:var(--sky)}header nav a[aria-current]{color:var(--head);box-shadow:inset 0 -4px var(--mark);border-radius:0}
 header .btn{min-height:2.7rem;padding:.35rem 1.2rem;white-space:nowrap}.cw{display:none}
-#tabs{display:none}
+/* bottom menu: phones, tablets, and any window where the top menu's words would not fit (see fitMenu) */
+#tabs{display:none;grid-auto-flow:column;grid-auto-columns:1fr;position:fixed;inset:auto 0 0;z-index:18;background:var(--card);border-top:1px solid var(--line);padding:6px 6px max(6px,env(safe-area-inset-bottom,0px))}
+#tabs a{display:grid;justify-items:center;gap:2px;font-size:min(.84rem,4.4vw);font-weight:600;text-decoration:none;color:var(--ink);padding:7px 0;border-radius:14px}
+#tabs a[aria-current]{color:#fff;background:var(--navy)}
+.low header nav{display:none}.low header .btn{margin-left:auto}.low body{padding-bottom:84px}.low #bar{bottom:96px}.low #tabs{display:grid}
+.short .num{display:none}.short .cw{display:inline}.tight header nav a{padding-inline:.42rem}.tight header .btn{padding-inline:.9rem}html.big.tight header nav a{font-size:.84rem}
 
 [hidden],html[lang=es] .en,html:not([lang=es]) .es{display:none!important}
 .legal{max-width:46rem}.legal h2{margin:2.6rem 0 .7rem;padding-top:1.6rem;border-top:3px solid var(--line)}.legal h3{margin:1.5rem 0 .3rem}.legal p{margin-top:.5rem;max-width:none}.legal .ck{margin:.7rem 0}.legal .lede{font-size:1.2rem;color:var(--soft)}
@@ -90,9 +95,10 @@ header{view-transition-name:head}#tabs{view-transition-name:tabs}
 .cats img{position:absolute;z-index:-1;right:0;top:0;width:var(--pic);height:100%;max-width:none;object-fit:cover;transition:transform .5s cubic-bezier(.2,.8,.2,1)}.cats a:hover img{transform:scale(1.05)}
 .cats .go{position:absolute;left:1.4rem;bottom:1.4rem;width:2.9rem;height:2.9rem;border-radius:50%;background:var(--card);color:var(--head);display:grid;place-items:center;transition:transform .3s}.cats a:hover .go{transform:translateX(6px)}
 html.big .cats h3{font-size:1.2rem}
-@media(min-width:1241px){.cats a:nth-child(n+3):nth-child(-n+5){grid-column:span 4;min-height:0;padding:1.4rem 1.4rem calc(83.4% + 1.2rem)}.cats a:nth-child(n+3):nth-child(-n+5) img{width:100%;height:auto;aspect-ratio:1.2;top:auto;bottom:0;object-position:50% 35%}}
-@media(min-width:601px) and (max-width:1240px){.cats a:is(:nth-child(-n+2),:nth-child(5)){grid-column:span 12;min-height:clamp(300px,40vw,440px);padding-right:calc(50% + 1rem)}.cats a:is(:nth-child(-n+2),:nth-child(5)) img{width:50%;object-position:50% 40%}
-.cats a:is(:nth-child(3),:nth-child(4),:nth-child(n+6)){min-height:0;padding:1.4rem 1.4rem calc(83.4% + 1.2rem)}.cats a:is(:nth-child(3),:nth-child(4),:nth-child(n+6)) img{width:100%;height:auto;aspect-ratio:1.2;top:auto;bottom:0;object-position:50% 35%}}
+@media(min-width:1241px){.cats a:nth-child(n+3){grid-column:span 4;min-height:0;padding:1.4rem 1.4rem calc(83.4% + 1.2rem)}.cats a:nth-child(n+3) img{width:100%;height:auto;aspect-ratio:1.2;top:auto;bottom:0;object-position:50% 35%}}
+@media(min-width:601px) and (max-width:1240px){.cats a:nth-child(-n+2){grid-column:span 12;min-height:clamp(300px,40vw,440px);padding-right:calc(50% + 1rem)}.cats a:nth-child(-n+2) img{width:50%;object-position:50% 40%}
+.cats a:nth-child(n+3){min-height:0;padding:1.4rem 1.4rem calc(83.4% + 1.2rem)}.cats a:nth-child(n+3) img{width:100%;height:auto;aspect-ratio:1.2;top:auto;bottom:0;object-position:50% 35%}}
+.cats a:nth-child(8) img{object-position:50% 60%}
 @media(max-width:600px){.cats{gap:12px}.cats a:nth-child(n){grid-column:span 12;min-height:0;padding:.7rem .7rem .7rem 1.2rem;display:grid;grid-template-columns:minmax(0,1fr) 41%;gap:.6rem .8rem;border-radius:24px}.cats p{display:none}.cats h3{font-size:min(1.25rem,6vw);align-self:end}.cats .go{position:static;width:2.4rem;height:2.4rem}.cats a:nth-child(n) img{position:static;grid-area:1/2/span 2;align-self:center;width:100%;height:auto;aspect-ratio:1;border-radius:16px;object-position:50%}
 html.big .cats a:nth-child(n){grid-template-columns:minmax(0,1fr) 37%}html.big .cats h3{font-size:min(1.05rem,6.2vw)}}
 .brands{display:flex;flex-wrap:wrap;align-items:baseline;gap:.6rem 2.4rem;margin-top:2.6rem;padding-top:1.6rem;border-top:2px solid var(--line)}
@@ -140,8 +146,8 @@ ol.steps{list-style:none;margin:1.8rem 0 0;padding:0;display:grid;gap:1.5rem}
 /* coverage */
 .cov{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:clamp(20px,3vw,44px);margin-top:1.8rem;align-items:start}
 .cov .field select{font-size:1.1rem;text-overflow:ellipsis;min-height:3.4rem;border-color:var(--head)}#payimg{background:var(--tile);border-radius:26px;margin-top:1.1rem;width:100%;aspect-ratio:1;object-fit:cover}.sky #payimg{background:var(--stage)}
-.pays{display:grid;gap:14px}
-.pays>div{border-radius:22px;padding:1.2rem 1.5rem;background:var(--card);display:grid;grid-template-columns:3rem 1fr;gap:0 1.1rem}.pays .dot{width:3rem;height:3rem;border-radius:50%;background:var(--yes);color:#fff;display:grid;place-items:center;grid-row:1/4;font:700 1.6rem/1 var(--display)}.pays .no .dot{background:var(--no)}.pays .ask .dot{background:var(--navy)}.pays .ic{stroke-width:2.8}
+.pays{display:grid;gap:14px}.four{margin-top:1.6rem}@media(min-width:761px){.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pays>div{align-content:start;border-radius:22px;padding:1.2rem 1.5rem;background:var(--card);display:grid;grid-template-columns:3rem 1fr;gap:0 1.1rem}.pays .dot{width:3rem;height:3rem;border-radius:50%;background:var(--yes);color:#fff;display:grid;place-items:center;grid-row:1/4;font:700 1.6rem/1 var(--display)}.pays .no .dot{background:var(--no)}.pays .ask .dot{background:var(--navy)}.pays .ic{stroke-width:2.8}
 .pays b{font:600 min(1.4rem,6.6vw)/1.15 var(--display);margin:.1rem 0 .4rem;color:var(--head)}.pays p{color:var(--soft)}
 ul.ck{list-style:none;padding:0;margin:1.2rem 0 0;display:grid;gap:.85rem}
 .ck li{display:grid;grid-template-columns:1.6rem 1fr;gap:.7rem}.btn.lead{min-height:3.4rem;font-size:1.15rem}.hero .acc{display:grid;grid-template-columns:1.7rem 1fr;gap:.6rem;font-size:1rem;color:var(--ink)}.acc .ic{color:var(--mark);margin-top:.1em}.ck .ic{color:var(--mark);margin-top:.12em;stroke-width:2.6}.navy .ck .ic{color:#ff8d91}
@@ -159,7 +165,12 @@ form{display:grid;gap:1.1rem;background:var(--sky);border-radius:30px;padding:cl
 #list li button{flex:none}
 #list li.none{background:none;padding:0;gap:0 .8rem;flex-wrap:wrap}#list .none a{display:inline-flex;align-items:center;min-height:46px}
 #list button{border:0;background:none;width:2.5rem;height:2.5rem;cursor:pointer;display:grid;place-items:center;border-radius:50%}
-#out{background:var(--card);border-radius:20px;padding:1.2rem;display:grid;gap:.9rem}#out[hidden]{display:none}
+.panel{background:var(--card);border-radius:20px;padding:1.2rem;display:grid;gap:.9rem}#fail{border:3px solid var(--mark)}#sent{display:grid;gap:1.1rem;background:var(--sky);border-radius:30px;padding:clamp(20px,3vw,36px)}#sentto{white-space:nowrap}
+.kind{border:0;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10.5rem),1fr));gap:.6rem}.kind legend{padding:0;margin-bottom:.45rem;font-weight:600}
+.kind label{display:flex;align-items:center;gap:.6rem;min-height:3.3rem;padding:.45rem .9rem;border:2px solid var(--edge);border-radius:14px;background:var(--card);font-weight:600;line-height:1.2;cursor:pointer}.kind input{appearance:none;width:1.45rem;height:1.45rem;margin:0;flex:none;border:2.5px solid var(--edge);border-radius:50%;background:var(--card);cursor:pointer}.kind input:checked{border-color:var(--head);background:radial-gradient(circle,var(--head) 0 48%,transparent 54%)}@media(forced-colors:active){.kind input{appearance:auto}}.kind label:has(:checked){border-color:var(--head);box-shadow:inset 0 0 0 1px var(--head)}
+#go[aria-disabled=true]{opacity:.6;cursor:default}
+.shot{width:100%;max-width:620px;margin-inline:auto;aspect-ratio:1.12;object-fit:cover;border-radius:32px;background:var(--tile)}
+#fixhint{margin-top:1rem;display:flex;align-items:center;gap:.7rem;background:var(--sky);border-radius:18px;padding:.7rem 1.1rem;width:fit-content;max-width:none;font-weight:600}#fixhint a{display:inline-flex;align-items:center;min-height:46px}
 #msg{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;margin:0;color:var(--soft)}
 .small{font-size:.92rem;color:var(--soft)}.navy .small,footer .small{color:#c9d8ec}
 
@@ -186,22 +197,20 @@ footer a{color:#fff;display:inline-flex;align-items:center;min-height:46px}foote
 
 @supports (animation-timeline:view()){@media(prefers-reduced-motion:no-preference){
 .how .orb{animation:roll linear both;animation-timeline:view()}@keyframes roll{from{transform:translateX(-7vw)}to{transform:translateX(2vw)}}}}
-@media(max-width:1240px){html.big header nav a{padding:.6rem .4rem;font-size:.84rem}}
-@media(max-width:1180px){.num,#top .hrs{display:none}.cw{display:inline}}@media(max-width:1440px){html.big #top .hrs{display:none}}html.big #top{column-gap:.8rem}
-@media(max-width:1060px){header nav a{padding:.65rem .42rem}header .btn{padding-inline:.9rem}html.big #top a{display:none}html.big header nav a{padding-inline:.2rem;font-size:.8rem}}
+@media(max-width:1180px){#top .hrs{display:none}}@media(max-width:1440px){html.big #top .hrs{display:none}}html.big #top{column-gap:.8rem}html.big #big{margin-left:0}
+@media(max-width:1060px){html.big #top a{display:none}}
 html.big .num{display:none}html.big .cw{display:inline}
 @media(max-width:940px){
-header nav{display:none}header .btn{margin-left:auto}#top a,#top .hrs{display:none}#top{justify-content:space-between}#lang,#big{margin-inline:0}body{padding-bottom:84px}#bar{bottom:96px}
-#tabs{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;inset:auto 0 0;z-index:18;background:var(--card);border-top:1px solid var(--line);padding:6px 6px max(6px,env(safe-area-inset-bottom,0px))}
-#tabs a{display:grid;justify-items:center;gap:2px;font-size:min(.84rem,4.4vw);font-weight:600;text-decoration:none;color:var(--ink);padding:7px 0;border-radius:14px}
-#tabs a[aria-current]{color:#fff;background:var(--navy)}
+header nav,.num{display:none}.cw{display:inline}header .btn{margin-left:auto}#top a,#top .hrs{display:none}#top{justify-content:space-between}#lang,#big{margin-inline:0}body{padding-bottom:84px}#bar{bottom:96px}
+#tabs{display:grid}
 .hero{padding-top:min(72vw,400px);min-height:0}.hero .orb{width:min(104vw,640px);right:max(-20vw,-100px);top:max(-32vw,-230px)}.hero .txt{width:auto;padding-block:30px 44px}
 #slides>div:nth-child(-n+2) img{transform:translate(-7.5%,15%) scale(.86)}   /* the header hides the top of the circle here, so the product moves down */
 .spin,.two{grid-template-columns:minmax(0,1fr)}.stage{width:min(88%,460px);order:-1}
 .how{padding-top:min(94vw,625px)}.how .orb{width:min(96vw,640px);left:-24vw;top:-60px;translate:none}.how .txt{width:auto;margin:0}
 footer .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:779px),(max-height:480px){#tabs .more{display:none}}
 @media(max-height:480px){header{position:static}#tabs a{grid-auto-flow:column;gap:.4rem;padding:3px 0;align-items:center;justify-content:center}body{padding-bottom:58px!important}#bar{bottom:64px}}
-@media(max-width:760px){.cov{grid-template-columns:minmax(0,1fr)}#payimg{width:min(62%,240px)}.pays>div{padding:1.1rem 1.2rem;gap:0 .9rem}}
+@media(max-width:760px){.cov{grid-template-columns:minmax(0,1fr)}#payimg{width:min(62%,240px)}.pays>div{padding:1.1rem 1.2rem;gap:0 .9rem}}@media(max-width:400px){html.big .pays>div{padding-inline:1rem;gap:0 .7rem;grid-template-columns:2.3rem minmax(0,1fr)}html.big .pays .dot{width:2.3rem;height:2.3rem;font-size:1.3rem}}
 @media(max-width:700px){#filters{display:none}#showbox{display:grid}.dlg{grid-template-columns:minmax(0,1fr)}.dlg .ph{padding:0}.dlg .ph img{position:static;border-radius:0;max-height:56vh;object-fit:cover}.dlg .bd h2{padding-right:0}}
 @media(max-width:480px){
 #top{font-size:min(.92rem,4.4vw);gap:0 .5rem;flex-wrap:nowrap}#lang,#big{padding-inline:.8em;white-space:nowrap}.btn{font-size:min(1.05rem,5.3vw);padding-inline:min(1.4rem,5vw)}
@@ -224,6 +233,8 @@ footer .wrap{grid-template-columns:minmax(0,1fr)}}
 <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></symbol>
 <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
 <symbol id="i-tape" viewBox="0 0 24 24"><path d="M3 8h18v8H3zM7 8v3M11 8v4M15 8v3M19 8v4"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24"><path d="M9 3.500h6v3H9zM9 5H5.500v15.500h13V5H15M9 11.500h6M9 15.500h4"/></symbol>
+<symbol id="i-tool" viewBox="0 0 24 24"><path d="M16.500 3.200 13.400 6.300l.600 3.700 3.700.600 3.100-3.100a5.200 5.200 0 0 1-6.900 6.200L7.400 20.200a2.500 2.500 0 0 1-3.600-3.600l6.500-6.500a5.200 5.200 0 0 1 6.200-6.900z"/></symbol>
 <symbol id="i-box" viewBox="0 0 24 24"><path d="M3 7.500 12 3l9 4.500v9L12 21l-9-4.500zM3 7.500l9 4.500 9-4.500M12 12v9"/></symbol>
 <symbol id="logo" viewBox="-1000 -145 2850 945"><g transform="translate(-1209.6 -359) scale(1.152 1.144)"><g class="lr2"><circle cx="299" cy="299" r="75"/><path d="M211 714C211 713 212 701 211 688C210 600 226 528 252 507C262 500 268 499 326 499C509 499 492 500 495 495C498 491 499 447 498 405C497 358 498 301 499 296C504 277 541 269 636 265C679 264 675 255 624 238C563 218 460 222 410 246C396 253 396 252 399 277C402 318 396 340 375 363C348 394 318 404 274 397C252 394 252 394 241 409C213 447 201 474 192 518L189 534L189 583C189 626 189 634 190 644C192 659 199 693 201 699C202 701 204 706 205 709C207 717 210 719 211 714Z"/><path d="M722 971C754 966 775 961 790 954C804 947 804 948 801 923C798 882 804 860 825 837C852 806 882 796 926 803C948 806 948 806 959 791C987 753 999 726 1008 682L1011 666L1011 617C1012 562 1011 560 1004 524C993 473 988 469 989 512C990 600 974 672 948 693C938 700 932 701 874 701C691 701 708 700 705 705C702 709 701 753 702 795C703 842 702 899 701 904C696 923 659 931 564 935C521 936 525 945 576 962C614 974 679 978 722 971Z"/><circle cx="900" cy="900" r="75"/></g><g class="lb2"><path d="M952 619C960 608 963 595 965 572C966 564 967 552 968 546C972 504 964 445 950 418C944 404 945 405 912 405C875 405 868 403 839 384C831 378 820 366 812 354C810 352 807 348 806 346C797 335 793 312 794 278L795 256L788 248C781 241 765 230 754 224C737 215 724 210 709 205L692 200L666 200C647 201 639 201 633 203C627 204 624 204 620 203C616 203 610 203 605 203C600 204 594 204 592 204C587 204 578 207 578 208C578 210 584 211 598 213C640 219 686 237 697 254C707 269 707 270 707 390C707 479 707 478 713 483C720 490 715 489 804 490C850 490 889 490 893 490C918 492 931 516 936 569C941 622 944 632 952 619Z"/><circle cx="899" cy="299" r="73"/><path d="M567 997C573 996 576 996 580 997C584 997 590 997 595 997C600 996 606 996 608 996C613 996 622 993 622 992C622 990 616 989 602 987C560 981 514 963 503 946C493 931 493 930 493 810C493 721 493 722 487 717C480 710 485 711 396 710C350 710 311 710 307 710C282 708 269 684 264 631C258 571 254 563 242 592C237 604 236 608 235 628C234 636 233 648 232 654C228 696 236 755 250 782C256 796 255 795 288 795C325 795 332 797 361 816C369 822 380 834 388 846C390 848 393 852 394 854C403 865 407 888 406 922L405 944L412 952C419 959 435 970 446 976C463 985 475 990 490 995L506 1000L533 1000C553 999 561 999 567 997Z"/><circle cx="300" cy="900" r="73"/></g></g><path class="lb" fill-rule="evenodd" d="M43 318 160 52h21L298 318h-30L230 232H112L74 318zM124 206h93L171 113zM377 52h28v240h102v26H377zM585 52h28v240h103v26H585z"/><path class="lr" d="M909 50h148v26h-60v242h-28V76h-60zM1131 50h28v268h-28zM1246 318 1284 50h8l107 216L1508 50h8l37 268h-28L1501 125l-97 193h-10L1298 125l-25 193zM1647 50h158v26h-130v84h130v26h-130v106h130v26h-158z"/><path class="lk" fill="none" stroke-width="18" d="M60 356V552M60 480C60 440 85 417 118 417 150 417 165 440 165 475V552M252 474H378A63.5 64 0 1 0 373 510M591 411V552M590 481A63 64 0 1 0 464 481 63 64 0 1 0 590 481M685 356V552M797 356V552M764 420H836M910 356V552M910 480C910 440 935 417 968 417 1001 417 1016 440 1016 475V552M1235 446A70 64 0 1 0 1235 522M1453 415V555M1452 485A65 64 0 1 0 1322 485 65 64 0 1 0 1452 485M1541 415V556M1541 485C1541 440 1562 420 1604 421M1670 465H1832A81 80 0 1 0 1826 507"/></symbol>
 </defs></svg>
@@ -231,10 +242,10 @@ footer .wrap{grid-template-columns:minmax(0,1fr)}}
 <div id="top" role="region" aria-label="Store information"><a data-map><span data-b="address"></span></a><span class="hrs" data-b="hours"></span><button id="lang" type="button" lang="es">En español</button><button id="big" type="button" aria-pressed="false">Bigger text</button></div>
 <header><div class="wrap">
 <a class="logo" href="#home" aria-label="All Time Healthcare, home"><svg viewBox="-1000 -145 2850 945"><use href="#logo" x="-1000" y="-145" width="2850" height="945"/></svg></a>
-<nav aria-label="Main"><a href="#home">Home</a><a href="#equipment">Equipment</a><a href="#coverage">Coverage</a><a href="#providers">For doctors</a><a href="#contact">Contact</a></nav>
+<nav aria-label="Main"><a href="#home">Home</a><a href="#equipment">Equipment</a><a href="#repairs">Repairs</a><a href="#coverage">Coverage</a><a href="#providers">For doctors</a><a href="#contact">Contact</a></nav>
 <a class="btn" data-tel><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg><span class="cw">Call us</span><span class="num" data-b="phone"></span></a>
 </div></header>
-<nav id="tabs" aria-label="Quick links"><a href="#home"><svg class="ic"><use href="#i-home"/></svg>Home</a><a href="#equipment"><svg class="ic"><use href="#i-chair"/></svg>Equipment</a><a href="#coverage"><svg class="ic"><use href="#i-shield"/></svg>Coverage</a><a href="#contact"><svg class="ic"><use href="#i-mail"/></svg>Contact</a></nav>
+<nav id="tabs" aria-label="Quick links"><a href="#home"><svg class="ic"><use href="#i-home"/></svg>Home</a><a href="#equipment"><svg class="ic"><use href="#i-chair"/></svg>Equipment</a><a class="more" href="#repairs"><svg class="ic"><use href="#i-tool"/></svg>Repairs</a><a href="#coverage"><svg class="ic"><use href="#i-shield"/></svg>Coverage</a><a class="more" href="#providers"><svg class="ic"><use href="#i-doc"/></svg>For doctors</a><a href="#contact"><svg class="ic"><use href="#i-mail"/></svg>Contact</a></nav>
 
 <main id="main">
 <!-- HOME -->
@@ -288,6 +299,7 @@ footer .wrap{grid-template-columns:minmax(0,1fr)}}
 <details open><summary>Will my insurance pay for it?</summary><p>It depends on your plan, the item and your medical need. We check your benefits before anything ships. <a href="#coverage">See what is often covered</a>.</p></details>
 <details><summary>Does Medicare pay for adult briefs?</summary><p>Original Medicare does not cover briefs, pull-ups or bed pads. Nevada Medicaid may, with a doctor's order. Some Medicare Advantage plans offer extra help.</p></details>
 <details><summary>Do I need a prescription?</summary><p>Not for everyday supplies you pay for yourself. If you want insurance to pay, your doctor needs to write an order. We can help with that paperwork.</p></details>
+<details><summary>Do you repair equipment?</summary><p>Yes. Tell us what you have and what is wrong, and we will tell you how we can help. <a href="#repairs">See repairs</a>.</p></details>
 <details><summary>Which areas do you serve?</summary><p>Las Vegas, North Las Vegas, Henderson and Summerlin.</p></details>
 <details class="en"><summary lang="es">¿Hablan español?</summary><p lang="es">Sí, se habla español. Llámenos y con gusto le ayudamos.</p></details>
 <details><summary>Will the neighbors know what is in the box?</summary><p>No. Supplies come in plain boxes with nothing on the outside about what is inside.</p></details>
@@ -300,9 +312,28 @@ footer .wrap{grid-template-columns:minmax(0,1fr)}}
 <h1 tabindex="-1">Equipment and supplies</h1>
 <div class="tools"><label class="field" for="q" style="max-width:520px">Search<input id="q" type="search" placeholder="Try walker, lift chair or pads" autocomplete="off"></label><div class="chips" id="filters" role="group" aria-label="Type of equipment"></div><label class="field" id="showbox" for="show">Show<select id="show"></select></label></div>
 <p id="count" class="small" role="status" style="margin-top:1rem"></p>
+<p id="fixhint" hidden><svg class="ic" aria-hidden="true"><use href="#i-tool"/></svg><span>We also repair equipment. <a href="#repairs">See repairs</a></span></p>
 <div id="groups"></div>
 </div></section>
-<section class="band sky"><div class="wrap two" style="align-items:center"><div><h2>Not sure what to choose?</h2><p style="margin-top:.8rem">Tell us about the person, the room and what is hard to do. We will help you narrow it down.</p></div><div class="row"><a class="btn" data-tel><svg class="ic"><use href="#i-phone"/></svg><span data-b="phone"></span></a><a class="btn line" href="#contact">Send a request</a></div></div></section>
+<section class="band sky"><div class="wrap two"><div><h2>Not sure what to choose?</h2><p style="margin:.8rem 0 1.3rem">Tell us about the person, the room and what is hard to do. We will help you narrow it down.</p><div class="row"><a class="btn" data-tel><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg><span data-b="phone"></span></a><a class="btn line" href="#contact" data-kind="new">Send a request</a></div></div>
+<div><h2>Need a repair?</h2><p style="margin:.8rem 0 1.3rem">Tell us what you have and what is wrong, and we will tell you how we can help.</p><div class="row"><a class="btn line" href="#repairs">See repairs</a></div></div></div></section>
+</div>
+
+<!-- REPAIRS -->
+<div class="view" id="v-repairs" hidden>
+<section class="band sky" style="padding-top:clamp(30px,4vw,56px)"><div class="wrap two" style="align-items:center">
+<div style="display:grid;gap:1.3rem;justify-items:start"><h1 tabindex="-1">Need a repair?</h1><p style="font-size:1.1rem">We offer repairs. Tell us what you have and what is wrong, and we will tell you how we can help.</p><div class="row"><a class="btn lead" data-tel><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>Call <span data-b="phone"></span></a><a class="btn line lead" href="#contact" data-kind="fix">Send a repair request</a></div></div>
+<img class="shot" src="img/repair.webp" alt="Wheelchair in a sunny room with a red toolbox and tools beside it" width="1100" height="1100">
+</div></section>
+<section class="band"><div class="wrap two">
+<div><h2>Have these ready when you call</h2><ul class="ck" id="fixready"></ul></div>
+<div><h2>Stop using it and call us if</h2><ul class="ck" id="fixstop"></ul><p style="margin-top:1.2rem;font-weight:700">If someone is hurt or has trouble breathing, call 911.</p></div>
+</div></section>
+<section class="band sky"><div class="wrap">
+<h2>Will insurance pay for a repair?</h2>
+<div class="pays four" id="fixpays"></div>
+<p class="small" style="margin-top:1.1rem">General information, not a promise of coverage. Your plan, your medical need and your doctor's records decide.</p>
+</div></section>
 </div>
 
 <!-- COVERAGE -->
@@ -339,18 +370,25 @@ footer .wrap{grid-template-columns:minmax(0,1fr)}}
 <dl class="info"><div><dt id="callword">Phone</dt><dd><a data-tel data-b="phone"></a></dd></div><div><dt>Email</dt><dd><a data-mail data-b="email"></a></dd></div><div><dt>Fax</dt><dd data-b="fax"></dd></div><div><dt>Store</dt><dd><a data-map data-b="address"></a></dd></div><div data-row><dt>Hours</dt><dd data-b="hours"></dd></div><div><dt>Languages</dt><dd>English and Spanish. <span class="en" lang="es">Se habla español.</span></dd></div><div><dt>We deliver to</dt><dd>Las Vegas, North Las Vegas, Henderson and Summerlin</dd></div></dl>
 </div>
 <form id="f" novalidate>
-<h2>Prepare a request</h2>
-<div><b>Items you're interested in</b><ul id="list" style="margin-top:.5rem"></ul></div>
+<h2 tabindex="-1"><span data-prep>Prepare a request</span><span data-send>Send a request</span></h2>
+<fieldset class="kind"><legend>What do you need?</legend><label><input type="radio" name="kind" id="kindnew" value="new" checked>Equipment or supplies</label><label><input type="radio" name="kind" id="kindfix" value="fix">A repair</label></fieldset>
+<div data-for="new"><b>Items you're interested in</b><ul id="list" style="margin-top:.5rem"></ul></div>
+<label class="field" for="cfix" data-for="fix" hidden>What needs to be repaired?<input id="cfix" autocomplete="off" placeholder="For example, a scooter"></label>
+<label class="field" for="cwrong" data-for="fix" hidden>What is wrong with it?<textarea id="cwrong" placeholder="For example, a wheel is loose or it will not charge"></textarea></label>
 <label class="field" for="cname">Your name<input id="cname" autocomplete="name" aria-describedby="err"></label>
 <label class="field" for="cphone">Phone number<input id="cphone" type="tel" autocomplete="tel" inputmode="tel" aria-describedby="err"></label>
-<label class="field" for="cwho">Who is it for?<select id="cwho"><option>Me</option><option>A family member</option><option>A patient or client</option></select></label>
-<label class="field" for="ctime">Best time to call<select id="ctime"><option>Any time</option><option>Morning</option><option>Afternoon</option></select></label>
-<label class="field" for="cnote">Anything else?<textarea id="cnote" placeholder="For example, sizes or a delivery area"></textarea></label>
+<label class="field" for="cwho" data-for="new">Who is it for?<select id="cwho"><option value="Me">Me</option><option value="A family member">A family member</option><option value="A patient or client">A patient or client</option></select></label>
+<label class="field" for="ctime">Best time to call<select id="ctime"><option value="Any time">Any time</option><option value="Morning">Morning</option><option value="Afternoon">Afternoon</option></select></label>
+<label class="field" for="cnote" data-for="new">Anything else?<textarea id="cnote" placeholder="For example, sizes or a delivery area"></textarea></label>
 <p class="small">Please leave out medical details and insurance numbers. We'll ask for those by phone. <a href="#privacy">Read our privacy notice</a></p>
 <p id="err" role="alert" style="color:var(--logored);font-weight:700" hidden></p>
-<button class="btn" type="submit">Prepare my request</button>
-<div id="out" hidden><h3 tabindex="-1">Ready. Now send it to us.</h3><p id="msg"></p><div class="row"><a class="btn" id="sms">Text it</a><a class="btn line" id="eml">Email it</a><button class="btn line" type="button" id="copy">Copy it</button></div><p class="small">Nothing has been sent yet. Choose one of these, or read it to us by phone.</p></div>
-</form></div></section>
+<button class="btn" type="submit" id="go"><span data-prep>Prepare my request</span><span data-send>Send my request</span></button>
+<p id="going" role="status" class="small" hidden>Sending your request. Please keep this page open.</p>
+<div id="fail" class="panel" hidden><h3 tabindex="-1">Your request did not go through</h3><p>Please try again in a minute, or call us and we will take it by phone.</p><div class="row"><a class="btn line" data-tel><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg><span data-b="phone"></span></a></div></div>
+<div id="out" class="panel" hidden><h3 tabindex="-1">Ready. Now send it to us.</h3><p id="msg"></p><div class="row"><a class="btn" id="sms">Text it</a><a class="btn line" id="eml">Email it</a><button class="btn line" type="button" id="copy">Copy it</button></div><p class="small">Nothing has been sent yet. Choose one of these, or read it to us by phone.</p></div>
+</form>
+<div id="sent" hidden><h2 tabindex="-1">We got your request</h2><p>Thank you. We will call you at <b id="sentto"></b>.</p><p><b>Hours</b><br><span data-b="hours"></span></p><p>If you need help sooner, please call us.</p><div class="row"><a class="btn" data-tel><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg><span data-b="phone"></span></a><button class="btn line" type="button" id="again">Send another request</button></div></div>
+</div></section>
 </div>
 
 <!-- PRIVACY: based on the HHS model notice for health care providers. Have it reviewed, then fill in privacyDate below -->
@@ -436,12 +474,12 @@ footer .wrap{grid-template-columns:minmax(0,1fr)}}
 
 <footer><div class="wrap">
 <div><div class="plate"><svg viewBox="-1000 -145 2850 945" role="img" aria-label="All Time Healthcare"><use href="#logo" x="-1000" y="-145" width="2850" height="945"/></svg></div><p>Home medical equipment and supplies for the Las Vegas valley.</p></div>
-<div><h3>Pages</h3><a href="#equipment">Equipment</a><br><a href="#coverage">Coverage</a><br><a href="#providers">For doctors and case managers</a><br><a href="#contact">Contact</a><br><a href="#privacy">Privacy notice (HIPAA)</a></div>
+<div><h3>Pages</h3><a href="#equipment">Equipment</a><br><a href="#repairs">Repairs</a><br><a href="#coverage">Coverage</a><br><a href="#providers">For doctors and case managers</a><br><a href="#contact">Contact</a><br><a href="#privacy">Privacy notice (HIPAA)</a></div>
 <div><h3>Reach us</h3><a data-tel data-b="phone"></a><br><a data-mail data-b="email"></a><a data-map data-b="address"></a><p data-b="hours"></p><p class="en" style="margin-top:.4rem" lang="es">Se habla español</p></div>
 <p class="small" style="grid-column:1/-1">Coverage depends on your plan and medical need. We verify benefits before shipping. This site does not replace advice from your doctor. Product pictures are computer-made examples; the brand and model you receive may look different.</p>
 </div></footer>
 
-<div id="bar" class="off" role="status"><span id="barn"></span><a class="btn" href="#contact">Send request</a></div>
+<div id="bar" class="off" role="status"><span id="barn"></span><a class="btn" href="#contact" data-kind="new">Send request</a></div>
 <dialog id="dlg" aria-labelledby="dn"><button id="x" type="button"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>Close</button><div class="dlg" id="dbody"></div></dialog>
 
 <script>
@@ -456,7 +494,8 @@ const BUSINESS = {
   hoursEs: 'Lunes a viernes, de 9 am a 5 pm',
   privacyDate:   '',        // start date of the privacy notice, for example 'January 4, 2027'. The notice says "Draft" while this is empty
   privacyDateEs: '',        // the same date in Spanish, for example '4 de enero de 2027'
-  takesTexts: false         // set to true if the phone number can receive text messages
+  takesTexts: false,        // set to true if the phone number can receive text messages
+  sendTo: ''                // where the request form is sent: the https address of the secure inbox (see request-inbox/README.md). While empty, the form prepares a message to email or copy
 };
 
 const RENT = 'Part B covers this when your doctor prescribes it for use at home. After the yearly deductible you usually pay 20%. Medicare often rents it for 13 months, then it is yours.';
@@ -504,10 +543,18 @@ const ITEMS = [
 ];
 {const o = CATS.map(c => c[0]); ITEMS.sort((a,b) => o.indexOf(a.c) - o.indexOf(b.c));}
 const SELF = ['Always an option','Pay cash at pickup, or by card over the phone. Call us for today\'s price.'];
+const FIXPAY = [
+  ['Medicare, if you own it',['May be covered','Part B may help pay for repairs and parts, up to the cost of a new one. You usually pay 20% after the yearly deductible.']],
+  ['Medicare, if you rent it',['Included in the rental','The company that rents it to you pays for repairs and parts. Call them first.']],
+  ['Nevada Medicaid',['May be covered','Nevada Medicaid may pay to repair equipment you own. Some repairs need approval first.']],
+  ['Paying yourself',['Always an option','Ask us for the price before the work starts.']]
+];
 const LISTS = {
   ready:['Your insurance card, front and back','Your doctor\'s name and phone number','Your height, weight and any sizes you know','The width of your narrowest doorway, for beds and chairs','Your delivery address and the best time to reach you'],
   medi:['Your doctor writes an order that says why you need the item at home.','You use a supplier that works with Medicare and accepts its approved price.','After the yearly Part B deductible, you usually pay 20% of that price.','Some items are rented first. Others are bought outright.'],
   gets:['Benefits checked before we ship','Forms filled in as far as possible, ready for a signature','Help with measuring and choosing the right size','A call to the patient before every repeat shipment','Custom molded seating and complex rehab chairs, with our certified specialist','Bariatric equipment and all weight capacities'],
+  fixready:['What is wrong, and when it started','The brand and model. Look for a sticker on the frame or under the seat','Where you got it, and about when','Whether you own it or rent it','Your insurance card, front and back'],
+  fixstop:['The brakes or wheel locks do not hold','A wheel, leg or handle is loose, bent or cracked','The seat or frame feels unsteady','A battery, cord or charger is very hot, damaged or smells burnt'],
   fax:['Patient name, date of birth and phone number','Copy of the insurance card','Signed order for the item, with the diagnosis','Recent visit notes that show the need','Name and direct number of your contact person']
 };
 
@@ -531,6 +578,12 @@ const ES = {
   // equipment
   'Equipment and supplies':'Equipo y productos','Search':'Buscar','Try walker, lift chair or pads':'Por ejemplo: andador, cama o pañales','Type of equipment':'Tipo de equipo','Show':'Mostrar','Everything':'Todo','item':'artículo','items':'artículos','Nothing matches that. Try another word, or call us and we will look for it.':'No encontramos eso. Pruebe con otra palabra, o llámenos y lo buscamos.','See details':'Ver detalles','On your list':'En su lista','Add to my list':'Agregar a mi lista','Not sure what to choose?':'¿No sabe cuál elegir?','Tell us about the person, the room and what is hard to do. We will help you narrow it down.':'Cuéntenos de la persona, el cuarto y lo que le cuesta trabajo hacer. Le ayudamos a decidir.','Send a request':'Enviar una solicitud',
   'Close':'Cerrar','Choices':'Opciones','Good for':'Ideal para','Fit tip':'Consejo','We check your own plan before you pay.':'Revisamos su plan antes de que usted pague.','Call about this':'Llame para preguntar','Nevada Medicaid':'Medicaid de Nevada',
+  // repairs
+  'Repairs':'Reparaciones','Need a repair?':'¿Necesita una reparación?','Something not working right? Tell us about it.':'¿Algo no funciona bien? Cuéntenos.','We offer repairs. Tell us what you have and what is wrong, and we will tell you how we can help.':'Ofrecemos reparaciones. Díganos qué equipo tiene y cuál es el problema, y le diremos cómo podemos ayudar.','Tell us what you have and what is wrong, and we will tell you how we can help.':'Díganos qué equipo tiene y cuál es el problema, y le diremos cómo podemos ayudar.','Send a repair request':'Pedir una reparación','See repairs':'Vea las reparaciones','We also repair equipment.':'También reparamos equipo.','Wheelchair in a sunny room with a red toolbox and tools beside it':'Silla de ruedas en un cuarto soleado, con una caja de herramientas roja y herramientas al lado',
+  'Do you repair equipment?':'¿Reparan equipo?','Yes. Tell us what you have and what is wrong, and we will tell you how we can help.':'Sí. Díganos qué equipo tiene y cuál es el problema, y le diremos cómo podemos ayudar.',
+  'What is wrong, and when it started':'Cuál es el problema y cuándo empezó','The brand and model. Look for a sticker on the frame or under the seat':'La marca y el modelo. Busque una etiqueta en el marco o debajo del asiento','Where you got it, and about when':'Dónde lo consiguió y más o menos cuándo','Whether you own it or rent it':'Si es suyo o lo alquila',
+  'Stop using it and call us if':'Deje de usarlo y llámenos si','The brakes or wheel locks do not hold':'Los frenos o los seguros de las ruedas no sujetan bien','A wheel, leg or handle is loose, bent or cracked':'Una rueda, pata o agarradera está floja, doblada o rajada','The seat or frame feels unsteady':'El asiento o el marco se siente inestable','A battery, cord or charger is very hot, damaged or smells burnt':'Una batería, un cable o un cargador está muy caliente, dañado o huele a quemado','If someone is hurt or has trouble breathing, call 911.':'Si alguien está herido o le cuesta respirar, llame al 911.',
+  'Will insurance pay for a repair?':'¿El seguro paga una reparación?','Medicare, if you own it':'Medicare, si es suyo','Medicare, if you rent it':'Medicare, si lo alquila','Included in the rental':'Incluido en el alquiler','Part B may help pay for repairs and parts, up to the cost of a new one. You usually pay 20% after the yearly deductible.':'La Parte B puede ayudar a pagar las reparaciones y las piezas, hasta el costo de uno nuevo. Por lo general usted paga el 20% después del deducible anual.','The company that rents it to you pays for repairs and parts. Call them first.':'La compañía que se lo alquila paga las reparaciones y las piezas. Llámela primero.','Nevada Medicaid may pay to repair equipment you own. Some repairs need approval first.':'Medicaid de Nevada puede pagar la reparación de un equipo que es suyo. Algunas reparaciones necesitan aprobación previa.','Ask us for the price before the work starts.':'Pregúntenos el precio antes de que empiece el trabajo.',
   // coverage
   'What will insurance pay for?':'¿Qué paga el seguro?','Choose an item to see how it is usually handled. We always check your own plan before you pay.':'Elija un artículo para ver cómo suele cubrirse. Siempre revisamos su plan antes de que usted pague.','What do you need?':'¿Qué necesita?','General information, not a promise of coverage. Your plan, your medical need and your doctor\'s records decide.':'Información general, no es una promesa de cobertura. Lo deciden su plan, su necesidad médica y el expediente de su médico.','Have these ready when you call':'Tenga esto a la mano cuando llame','How Medicare usually works':'Cómo funciona Medicare por lo general','Paying yourself':'Pago por su cuenta',
   'Often covered':'A menudo está cubierto','May be covered':'Puede estar cubierto','Covered in some cases':'Cubierto en algunos casos','Covered in part':'Cubierto en parte','Usually not covered':'Por lo general no está cubierto','Not covered':'No está cubierto','Ask us':'Pregúntenos','Always an option':'Siempre es una opción',
@@ -540,6 +593,8 @@ const ES = {
   // contact
   'Talk to a person':'Hable con una persona','Call, email or stop by. Or fill in the form and we\'ll have what we need to help you quickly.':'Llame, escriba o visítenos. O llene el formulario y tendremos lo necesario para ayudarle rápido.','Phone':'Teléfono','Phone (call or text)':'Teléfono (llamadas o mensajes de texto)','Email':'Correo electrónico','Store':'Tienda','Hours':'Horario','Languages':'Idiomas','English and Spanish.':'Español e inglés.','We deliver to':'Entregamos en',
   'Prepare a request':'Prepare una solicitud','Items you\'re interested in':'Artículos que le interesan','Nothing yet':'Todavía nada','See equipment':'Ver el equipo','Remove':'Quitar','on your list':'en su lista','Send request':'Enviar solicitud','Your name':'Su nombre','Phone number':'Número de teléfono','Who is it for?':'¿Para quién es?','Me':'Para mí','A family member':'Para un familiar','A patient or client':'Para un paciente o cliente','Best time to call':'¿A qué hora le llamamos?','Any time':'A cualquier hora','Morning':'Por la mañana','Afternoon':'Por la tarde','Anything else?':'¿Algo más?','For example, sizes or a delivery area':'Por ejemplo, tallas o la zona de entrega','Please leave out medical details and insurance numbers. We\'ll ask for those by phone.':'Por favor no incluya datos médicos ni números de seguro. Se los pediremos por teléfono.','Prepare my request':'Preparar mi solicitud','Ready. Now send it to us.':'Listo. Ahora envíenosla.','Text it':'Enviar por mensaje','Email it':'Enviar por correo','Copy it':'Copiar','Copied':'Copiado','Selected, now copy':'Seleccionado, ahora cópielo','Nothing has been sent yet. Choose one of these, or read it to us by phone.':'Todavía no se ha enviado nada. Elija una de estas opciones, o léanosla por teléfono.','Please add your name.':'Por favor escriba su nombre.','Please add a phone number with area code.':'Por favor escriba un número de teléfono con código de área.',
+  'Equipment or supplies':'Equipo o productos','A repair':'Una reparación','What needs to be repaired?':'¿Qué hay que reparar?','For example, a scooter':'Por ejemplo, un escúter','What is wrong with it?':'¿Qué problema tiene el equipo?','For example, a wheel is loose or it will not charge':'Por ejemplo, una rueda está floja o no carga',
+  'Send my request':'Enviar mi solicitud','Sending your request. Please keep this page open.':'Enviando su solicitud. Por favor no cierre esta página.','Your request did not go through':'Su solicitud no se envió','Please try again in a minute, or call us and we will take it by phone.':'Inténtelo de nuevo en un minuto, o llámenos y la tomamos por teléfono.','We got your request':'Recibimos su solicitud','Thank you. We will call you at':'Gracias. Le llamaremos al','If you need help sooner, please call us.':'Si necesita ayuda antes, por favor llámenos.','Send another request':'Enviar otra solicitud',
   // footer
   'Home medical equipment and supplies for the Las Vegas valley.':'Equipo y productos médicos para el hogar en el valle de Las Vegas.','Pages':'Páginas','For doctors and case managers':'Para médicos y administradores de casos','Reach us':'Comuníquese','Privacy notice (HIPAA)':'Aviso de privacidad (HIPAA)','Read our privacy notice':'Lea nuestro aviso de privacidad','Coverage depends on your plan and medical need. We verify benefits before shipping. This site does not replace advice from your doctor. Product pictures are computer-made examples; the brand and model you receive may look different.':'La cobertura depende de su plan y de su necesidad médica. Verificamos los beneficios antes de enviar. Este sitio no reemplaza los consejos de su médico. Las imágenes de los productos son ejemplos hechos por computadora; la marca y el modelo que reciba pueden verse diferentes.',
   // groups
@@ -623,20 +678,28 @@ if (BUSINESS.takesTexts) $('#callword').firstChild.data = 'Phone (call or text)'
 else $('#eml').classList.remove('line');
 /* helps search engines show the store's details */
 const ld = document.createElement('script'); ld.type = 'application/ld+json';
-ld.textContent = JSON.stringify({'@context':'https://schema.org','@type':'Store',name:'All Time Healthcare',telephone:tel,faxNumber:BUSINESS.fax,email:BUSINESS.email,address:BUSINESS.address,openingHours:'Mo-Fr 09:00-17:00',areaServed:['Las Vegas','North Las Vegas','Henderson','Summerlin'],knowsLanguage:['en','es']});
+ld.textContent = JSON.stringify({'@context':'https://schema.org','@type':'Store',name:'All Time Healthcare',telephone:tel,faxNumber:BUSINESS.fax,email:BUSINESS.email,address:BUSINESS.address,openingHours:'Mo-Fr 09:00-17:00',areaServed:['Las Vegas','North Las Vegas','Henderson','Summerlin'],makesOffer:{'@type':'Offer',itemOffered:{'@type':'Service',name:'Medical equipment repairs'}},knowsLanguage:['en','es']});
 document.head.append(ld);
 collect();
 $$('[data-draft]').forEach(e => e.hidden = !!BUSINESS.privacyDate);
-const lists = () => {for (const k in LISTS) $('#' + k).innerHTML = LISTS[k].map(t => `<li>${icon('check')}<span>${T(t)}</span></li>`).join('');};
+/* cards that say who pays */
+const payCards = rows => rows.map(([t,[a,b]]) => {const k = /not covered/i.test(a) ? 'no' : /ask|some|part|may/i.test(a) ? 'ask' : ''; return `<div class="${k}"><span class="dot">${k === 'ask' ? '?' : icon(k ? 'x' : 'check')}</span><span>${T(t)}</span><b>${T(a)}</b><p>${T(b)}</p></div>`;}).join('');
+const lists = () => {for (const k in LISTS) $('#' + k).innerHTML = LISTS[k].map(t => `<li>${icon(k === 'fixstop' ? 'x' : 'check')}<span>${T(t)}</span></li>`).join(''); $('#fixpays').innerHTML = payCards(FIXPAY);};
+
+/* top menu: when the words do not fit, first the phone number becomes "Call us", then the words sit closer, then the menu moves to the bottom */
+const bar = $('header .wrap'), steps = ['short','tight','low'];
+const fits = () => bar.lastElementChild.getBoundingClientRect().right <= bar.getBoundingClientRect().right - parseFloat(getComputedStyle(bar).paddingRight) + 1;
+const fitMenu = () => {const c = document.documentElement.classList; c.remove(...steps); for (const s of steps) {if (fits()) break; c.add(s);}};
+addEventListener('resize',fitMenu); document.fonts?.ready.then(fitMenu);
 
 /* larger text */
-const big = on => {document.documentElement.classList.toggle('big',on);$('#big').setAttribute('aria-pressed',on);store.set('ath-big',on)};
+const big = on => {document.documentElement.classList.toggle('big',on); fitMenu();$('#big').setAttribute('aria-pressed',on);store.set('ath-big',on)};
 big(store.get('ath-big',false));
 $('#big').onclick = () => big(!document.documentElement.classList.contains('big'));
 
 /* pages, with a sweeping circle between them */
-const VIEWS = ['home','equipment','coverage','providers','contact','privacy'];
-let current = 'home', from = null;
+const VIEWS = ['home','equipment','repairs','coverage','providers','contact','privacy'];
+let current = 'home', from = null, toForm = false;   // toForm: a "send a request" button was pressed, so open the page at the form
 const show = v => {
   VIEWS.forEach(n => $('#v-' + n).hidden = n !== v);
   $$('header nav a,#tabs a').forEach(a => a.getAttribute('href') === '#' + v ? a.setAttribute('aria-current','page') : a.removeAttribute('aria-current'));
@@ -644,7 +707,8 @@ const show = v => {
 };
 const go = v => {
   if (v === current) return;
-  open(() => {show(v); $$('#v-' + v + ' h1').find(e => e.offsetParent)?.focus({preventScroll:true});});
+  const form = toForm && v === 'contact'; toForm = false;
+  open(() => {show(v); (form ? $('#f h2') : $$('#v-' + v + ' h1').find(e => e.offsetParent))?.focus({preventScroll:true}); if (form) $('#f').scrollIntoView({block:'start',behavior:'instant'});});
 };
 const open = done => {
   if (calm || !document.startViewTransition) return done();
@@ -655,6 +719,7 @@ const open = done => {
 document.addEventListener('click',e => {
   const a = e.target.closest('a[href^="#"]'); if (!a) return;
   from = e.clientX || e.clientY ? {x:e.clientX,y:e.clientY} : null;
+  if (a.dataset.kind) {kind(a.dataset.kind); again(); toForm = true;}
   if (a.dataset.cat) {cat = a.dataset.cat; $('#q').value = ''; grid();}
 });
 addEventListener('hashchange',() => {const h = location.hash.slice(1); if (VIEWS.includes(h) || !h) go(h || 'home');});
@@ -677,7 +742,7 @@ document.addEventListener('click',e => {
 });
 
 /* home: categories */
-const cats = () => $('#cats').innerHTML = CATS.map(([id,n,t,img]) => `<a href="#equipment" data-cat="${id}"><h3>${T(n)}</h3><p>${nb(T(t))}</p><span class="go">${icon('r')}</span><img src="img/${img}.webp" alt="" loading="lazy" fetchpriority="low" width="900" height="900"></a>`).join('');
+const cats = () => $('#cats').innerHTML = CATS.map(([id,n,t,img]) => `<a href="#equipment" data-cat="${id}"><h3>${T(n)}</h3><p>${nb(T(t))}</p><span class="go">${icon('r')}</span><img src="img/${img}.webp" alt="" loading="lazy" fetchpriority="low" width="900" height="900"></a>`).join('') + `<a href="#repairs"><h3>${T('Repairs')}</h3><p>${T('Something not working right? Tell us about it.')}</p><span class="go">${icon('r')}</span><img src="img/repair.webp" alt="" loading="lazy" fetchpriority="low" width="1100" height="1100"></a>`;
 
 /* equipment grid */
 let cat = 'all';
@@ -686,7 +751,8 @@ const grid = () => {
   const text = i => plain([i.n,i.k,i.s,i.opt,i.fit,...ES_ITEMS[i.id],...CATS.filter(c => c[0] === i.c).flatMap(c => [c[1],ES[c[1]]])].join(' '));
   const r = ITEMS.filter(i => (cat === 'all' || i.c === cat) && (!q || q.split(/\s+/).filter(w => !/^(de|la|el|para|con|y|the|for|and|a)$/.test(w)).every(w => {const t = text(i); return t.includes(w.replace(/s$/,'')) || (w.length > 5 && t.includes(w.replace(/es$/,'')));})));
   $('#filters').innerHTML = [['all','Everything'],...CATS].map(c => `<button type="button" data-f="${c[0]}" aria-pressed="${c[0] === cat}">${T(c[1])}</button>`).join('');
-  $('#count').textContent = r.length ? `${r.length} ${T(r.length === 1 ? 'item' : 'items')}` : T('Nothing matches that. Try another word, or call us and we will look for it.');
+  const fix = /\b(repa[ir]|fix|brok|arregl|descomp|rot[oa]s?\b|pieza|refacc|parts?\b|batter|bater|charger|cargador|tires?\b|llanta)/.test(q); $('#fixhint').hidden = !fix;
+  $('#count').textContent = fix && !r.length ? '' : r.length ? `${r.length} ${T(r.length === 1 ? 'item' : 'items')}` : T('Nothing matches that. Try another word, or call us and we will look for it.');
   $('#show').value = cat;
   $('#groups').innerHTML = CATS.map(([c,name]) => {const l = r.filter(i => i.c === c); return l.length ? `<section><h2>${T(name)}</h2><div class="grid">${l.map(i => `<article class="item"><button class="ph" type="button" data-open="${i.id}" tabindex="-1" aria-hidden="true"><img src="img/${i.id}.webp" alt="" loading="lazy" width="900" height="900"></button><span class="tag" data-tag="${i.id}" hidden>${icon('check')}${T('On your list')}</span><h3>${nb(L(i,'n'))}</h3><p>${L(i,'s')}</p><button class="btn line" type="button" data-open="${i.id}" aria-label="${T('See details')}: ${L(i,'n')}">${T('See details')}</button></article>`).join('')}</div></section>` : '';}).join('');
   drawList();
@@ -713,7 +779,7 @@ $('#dlg').onclick = e => {if (e.target === $('#dlg')) $('#dlg').close();};
 let paid = 'wheelchair';
 const pay = id => {
   const i = by(paid = id); $('#payimg').src = `img/${id}.webp`; $('#pick').value = id;
-  $('#pays').innerHTML = [['Medicare',i.mc],['Nevada Medicaid',i.md],['Paying yourself',SELF]].map(([t,[a,b]]) => {const k = /not covered/i.test(a) ? 'no' : /ask|some|part|may/i.test(a) ? 'ask' : ''; return `<div class="${k}"><span class="dot">${k === 'ask' ? '?' : icon(k ? 'x' : 'check')}</span><span>${T(t)}</span><b>${T(a)}</b><p>${T(b)}</p></div>`;}).join('');
+  $('#pays').innerHTML = payCards([['Medicare',i.mc],['Nevada Medicaid',i.md],['Paying yourself',SELF]]);
 };
 $('#pick').onchange = e => pay(e.target.value);
 
@@ -753,16 +819,37 @@ $('#pv').onclick = () => {play(false); slide(at - 1);}; $('#nx').onclick = () =>
 sl.onkeydown = e => {if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {e.preventDefault(); play(false); slide(at + (e.key === 'ArrowLeft' ? -1 : 1));}};
 sl.onpointerdown = () => play(false);
 
-/* request form: prepares a message, never claims it was sent */
+/* request form. With BUSINESS.sendTo filled in, it goes straight to the store's secure inbox, and only says so once the inbox has answered.
+   Without it, the form prepares a message to email or copy, and never claims it was sent. */
+const direct = BUSINESS.sendTo.startsWith('https://');
+$$('[data-send]').forEach(e => e.hidden = !direct); $$('[data-prep]').forEach(e => e.hidden = direct);
+const kind = k => {$('#kind' + k).checked = true; $$('[data-for]').forEach(e => e.hidden = e.dataset.for !== k); ['out','err','fail'].forEach(i => $('#' + i).hidden = true);};
+const again = () => {$('#sent').hidden = true; $('#f').hidden = false;};
+$$('[name=kind]').forEach(e => e.onchange = () => kind(e.value));
+$('#again').onclick = () => {again(); $('#f h2').focus();};
+let busy = false, last = {};
+const deliver = async data => {
+  const key = JSON.stringify(data); if (last.key !== key) last = {key,id:Date.now().toString(36) + Math.random().toString(36).slice(2,8).padEnd(6,'0')};   // a second try keeps the same number, so the store never gets two copies
+  const wait = on => {busy = on; $('#go').setAttribute('aria-disabled',on); $('#going').hidden = !on;};
+  const stop = new AbortController(), timer = setTimeout(() => stop.abort(),30000); let ok = false;
+  $('#fail').hidden = true; wait(true);
+  try {const r = await fetch(BUSINESS.sendTo,{method:'POST',body:JSON.stringify({...data,id:last.id}),signal:stop.signal}); ok = (await r.json()).ok === true;} catch {}
+  clearTimeout(timer); wait(false);
+  if (!ok) {$('#fail').hidden = false; $('#fail h3').focus(); return;}
+  last = {}; picked = []; drawList(); $('#f').reset(); kind('new'); $('#sentto').textContent = data.phone;
+  $('#f').hidden = true; $('#sent').hidden = false; $('#sent h2').focus({preventScroll:true}); $('#sent').scrollIntoView({block:'nearest',behavior:'instant'});
+};
 $('#f').onsubmit = e => {
-  e.preventDefault();
-  const v = id => $('#' + id).value.trim(), digits = v('cphone').replace(/\D/g,'');
+  e.preventDefault(); if (busy) return;
+  const v = id => $('#' + id).value.trim(), word = id => $('#' + id).selectedOptions[0].text.toLowerCase(), digits = v('cphone').replace(/\D/g,''), fix = $('#kindfix').checked;
   const bad = !v('cname') ? ['cname','Please add your name.'] : digits.length < 10 ? ['cphone','Please add a phone number with area code.'] : null;
-  ['cname','cphone'].forEach(k => $('#' + k).setAttribute('aria-invalid',!!bad && bad[0] === k)); $('#err').hidden = !bad; if (bad) {$('#err').textContent = T(bad[1]); $('#out').hidden = true; return $('#' + bad[0]).focus();}
-  const names = picked.map(i => es ? `${L(by(i),'n')} (${by(i).n})` : by(i).n).join(', '), who = v('cwho').toLowerCase(), when = v('ctime').toLowerCase();
-  const m = (es ? [`Hola, soy ${v('cname')}.`,picked.length ? `Me interesa: ${names}.` : 'Quisiera ayuda para elegir el equipo.',`Es ${who}.`,`Por favor llámenme al ${v('cphone')} (${when}).`,v('cnote')]
-    : [`Hello, this is ${v('cname')}.`,picked.length ? `I am interested in: ${names}.` : 'I would like help choosing equipment.',`It is for: ${who}.`,`Please call me at ${v('cphone')} (${when}).`,v('cnote')]).filter(Boolean).join('\n');
-  $('#msg').textContent = m; $('#sms').href = `sms:${tel}?&body=${encodeURIComponent(m)}`; $('#eml').href = `mailto:${BUSINESS.email}?subject=${encodeURIComponent(es ? 'Solicitud de equipo (Equipment request)' : 'Equipment request')}&body=${encodeURIComponent(m)}`;
+  ['cname','cphone'].forEach(k => $('#' + k).setAttribute('aria-invalid',!!bad && bad[0] === k)); $('#err').hidden = !bad; if (bad) {$('#err').textContent = T(bad[1]); $('#out').hidden = $('#fail').hidden = true; return $('#' + bad[0]).focus();}
+  if (direct) return deliver({type:fix ? 'Repair' : 'Equipment or supplies',name:v('cname'),phone:v('cphone'),time:v('ctime'),who:fix ? '' : v('cwho'),language:es ? 'Spanish' : 'English',items:fix ? v('cfix') : picked.map(i => by(i).n).join(', '),note:v(fix ? 'cwrong' : 'cnote')});
+  const names = picked.map(i => es ? `${L(by(i),'n')} (${by(i).n})` : by(i).n).join(', '), call = es ? `Por favor llámenme al ${v('cphone')} (${word('ctime')}).` : `Please call me at ${v('cphone')} (${word('ctime')}).`;
+  const m = (fix ? es ? [`Hola, soy ${v('cname')}.`,`Necesito una reparación${v('cfix') && ': ' + v('cfix')}.`,v('cwrong') && `El problema: ${v('cwrong')}`,call] : [`Hello, this is ${v('cname')}.`,`I need a repair${v('cfix') && ': ' + v('cfix')}.`,v('cwrong') && `What is wrong: ${v('cwrong')}`,call]
+    : es ? [`Hola, soy ${v('cname')}.`,picked.length ? `Me interesa: ${names}.` : 'Quisiera ayuda para elegir el equipo.',`Es ${word('cwho')}.`,call,v('cnote')] : [`Hello, this is ${v('cname')}.`,picked.length ? `I am interested in: ${names}.` : 'I would like help choosing equipment.',`It is for: ${word('cwho')}.`,call,v('cnote')]).filter(Boolean).join('\n');
+  const about = fix ? es ? 'Solicitud de reparación (Repair request)' : 'Repair request' : es ? 'Solicitud de equipo (Equipment request)' : 'Equipment request';
+  $('#msg').textContent = m; $('#sms').href = `sms:${tel}?&body=${encodeURIComponent(m)}`; $('#eml').href = `mailto:${BUSINESS.email}?subject=${encodeURIComponent(about)}&body=${encodeURIComponent(m)}`;
   $('#copy').textContent = T('Copy it'); $('#out').hidden = false; $('#out h3').focus();
 };
 $('#copy').onclick = async () => {
@@ -775,7 +862,7 @@ const speak = on => {
   es = on; document.documentElement.lang = es ? 'es' : 'en';
   words.forEach(([write,t]) => write(T(t))); business(); lists(); cats(); pickers(); grid(); pay(paid); spinWords(); play(playing);
   $('#cap').textContent = T(CAPS[at]); $('#out').hidden = $('#err').hidden = true; $('#dbody').innerHTML = '';
-  $('#lang').textContent = es ? 'In English' : 'En español'; $('#lang').lang = es ? 'en' : 'es';
+  $('#lang').textContent = es ? 'In English' : 'En español'; $('#lang').lang = es ? 'en' : 'es'; fitMenu();
 };
 $('#lang').onclick = e => {from = e.clientX ? {x:e.clientX,y:e.clientY} : null; store.set('ath-lang',es ? 'en' : 'es'); open(() => speak(!es));};
 speak(es);
