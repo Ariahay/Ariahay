@@ -20,7 +20,7 @@ Have your compliance person confirm that this setup, and who can open the Sheet,
 4. Press Deploy, New deployment, and choose Web app. Set "Execute as" to **Me** and "Who has access" to **Anyone** (not "Anyone with Google account"). Press Deploy and copy the web app link, which ends in `/exec`.
 5. Open that link in a private browser window. It should say "The request inbox is on."
 6. In `index.html`, put the link between the quotes after `sendTo:`.
-7. On the website, send one test request for equipment and one for a repair. Check that both rows and both emails arrive, then delete the test rows.
+7. On the website, send one test request of each kind: equipment, a repair and a rental pickup. Check that all three rows and emails arrive, then delete the test rows.
 
 If "Anyone" is not offered, or the link asks for a sign-in, check in admin.google.com that Drive sharing outside the organization and Apps Script are turned on.
 

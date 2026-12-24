@@ -24,7 +24,7 @@ The Spanish wording is in the `ES` and `ES_ITEMS` lists in `index.html`. When En
 
 Products, sizes, tips and coverage notes are in the `ITEMS` list just below the business details.
 
-The store rents equipment only through insurance such as Medicare (13 monthly payments, then the patient owns it), never without insurance. The common questions, the search note, the "Paying yourself" cards (`BUYONLY`) and the Repairs page (`FIXPAY`) all say so; keep them in step.
+The store rents equipment only through Medicare (13 monthly payments, then the patient owns it), and picks it up when it is no longer needed. The common questions, the search notes, the "Paying yourself" cards (`BUYONLY`), the Repairs page and the doctors' list all say so; keep them in step.
 
 ## Repairs
 
@@ -32,7 +32,7 @@ The Repairs page (`#repairs`) uses `FIXPAY` for the insurance notes and `fixread
 
 ## Request form
 
-Visitors choose "Equipment or supplies" or "A repair". Until `sendTo` is filled in, the form prepares a message for the visitor to email or copy (or text, when `takesTexts` is on). It does not send or store anything.
+Visitors choose "Equipment or supplies", "A repair" or "A rental pickup". Until `sendTo` is filled in, the form prepares a message for the visitor to email or copy (or text, when `takesTexts` is on). It does not send or store anything.
 
 To have requests go straight to the store, follow [request-inbox/README.md](request-inbox/README.md). It needs a Google Workspace account with Google's HIPAA agreement accepted, and the site at its own web address.
 
