@@ -30,7 +30,7 @@ The store rents equipment only through Medicare (13 monthly payments, then the p
 
 Every product has an "Add to cart" button, and the cart button at the top of every page opens the cart. The cart only lists what the visitor wants and how many: nothing is charged, and the items go into the request form. It is kept in the visitor's own browser (`ath-cart`) until they send the request or remove the items.
 
-A product that comes in kinds and sizes has a `kinds` line in `ITEMS`, such as `kinds:{Briefs:SIZES,'Pull-ups':SIZES,Liners:0}` (0 means no sizes). `SIZES` is the list of sizes, just above `ITEMS`. A `units` line, such as `units:['Pack','Box']`, adds the pack or box choice, with the usual one first; the number in the cart then counts packs or boxes. New kinds, sizes and units also need their Spanish words in `ES`, and the product's `opt` line (in both languages) should say the same sizes.
+A product that comes in kinds and sizes has a `kinds` line in `ITEMS`, such as `kinds:{Briefs:SIZES,'Pull-ups':SIZES,Liners:0}` (0 means no sizes). `SIZES` is the list of sizes, just above `ITEMS`. A `units` line, such as `units:['Pack','Box']`, adds the pack or box choice, with the usual one first; the number in the cart then counts packs or boxes. `loose` names a kind that is counted one at a time instead, such as the barrier cream. New kinds, sizes and units also need their Spanish words in `ES`, and the product's `opt` line (in both languages) should say the same sizes.
 
 ## Repairs
 
